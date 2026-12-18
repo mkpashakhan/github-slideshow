@@ -110,6 +110,7 @@ th{background:var(--sea);color:#fff;font-weight:800}
 .home-mx{margin-top:36px}.home-mx .cta{margin-top:16px}
 .vpic{margin:0;text-align:center;position:sticky;top:150px}
 div.scroll{overflow-x:auto;max-width:100%}
+@media(max-width:600px){.vt3 th:nth-child(4),.vt3 td:nth-child(4){display:none}.vt3 .tk{font-size:11px;padding:2px 5px}}
 @media(max-width:600px){.vt2 th:nth-child(n+5),.vt2 td:nth-child(n+5),.vt2 th:nth-child(3),.vt2 td:nth-child(3){display:none}.vt2 .tk{font-size:11px;padding:2px 5px}}
 @media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.vpic{position:static}}
 .vpic img{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 190px);border-radius:16px;box-shadow:0 10px 30px #0004}
@@ -336,18 +337,21 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h2>Fruit value table</h2>
   <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Demand is a rough community rating of how easy each fruit is to trade, and Perm price is its Robux price in the game shop. Values change with demand and updates and are not official, so check current offers before trading.</p>
   <h3 style="margin-top:20px">Search and sort the values</h3>
-  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit, mutation or skin…" aria-label="Find a fruit, mutation or skin in the value tables"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
-  <button class="btn" id="to-vmx" style="margin:0 0 12px">Jump to Mutations &amp; Skins</button>
+  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit, skin or item…" aria-label="Find a fruit, mutation, skin or item in the value tables"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
+  <button class="btn" id="to-vmx" style="margin:0 8px 12px 0">Jump to Mutations &amp; Skins</button><button class="btn alt" id="to-vit" style="margin:0 0 12px">Jump to Gamepasses &amp; Items</button>
   <div class="scroll"><table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th>Demand</th><th>Perm price</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table></div>
   <h3 style="margin-top:28px" id="vmx">Mutations &amp; chromatic skins</h3>
   <p class="note">These are upcoming, so they have no confirmed trade value, demand or Robux price yet. If you typed a value for one in the <a href="#calculator">Value Calculator</a>, it shows here as "Your value". This table will be filled in when real values are known.</p>
   <div class="scroll"><table class="vt vt2"><thead><tr><th>Mutation / skin</th><th>Type</th><th>Base fruit</th><th>Value</th><th>Demand</th><th>Perm price</th></tr></thead><tbody id="vbody2"></tbody></table></div>
+  <h3 style="margin-top:28px" id="vit">Other tradable items (no fruits)</h3>
+  <p class="note">Gamepasses, scrolls, tokens and limiteds you can trade. Guides disagree a lot on these values, so they are shown as rough guide estimates or ranges. Perm price is the Robux price in the game shop. Accessories, swords, guns and fighting styles can't be traded.</p>
+  <div class="scroll"><table class="vt vt3"><thead><tr><th>Item</th><th>Type</th><th>Guide value</th><th>Your value</th><th>Perm price</th></tr></thead><tbody id="vbody3"></tbody></table></div>
 </div>
 </div></section>
 
 <section class="view" id="v-calculator"><div class="calc"><div class="wrap">
   <h2>Fruits Value Calculator</h2>
-  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee. Perm price is the Robux price of the permanent fruit in the game shop. Demand is a community rating of how easy a fruit is to trade (0–10). You can also add mutations and chromatic skins: they have no confirmed value yet, so type in what you think they are worth.</p>
+  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee. Perm price is the Robux price of the permanent fruit in the game shop. Demand is a community rating of how easy a fruit is to trade (0–10). You can also add mutations, chromatic skins, gamepasses, scrolls, tokens and limiteds: most have no confirmed value, so type in what you think they are worth. Accessories, swords, guns and fighting styles can't be traded in Blox Fruits, so they are not in the calculator.</p>
   <div class="arena">
     <div class="side you"><div class="lab">You</div><div class="tot">Total value: <b id="tot-you">0</b></div><div class="slots" id="slots-you"></div><div class="meter"><span>Value</span><b id="val-you">0</b><div class="mb"><i id="bar-you"></i></div><span>Perm price</span><b id="pr-you">0 R$</b><div class="mb"><i id="pbar-you"></i></div><span>Demand</span><b id="dm-you">0 / 10</b><div class="mb"><i id="dbar-you"></i></div><span>Fruits</span><b id="cnt-you">0 / 4</b></div></div>
     <div class="vs" aria-hidden="true"><div class="vsc">VS</div></div>
@@ -356,7 +360,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="verdict" id="verdict" aria-live="polite"></div>
   <div class="cbtns"><button class="cbtn" id="c-reset">Reset trade</button><button class="cbtn" id="c-swap">Swap sides</button><button class="cbtn" id="c-share">Copy trade</button></div>
 </div></div>
-<div class="pick" id="pick" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="phd"><h3 id="ptitle">Pick a fruit</h3><button class="px" id="p-close" aria-label="Close">×</button></div><div class="ptabs" role="group" aria-label="What to add"><button class="ptab" data-mode="fruits" aria-pressed="true">Fruits</button><button class="ptab" data-mode="skins" aria-pressed="false">Mutations &amp; Skins</button></div><input id="pq" type="search" placeholder="Search fruits…" aria-label="Search" autocomplete="off"><p class="pnote" id="pnote" hidden>Mutations and skins have no confirmed trade value yet. After you add one, type the value you think it is worth (like 50M or 1.2B) in its box.</p><div class="pgrid" id="pgrid"></div></div></div>
+<div class="pick" id="pick" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="phd"><h3 id="ptitle">Pick a fruit</h3><button class="px" id="p-close" aria-label="Close">×</button></div><div class="ptabs" role="group" aria-label="What to add"><button class="ptab" data-mode="fruits" aria-pressed="true">Fruits</button><button class="ptab" data-mode="skins" aria-pressed="false">Mutations &amp; Skins</button><button class="ptab" data-mode="items" aria-pressed="false">Gamepasses &amp; Items</button></div><input id="pq" type="search" placeholder="Search fruits…" aria-label="Search" autocomplete="off"><p class="pnote" id="pnote" hidden></p><div class="pgrid" id="pgrid"></div></div></div>
 </section>
 
 <section class="view" id="v-discord"><div class="wrap">
@@ -390,7 +394,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 /* ---------- DATA ---------- */
 // fields: n name, r rarity/tier, how, where, req, cost, sea
-const RC={Common:'#7d8b94',Uncommon:'#2f7fd8',Rare:'#8e3fd6',Legendary:'#e8338f',Mythical:'#e63a2e',Gamepass:'#16a085',Event:'#f39c12',Mutation:'#e0b52e','Chromatic skin':'#9b6bff',Value:'#e0b52e','First Sea':'#2f9e6a','Second Sea':'#2f7fd8','Third Sea':'#8e3fd6',Any:'#7d8b94',Official:'#5865f2',Community:'#3a8ec9',Trading:'#e08a1e',Stock:'#16a085'};
+const RC={Scroll:'#e63a2e',Token:'#e0a400',Limited:'#3a8ec9','Frame break':'#9b6bff','Tradable item':'#16a085',Common:'#7d8b94',Uncommon:'#2f7fd8',Rare:'#8e3fd6',Legendary:'#e8338f',Mythical:'#e63a2e',Gamepass:'#16a085',Event:'#f39c12',Mutation:'#e0b52e','Chromatic skin':'#9b6bff',Value:'#e0b52e','First Sea':'#2f9e6a','Second Sea':'#2f7fd8','Third Sea':'#8e3fd6',Any:'#7d8b94',Official:'#5865f2',Community:'#3a8ec9',Trading:'#e08a1e',Stock:'#16a085'};
 
 const fruit=(n,r,cost,type,note)=>({n,r,cost:cost+' Beli',how:'Buy from the Blox Fruit Dealer when it is in stock, roll it from the Blox Fruit Gacha, find it spawned under a tree, trade for it, or buy the permanent version with Robux.',where:'Blox Fruit Dealer (every sea), Blox Fruit Gacha (Cousin), random tree spawns',req:'None — any level can eat it',type,note});
 
@@ -604,6 +608,23 @@ const PERM={Rocket:50,Spin:75,Blade:100,Spring:180,Bomb:220,Smoke:250,Spike:380,
 const DEMAND={'West Dragon':9,'East Dragon':9,Kitsune:9,Magnet:7,Venom:7,Control:8,Tiger:7,Yeti:6,Gas:7,Dough:8,'T-Rex':6,Lightning:6,Buddha:7,Portal:7,Spirit:5,Gravity:4,Mammoth:4,Pain:4,Shadow:4,Blizzard:4,Phoenix:4,Sound:3,Creation:3,Love:2,Spider:3,Magma:4,Quake:3,Diamond:2,Light:3,Ghost:2,Eagle:2,Rubber:2,Ice:3,Sand:2,Dark:2,Flame:2,Spike:1,Smoke:1,Bomb:1,Spring:1,Blade:1,Spin:1,Rocket:1};
 const MUTS=[['Werewolf','Tiger','werewolf','#a3acb6'],['Empyrean','Kitsune','empyrean','#ffd23f'],['Fiend','Yeti','fiend','#5ab8ff'],['Hellfire','Gas','hellfire','#ff7a1a']];
 const SKINS=[['Eclipse Dragon','Dragon','eclipse-dragon','#d9b24a'],['Ember Dragon','Dragon','ember-dragon','#ff8a2a'],['Galaxy Empyrean','Kitsune (Empyrean)','galaxy-empyrean','#9b6bff'],['Runic Fiend','Yeti (Fiend)','runic-fiend','#3fa9ff'],['Arcsteel Magnet','Magnet','arcsteel-magnet','#9aa8b2'],['Starlight Gravity','Gravity','starlight-gravity','#ffd23f'],['Divine Portal','Portal','divine-portal','#ffd23f'],['Sadness Pain','Pain','sadness-pain','#3f7fff'],['Torment Pain','Pain','torment-pain','#b05bff'],['Frustration Pain','Pain','frustration-pain','#e63a2e'],['Celestial Pain','Pain','celestial-pain','#c9d3e0'],['Super Spirit Pain','Pain','super-spirit-pain','#35d0c0'],['Purple Lightning','Lightning','purple-lightning','#9b6bff'],['Yellow Lightning','Lightning','yellow-lightning','#ffd23f'],['Green Lightning','Lightning','green-lightning','#3ad16a'],['Red Lightning','Lightning','red-lightning','#e63a2e'],['Scarlet Ghost','Ghost','scarlet-ghost','#ff4d6d'],['Emerald Diamond','Diamond','emerald-diamond','#3ad16a'],['Rose Quartz','Diamond','rose-quartz','#ff8fb8'],['Topaz Diamond','Diamond','topaz-diamond','#ffb22e'],['Ruby Diamond','Diamond','ruby-diamond','#e63a2e'],['Lime Blade','Blade','lime-blade','#8fe03a']];
+const TRADE=[
+ ['Fruit Notifier','Gamepass','fruit-notifier',2700,505e6,'About 505M (one guide)','Gamepass that tells you when a fruit spawns in your server and points to it.'],
+ ['Dark Blade','Gamepass','dark-blade',1200,200e6,'About 200M (one guide)','Gamepass that gives the Dark Blade (Yoru), a strong Mythical sword.'],
+ ['+1 Fruit Storage','Gamepass','fruit-storage',400,0,'Not confirmed','Gamepass that adds one more slot to store fruits.'],
+ ['2x Mastery','Gamepass','2x-mastery',450,0,'Not confirmed','Gamepass that doubles the mastery you earn.'],
+ ['2x Money','Gamepass','2x-money',450,0,'Not confirmed','Gamepass that doubles the Beli you earn.'],
+ ['2x Boss Drops','Gamepass','2x-boss-drops',350,0,'Not confirmed','Gamepass that doubles your chance of getting boss drops.'],
+ ['Fast Boats','Gamepass','fast-boats',350,0,'Not confirmed','Gamepass that makes your boats faster.'],
+ ['Mythical Scroll','Scroll','mythical-scroll',0,0,'300M to 1.6B (guides disagree)','Tradable scroll. The trading picture shows them in stacks of 3.'],
+ ['Legendary Scroll','Scroll','legendary-scroll',0,0,'180M to 770M (guides disagree)','Tradable scroll. The trading picture shows them in stacks of 5.'],
+ ['Perm Dragon Token','Token','perm-dragon-token',0,2.81e9,'About 2.81B (one guide)','Token for a permanent Dragon fruit. One of the most valuable tradable items.'],
+ ['Dragon Token','Token','dragon-token',0,0,'Not confirmed (guides disagree)','Token for a (non-permanent) Dragon fruit.'],
+ ['Rabid Dog Blade','Limited','rabid-dog-blade',0,0,'Not confirmed','Limited tradable skin.'],
+ ['Doghouse (Frame Break)','Frame break','doghouse-frame',0,0,'Not confirmed','Limited Frame Break cosmetic.'],
+ ['Vibe (Frame Break)','Frame break','vibe-frame',0,0,'Not confirmed','Limited Frame Break cosmetic.']
+];
+const TCOL={Gamepass:'#16a085',Scroll:'#e63a2e',Token:'#e0a400',Limited:'#3a8ec9','Frame break':'#9b6bff'};
 const RACES=[
  {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
  {race:'Shark (Fishman)',get:'Random at the start, or reroll.',v3:'Kill a Sea Beast.',v4:'Survive the sea and beat the trial Sea Beast.'},
@@ -657,7 +678,7 @@ const TILES=[
  ['more-facts','More Facts','Tips, tricks and fun facts',TIPS.length]
 ];
 
-const CATN={accessories:'Accessory',fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race',values:'Trade value',skins:'Mutation / Skin'};
+const CATN={items:'Tradable item',accessories:'Accessory',fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race',values:'Trade value',skins:'Mutation / Skin'};
 
 /* ---------- ICONS (original drawings, one per item) ---------- */
 const E={
@@ -824,6 +845,7 @@ function icon(it,cat){
   if(cat==='guns')return gunIcon(it.n);
   if(cat==='melee')return meleeIcon(it.n);
   if(cat==='values')return fruitIcon(it._f);
+  if(cat==='items')return `<img class="ic fimg" src="items/${esc(it._img)}.webp" alt="${esc(it.n)}" width="160" height="160" loading="lazy">`;
   if(cat==='accessories')return `<img class="ic fimg" src="accessories/${esc(it._img)}.webp" alt="${esc(it.n)}" width="160" height="160" loading="lazy">`;
   if(cat==='skins')return `<img class="ic fimg" src="skins/${esc(it._img)}.webp" alt="${esc(it.n)}" width="160" height="160" loading="lazy">`;
   if(cat==='discord')return badge('chat','#5865f2',it.n);
@@ -895,6 +917,11 @@ function drawValues(){
   if(vsort==='lo')sk.sort((a,b)=>(cvv(a)||Infinity)-(cvv(b)||Infinity));
   if(vsort==='az')sk.sort((a,b)=>a.n.localeCompare(b.n));
   $('#vbody2').innerHTML=sk.length?sk.map(o=>`<tr><td><span class="f"><img src="skins/${esc(o.fl)}.webp" alt="" width="44" height="44" loading="lazy">${esc(o.n)}</span></td><td><span class="tk" style="background:${o.k==='Mutation'?'#e0b52e':'#b48cff'}">${o.k}</span></td><td>${esc(o.b)}</td><td>${cv[o.n]?'<span class="v">'+esc(vf2(cv[o.n]))+'</span><br><small class="ns">Your value</small>':'<span class="ns">Not confirmed</span>'}</td><td class="ns">Not rated</td><td class="ns">Not sold</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No mutation or skin with that name.</td></tr>';
+  let ti=TRADE.filter(([n,k,,,,,d])=>(n+' '+k+' '+d).toLowerCase().includes(f));
+  if(vsort==='hi')ti.sort((a,b)=>(cv[b[0]]||b[4])-(cv[a[0]]||a[4]));
+  if(vsort==='lo')ti.sort((a,b)=>((cv[a[0]]||a[4])||Infinity)-((cv[b[0]]||b[4])||Infinity));
+  if(vsort==='az')ti.sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#vbody3').innerHTML=ti.length?ti.map(([n,k,fl,r,est,range])=>`<tr><td><span class="f"><img src="items/${esc(fl)}.webp" alt="" width="44" height="44" loading="lazy">${esc(n)}</span></td><td><span class="tk" style="background:${TCOL[k]};color:#fff">${esc(k)}</span></td><td>${est?'<span class="v">~'+esc(vf2(est))+'</span><br>':''}<small class="ns">${esc(range)}</small></td><td>${cv[n]?'<span class="v">'+esc(vf2(cv[n]))+'</span>':'<span class="ns">—</span>'}</td><td class="ns">${r?r.toLocaleString()+' R$':'Not sold'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No item with that name.</td></tr>';
 }
 $('#vq').addEventListener('input',drawValues);
 $('#vtools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vsort=b.dataset.s;$('#vtools').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawValues();});
@@ -903,23 +930,23 @@ drawValues();
 /* value calculator */
 const VMAP=Object.fromEntries(VALUES.map(([n,v])=>[n,num(v)]));
 const base=n=>n.replace(/^(West|East) /,'');
-const SKINMAP=Object.fromEntries([...MUTS.map(([n,b,f,c])=>[n+' ('+b+')',{f,b,c,k:'Mutation'}]),...SKINS.map(([n,b,f,c])=>[n,{f,b,c,k:'Chromatic skin'}])]);
+const SKINMAP=Object.fromEntries([...MUTS.map(([n,b,f,c])=>[n+' ('+b+')',{img:'skins/'+f,b,c,k:'Mutation'}]),...SKINS.map(([n,b,f,c])=>[n,{img:'skins/'+f,b,c,k:'Chromatic skin'}]),...TRADE.map(([n,k,f,r,est,range])=>[n,{img:'items/'+f,b:k,k,it:1,r,est,range}])]);
 const isSkin=n=>!!SKINMAP[n];
-const prc=n=>isSkin(n)?0:PERM[base(n)]||0;
+const prc=n=>isSkin(n)?(SKINMAP[n].r||0):PERM[base(n)]||0;
 const dem=n=>DEMAND[n]||0;
 const hasDem=n=>DEMAND[n]!=null;
-const fimg=n=>isSkin(n)?'skins/'+SKINMAP[n].f+'.webp':'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
+const fimg=n=>isSkin(n)?SKINMAP[n].img+'.webp':'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
 const pval=t=>{const m=String(t).trim().replace(/,/g,'').match(/^(\d+(?:\.\d+)?)\s*([kmb])?$/i);if(!m)return null;return Math.round(+m[1]*({k:1e3,m:1e6,b:1e9}[(m[2]||'').toLowerCase()]||1));};
 let CUSTOM={};
 try{const cv=JSON.parse(localStorage.getItem('bfg-calc-custom')||'null');if(cv&&typeof cv==='object')CUSTOM=cv;}catch(e){}
-const ival=n=>VMAP[n]!=null?VMAP[n]:(CUSTOM[n]||0);
+const ival=n=>VMAP[n]!=null?VMAP[n]:(CUSTOM[n]||(SKINMAP[n]&&SKINMAP[n].est)||0);
 const vfmt=n=>n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':String(n);
 let CALC={you:[null,null,null,null],them:[null,null,null,null]};
 try{const sv=JSON.parse(localStorage.getItem('bfg-calc')||'null');if(sv&&Array.isArray(sv.you)&&Array.isArray(sv.them))CALC=sv;}catch(e){}
 const sum=a=>a.reduce((t,n)=>t+(n?ival(n):0),0);
 const avgDem=side=>{const it=CALC[side].filter(n=>n&&hasDem(n));return it.length?it.reduce((t,n)=>t+dem(n),0)/it.length:0;};
 
-const missing=()=>[...CALC.you,...CALC.them].filter(n=>n&&isSkin(n)&&!CUSTOM[n]);
+const missing=()=>[...CALC.you,...CALC.them].filter(n=>n&&isSkin(n)&&!ival(n));
 function verdictText(){
   const a=sum(CALC.you),b=sum(CALC.them);
   const ms=missing(),mnote=ms.length?' Type a value for '+ms.join(', ')+' to count '+(ms.length>1?'them':'it')+'.':'';
@@ -936,7 +963,7 @@ function drawCalc(){
   const a=sum(CALC.you),b=sum(CALC.them),mx=Math.max(a,b,1);
   for(const side of ['you','them']){
     const t=side==='you'?a:b;
-    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?isSkin(n)?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="kd">${SKINMAP[n].k}</span><input class="cv" data-n="${esc(n)}" inputmode="decimal" placeholder="Value e.g. 50M" aria-label="Value of ${esc(n)}" value="${CUSTOM[n]?vfmt(CUSTOM[n]):''}"><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)} · Demand ${dem(n)}/10</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
+    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?isSkin(n)?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="kd">${SKINMAP[n].k}${!CUSTOM[n]&&SKINMAP[n].est?' · guide estimate':''}</span><input class="cv" data-n="${esc(n)}" inputmode="decimal" placeholder="Value e.g. 50M" aria-label="Value of ${esc(n)}" value="${ival(n)?vfmt(ival(n)):''}"><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)} · Demand ${dem(n)}/10</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
     $('#tot-'+side).textContent=vfmt(t);$('#val-'+side).textContent=vfmt(t);
     $('#bar-'+side).style.width=(t/mx*100)+'%';
     const items=CALC[side].filter(Boolean);
@@ -951,7 +978,7 @@ function drawCalc(){
   try{localStorage.setItem('bfg-calc',JSON.stringify(CALC));localStorage.setItem('bfg-calc-custom',JSON.stringify(CUSTOM));}catch(e){}
 }
 let pSide='you',pI=0,pFrom=null,pMode='fruits';
-function setMode(m){pMode=m;document.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('#pnote').hidden=m!=='skins';$('#pq').placeholder=m==='skins'?'Search mutations & skins…':'Search fruits…';drawPick();}
+function setMode(m){pMode=m;document.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('#pnote').hidden=m==='fruits';$('#pnote').textContent=m==='items'?'Gamepasses, scrolls, tokens and limiteds you can trade (no fruits). Guides disagree a lot on their values, so a few have a rough guide estimate and the rest are blank. Type your own value in the box after you add one.':'Mutations and skins have no confirmed trade value yet. After you add one, type the value you think it is worth (like 50M or 1.2B) in its box.';$('#pq').placeholder=m==='skins'?'Search mutations & skins…':m==='items'?'Search gamepasses & items…':'Search fruits…';drawPick();}
 function openPick(side,i,from){
   pSide=side;pI=i;pFrom=from;
   $('.pbox').className='pbox '+side;
@@ -961,9 +988,10 @@ function openPick(side,i,from){
 function closePick(){$('#pick').hidden=true;if(pFrom&&document.contains(pFrom))pFrom.focus();}
 function drawPick(){
   const f=$('#pq').value.trim().toLowerCase();
-  if(pMode==='skins'){
-    const sl=Object.entries(SKINMAP).filter(([n,o])=>(n+' '+o.b+' '+o.k).toLowerCase().includes(f));
-    $('#pgrid').innerHTML=sl.length?sl.map(([n,o])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${CUSTOM[n]?vfmt(CUSTOM[n]):'Value not set'}</small><span class="kind" style="background:${o.k==='Mutation'?'#e0b52e':'#b48cff'}">${o.k}</span><span class="pd">Base: ${esc(o.b)}</span></button>`).join(''):'<p class="empty">No mutation or skin with that name.</p>';
+  if(pMode!=='fruits'){
+    const its=pMode==='items';
+    const sl=Object.entries(SKINMAP).filter(([n,o])=>!!o.it===its&&(n+' '+o.b+' '+o.k).toLowerCase().includes(f));
+    $('#pgrid').innerHTML=sl.length?sl.map(([n,o])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${CUSTOM[n]?vfmt(CUSTOM[n]):o.est?'~'+vfmt(o.est):'Value not set'}</small><span class="kind" style="background:${its?(TCOL[o.k]||'#16a085'):o.k==='Mutation'?'#e0b52e':'#b48cff'};${its?'color:#fff':''}">${o.k}</span><span class="pd">${its?(o.r?o.r.toLocaleString()+' R$':'Not sold for Robux'):'Base: '+esc(o.b)}</span></button>`).join(''):`<p class="empty">No ${its?'item':'mutation or skin'} with that name.</p>`;
     return;
   }
   const list=VALUES.filter(([n])=>n.toLowerCase().includes(f));
@@ -986,7 +1014,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pick').hidden)closePick
 $('#c-reset').addEventListener('click',()=>{CALC={you:[null,null,null,null],them:[null,null,null,null]};drawCalc();});
 $('#c-swap').addEventListener('click',()=>{CALC={you:CALC.them,them:CALC.you};drawCalc();});
 $('#c-share').addEventListener('click',async e=>{
-  const btn=e.currentTarget,list=s=>CALC[s].filter(Boolean).map(n=>isSkin(n)?n+(CUSTOM[n]?' ['+vfmt(CUSTOM[n])+']':' [no value]'):n).join(', ')||'nothing';
+  const btn=e.currentTarget,list=s=>CALC[s].filter(Boolean).map(n=>isSkin(n)?n+(ival(n)?' ['+vfmt(ival(n))+']':' [no value]'):n).join(', ')||'nothing';
   const txt=`Blox Fruits trade — You give: ${list('you')} (${vfmt(sum(CALC.you))}) | You get: ${list('them')} (${vfmt(sum(CALC.them))}) — ${verdictText().big}`;
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied!';}catch(err){btn.textContent='Copy not allowed here';}
   setTimeout(()=>{btn.textContent='Copy trade';},1800);
@@ -1001,6 +1029,7 @@ $('#mx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
 $('#hmx-mut').innerHTML=MUTS.map(m=>mcard(m,'Mutation of')).join('');
 $('#hmx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
 $('#hmx-go').addEventListener('click',e=>{e.preventDefault();location.hash='fruits';setTimeout(()=>$('#mx').scrollIntoView(),50);});
+$('#to-vit').addEventListener('click',()=>$('#vit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-vmx').addEventListener('click',()=>$('#vmx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-mx').addEventListener('click',()=>$('#mx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 
@@ -1019,6 +1048,7 @@ const skinWhere='Fruits tab → Mutations & Skins. Also listed in the Value Tabl
 const skinItem=(n,b,f,k)=>({n,r:k,how:'An upcoming '+k.toLowerCase()+' for '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:skinWhere,req:'Base fruit: '+b,get cost(){return skinCost(n);},kw:'upcoming new '+b,_img:f});
 for(const [n,b,f] of MUTS)ALL.push({cat:'skins',it:skinItem(n+' ('+b+')',b,f,'Mutation')});
 for(const [n,b,f] of SKINS)ALL.push({cat:'skins',it:skinItem(n,b,f,'Chromatic skin')});
+for(const [n,k,f,r,est,range,d] of TRADE)ALL.push({cat:'items',it:{n,r:k,d,how:k==='Gamepass'?'Buy it with Robux in the game shop, or get it from another player in a trade.':'Get it from another player in a trade.',where:'Trading (Value Table → Gamepasses & Items, Value Calculator)',req:'Trading unlocked',get cost(){let v=0;try{v=(JSON.parse(localStorage.getItem('bfg-calc-custom')||'{}')||{})[n]||0;}catch(e){}return (r?r.toLocaleString()+' R$ in the shop. ':'Not sold for Robux. ')+'Trade value: '+range+(v?'. Your value: '+vfmt(v):'')+'.';},kw:'tradable trade gamepass',_img:f}});
 const TIPITEMS=TIPS.map(t=>({n:t.h,r:'Any',how:t.l.join(' '),where:'More Facts',req:'—',cost:'—'}));
 for(const it of TIPITEMS)ALL.push({cat:'More Facts',it});
 
