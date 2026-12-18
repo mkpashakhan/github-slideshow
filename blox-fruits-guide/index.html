@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blox Fruits Guide</title>
-<meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards.">
+<meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards, each with its own drawn icon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,11 @@ section.view.show{display:block}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:6px solid var(--c,#888)}
-.card h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex:1}
+.hd{display:flex;gap:12px;align-items:center;margin:0 0 6px}
+.ic{width:68px;height:68px;flex:none;display:block}
+.tile .ic{width:52px;height:52px;float:left;margin:0 12px 6px 0}
+.rc{display:flex;align-items:center;gap:8px}.rc .ic{width:36px;height:36px}
 .tag{font-family:Nunito;font-size:12px;font-weight:800;padding:3px 9px;border-radius:12px;background:var(--c,#888);color:#fff;flex:none;margin-top:3px}
 .card dl{margin:8px 0 0;display:grid;gap:6px}
 .card dt{font-size:13px;font-weight:800;color:var(--mut)}
@@ -118,6 +122,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gshade" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs></svg>
 <header>
   <div class="wrap">
     <div class="top">
@@ -496,6 +501,131 @@ const TILES=[
 
 const CATN={fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race'};
 
+/* ---------- ICONS (original drawings, one per item) ---------- */
+const E={
+flame:'<path d="M0-9c5 5 7 9 3 13-1-3-3-3-3-1 0 3-6 3-6-2 0-4 6-5 6-10z"/>',
+snow:'<path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+bolt:'<path d="M3-10L-6 2h5l-3 8 9-12H0l3-8z"/>',
+drop:'<path d="M0-9c5 7 7 9 7 12a7 7 0 01-14 0c0-3 2-5 7-12z"/>',
+star:'<path d="M0-9l2.6 6 6.4.5-5 4.2 1.6 6.3L0 4.6-5.6 8l1.6-6.3-5-4.2 6.4-.5z"/>',
+moon:'<path d="M4-8.5A9 9 0 1 0 8.5 4 7 7 0 0 1 4-8.5z"/>',
+heart:'<path d="M0 8L-7 1a4.5 4.5 0 017-6 4.5 4.5 0 017 6z"/>',
+gem:'<path d="M-8-3l4-5h8l4 5L0 9z"/>',
+sun:'<circle r="5"/><path d="M0-10v3M0 7v3M-10 0h3M7 0h3M-7-7l2 2M5 5l2 2M-7 7l2-2M5-5l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+spiral:'<path d="M0 0a2 2 0 014 0 4 4 0 01-8 0 6 6 0 0112 0 8 8 0 01-16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ghost:'<path d="M-7 9V-1a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2z"/>',
+paw:'<circle cy="3" r="4.5"/><circle cx="-6" cy="-3" r="2.3"/><circle cx="-2" cy="-7" r="2.3"/><circle cx="2" cy="-7" r="2.3"/><circle cx="6" cy="-3" r="2.3"/>',
+wing:'<path d="M-9 6C-9-4-2-9 9-9 5-6 6-4 2-3 6-2 5 1 1 1 4 3 2 5-2 5z"/>',
+ring:'<circle r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle r="2.5"/>',
+note:'<path d="M-2 5V-8l8-2v12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="-5" cy="5" r="3.3"/><circle cx="3" cy="3" r="3.3"/>',
+web:'<path d="M0-9V9M-9 0H9M-6-6L6 6M-6 6L6-6M-4-2Q0-4 4-2 2 0 4 2 0 4-4 2-2 0-4-2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+dot:'<circle cy="1" r="7"/><path d="M3-6l3-3" stroke="currentColor" stroke-width="2"/>',
+spike:'<path d="M-9 8L-5-6-1 8zM-3 8L1-9 5 8zM3 8L7-4 9 8z"/>',
+rocket:'<path d="M0-10c4 3 5 8 4 13h-8c-1-5 0-10 4-13zM-4 3l-4 5 4-1zM4 3l4 5-4-1zM-2 5h4l-2 5z"/>',
+fang:'<path d="M-8-7h16L5 0 2 9 0 1-2 9-5 0z"/>',
+horn:'<path d="M-8 8C-8-2-2-8 8-9 2-5 0 0 2 8z"/>',
+cloud:'<path d="M-8 6a4 4 0 010-8 6 6 0 0111-2 4 4 0 015 6 4 4 0 01-2 4z"/>',
+wave:'<path d="M-9 0q3-5 6 0t6 0 6 0M-9 6q3-5 6 0t6 0 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+crack:'<path d="M-2-10L3-3-2 0 4 10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>',
+fist:'<path d="M-8-3h14a2 2 0 012 2v8H-6a2 2 0 01-2-2zM-7-3v-3a2 2 0 014 0v3M-3-3v-4a2 2 0 014 0v4M1-3v-4a2 2 0 014 0v4" stroke="#0005" stroke-width="1"/>',
+skull:'<path d="M0-9a8 8 0 00-8 8c0 3 2 5 3 6v4h10V5c1-1 3-3 3-6a8 8 0 00-8-8z"/><circle cx="-3" cy="-1" r="2.2" fill="#0009"/><circle cx="3" cy="-1" r="2.2" fill="#0009"/>',
+crown:'<path d="M-9 6V-6l5 5 4-7 4 7 5-5V6z"/>',
+gear:'<circle r="6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2.2"/><circle r="3.5"/>',
+bone:'<path d="M-6-6L6 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="-7" cy="-4" r="2.5"/><circle cx="-4" cy="-7" r="2.5"/><circle cx="7" cy="4" r="2.5"/><circle cx="4" cy="7" r="2.5"/>',
+chalice:'<path d="M-7-8h14c0 7-3 10-6 10v4h4v3H-5V6h4V2c-3 0-6-3-6-10z"/>',
+shard:'<path d="M-3-10L6-3 2 10-6 2z"/>',
+coin:'<circle r="8.5"/><path d="M-2-5h3a2.5 2.5 0 010 5h-3zM-2 0h4a2.5 2.5 0 010 5h-4zM-2-5v10" fill="none" stroke="#0007" stroke-width="1.6"/>',
+hide:'<path d="M-8-6q4 2 8 0t8 0q-2 6 0 12-4-2-8 0t-8 0q2-6 0-12z"/>',
+rock:'<path d="M-9 6l2-8 6-4 7 2 3 7-3 4z"/>',
+fish:'<path d="M-9 0q6-7 12 0-6 7-12 0zM3 0l6-5v10z"/>',
+hazard:'<circle r="2"/><path d="M-2.5-3L-5-8a9 9 0 0110 0L2.5-3zM3.5 1.5l5.5 0a9 9 0 01-5 7.5zM-3.5 1.5l-1 7.5A9 9 0 01-9 1.5z"/>',
+bar:'<rect x="-8" y="-6" width="16" height="12" rx="2"/><path d="M-8 0h16M0-6v12" stroke="#0005" stroke-width="1.5"/>',
+mirror:'<rect x="-6" y="-9" width="12" height="18" rx="3"/><path d="M-3-5l5-2M-3 0l6-3" stroke="#fff9" stroke-width="1.5"/>',
+orb:'<circle r="7"/><circle cx="-2.5" cy="-2.5" r="2" fill="#fff9"/>',
+human:'<circle cy="-4" r="4.5"/><path d="M-8 9a8 8 0 0116 0z"/>',
+fin:'<path d="M-9 7C-4 5 1-3 3-10c2 6 4 12 6 17z"/>',
+ears:'<path d="M-5 2c-3-4-3-11-1-11s3 7 3 11zM5 2c3-4 3-11 1-11s-3 7-3 11z"/><circle cy="5" r="5"/>',
+chat:'<path d="M-9-6a3 3 0 013-3h12a3 3 0 013 3v8a3 3 0 01-3 3H-2l-5 4V5h-1a2 2 0 01-1-2z"/><circle cx="-3" cy="-2" r="1.6" fill="#0006"/><circle cx="3" cy="-2" r="1.6" fill="#0006"/>',
+ship:'<path d="M-9 4h18l-3 5H-6zM0 4V-9l7 9zM-1 3h-6l6-8z"/>',
+dragon:'<path d="M-9 4c2-6 6-9 11-9l3-4 1 4c3 1 3 3 3 5l-4 1-2 4H-1l-3 4z"/>'
+};
+const em=(k,x,y,s,col)=>`<g transform="translate(${x} ${y}) scale(${s})" style="color:${col}" fill="currentColor">${E[k]||E.star}</g>`;
+const dark=c=>{const n=parseInt(c.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<110};
+const wrap=(inner,label)=>`<svg class="ic" viewBox="0 0 64 64" role="img" aria-label="${esc(label)} icon">${inner}</svg>`;
+
+const FR={Rocket:['#e8572e','rocket'],Spin:['#39b8e0','spiral'],Blade:['#8c99a3','spike'],Spring:['#5fbf4a','spiral'],Bomb:['#3a3a3a','dot'],Smoke:['#a9a9a9','cloud'],Spike:['#8a6a4a','spike'],Flame:['#ff6a1a','flame'],Ice:['#5cc8f5','snow'],Sand:['#d9b064','wave'],Dark:['#3b2a5e','moon'],Diamond:['#45cfd6','gem'],Light:['#f5cf1f','sun'],Rubber:['#ff7ea8','spiral'],Ghost:['#9d9de8','ghost'],Magma:['#e8401c','flame'],Quake:['#b9c3c9','crack'],Buddha:['#ffab2e','sun'],Love:['#ff5fa2','heart'],Spider:['#5b4a6b','web'],Sound:['#35b4dc','note'],Phoenix:['#3f8fff','wing'],Portal:['#8a5bff','ring'],Rumble:['#4d6dff','bolt'],Pain:['#ff6f6f','paw'],Blizzard:['#8fd3f2','snow'],Gravity:['#5f35c4','ring'],Mammoth:['#a6744a','horn'],'T-Rex':['#4f9a3a','fang'],Dough:['#e6c184','dot'],Shadow:['#2b2440','ghost'],Venom:['#8a2be2','drop'],Control:['#2f93f0','ring'],Spirit:['#ffae3d','star'],Tiger:['#ff8a1a','paw'],Yeti:['#bfe3f5','snow'],Kitsune:['#3d6dff','flame'],Dragon:['#d92b25','dragon']};
+function fruitIcon(name){
+  const [c,e]=FR[name]||['#8e3fd6','star'];
+  const b=dark(c)?'#ffffff':'#06283d';
+  return wrap(`<ellipse cx="32" cy="59" rx="17" ry="3" fill="#0002"/><circle cx="31" cy="35" r="21" fill="${c}"/><circle cx="31" cy="35" r="21" fill="url(#gshade)"/>
+<g stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M15 29q4-5 8 0t8 0 8 0 8 0"/><path d="M12 38q4-5 8 0t8 0 8 0 8 0"/><path d="M17 47q4-5 8 0t8 0 8 0"/></g>
+<path d="M31 14q-1-6 3-9" stroke="#5a3a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 8q9-6 15 1-8 5-15-1z" fill="#3ad16a"/>
+<circle cx="50" cy="50" r="11" fill="${b}" stroke="${c}" stroke-width="2.5"/>${em(e,50,50,.72,c)}`,name);
+}
+
+const BL={
+kat:(B,H)=>`<path d="M30 6q7 16 4 38h-4q2-21 0-38z" fill="${B}"/><rect x="25" y="44" width="14" height="4" rx="2" fill="${H}"/><rect x="30" y="48" width="4" height="12" rx="2" fill="${H}"/>`,
+broad:(B,H)=>`<path d="M27 44V12l5-7 5 7v32z" fill="${B}"/><path d="M32 8v34" stroke="#0002" stroke-width="1.5"/><rect x="21" y="44" width="22" height="5" rx="2" fill="${H}"/><rect x="30" y="49" width="4" height="10" rx="2" fill="${H}"/><circle cx="32" cy="60" r="2.5" fill="${H}"/>`,
+tri:(B,H)=>`<rect x="30.5" y="18" width="3" height="44" fill="${H}"/><path d="M23 22V9l3 3v6h4V5l2-4 2 4v13h4v-6l3-3v13z" fill="${B}"/>`,
+scythe:(B,H)=>`<rect x="30.5" y="6" width="3" height="56" rx="1.5" fill="${H}"/><path d="M33 8Q10 6 4 28 14 14 33 16z" fill="${B}"/>`,
+mace:(B,H)=>`<rect x="30.5" y="28" width="3" height="32" fill="${H}"/><path d="M32 5v6M32 29v5M16 19h6M42 19h6M21 8l4 4M43 8l-4 4" stroke="${B}" stroke-width="3.5"/><circle cx="32" cy="19" r="10" fill="${B}"/>`,
+pole:(B,H)=>`<rect x="30.5" y="16" width="3" height="46" fill="${H}"/><path d="M32 3l5 8-5 8-5-8z" fill="${B}"/><rect x="28" y="18" width="8" height="3" fill="${B}"/>`,
+double:(B,H)=>`<rect x="30.5" y="18" width="3" height="28" fill="${H}"/><path d="M32 2l5 8-5 9-5-9zM32 62l5-8-5-9-5 9z" fill="${B}"/>`,
+saw:(B,H)=>`<path d="M26 44V8h9v36z" fill="${B}"/><path d="M35 9l4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4 3" fill="${B}" stroke="${B}" stroke-width="1.5"/><rect x="23" y="44" width="16" height="4" rx="2" fill="${H}"/><rect x="28" y="48" width="4" height="12" rx="2" fill="${H}"/>`,
+dagger:(B,H)=>`<path d="M28 40V22l4-10 4 10v18z" fill="${B}"/><rect x="22" y="40" width="20" height="4" rx="2" fill="${H}"/><rect x="30" y="44" width="4" height="12" rx="2" fill="${H}"/><circle cx="32" cy="57" r="2.5" fill="${H}"/>`,
+pipe:(B,H)=>`<rect x="28" y="8" width="8" height="52" rx="3" fill="${B}"/><rect x="26" y="8" width="12" height="6" rx="2" fill="${H}"/><rect x="26" y="54" width="12" height="6" rx="2" fill="${H}"/>`,
+cane:(B,H)=>`<rect x="30" y="14" width="4" height="48" rx="2" fill="${H}"/><path d="M32 16q0-10 9-10t9 8" stroke="${B}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 22v16" stroke="${B}" stroke-width="5"/>`
+};
+// name: [shape, blade colour, hilt colour, count]
+const SW={'Katana':['kat','#dfe8ee','#2b2b2b',1],'Cutlass':['broad','#dfe8ee','#b08a2e',1],'Dual Katana':['kat','#dfe8ee','#2b2b2b',2],'Iron Mace':['mace','#7c8a94','#5a3a1a',1],'Triple Katana':['kat','#dfe8ee','#2b2b2b',3],'Pipe':['pipe','#8a98a2','#5b6770',1],'Dual-Headed Blade':['double','#dfe8ee','#6b3f1a',1],'Soul Cane':['cane','#7d4ad6','#3a2a50',1],'Bisento':['pole','#dfe8ee','#8a5a2b',1],'Saber':['broad','#f4f7f9','#e0b52e',1],'Pole (1st Form)':['pole','#ffd23f','#c48a1a',1],'Shark Saw':['saw','#8fb7c9','#3a5866',1],'Trident':['tri','#f0c84a','#8a5a2b',1],"Warden's Sword":['broad','#a7b3bb','#3a3a3a',1],'Shisui / Wando / Saddi':['kat','#c9b6ff','#3b1d5e',3],'True Triple Katana':['kat','#ffffff','#e0b52e',3],'Rengoku':['kat','#ff6a3d','#2b2b2b',1],'Midnight Blade':['kat','#4a3a7a','#1a1a2a',1],'Dragon Trident':['tri','#e0302b','#5a1a1a',1],'Longsword':['broad','#cfe3ee','#3b5bdb',1],'Jitte':['dagger','#b9c3c9','#7a1f1f',1],'Dark Blade (Yoru)':['kat','#1d1d24','#3ad16a',1],'Yama':['kat','#c23030','#2b1a1a',1],'Tushita':['kat','#ffe6a8','#e0b52e',1],'Cursed Dual Katana (CDK)':['kat','#a4123f','#ffe6a8',2],'Hallow Scythe':['scythe','#ff8a2a','#3a2a1a',1],'Dark Dagger':['dagger','#3b2a5e','#1a1a1a',1],'Canvander':['broad','#3fa9ff','#e0b52e',1],'Buddy Sword':['broad','#ff7ea8','#ffd23f',1],'Spikey Trident':['tri','#ff9ad1','#8a3a6a',1]};
+function swordIcon(name){
+  if(name==='Fox Lamp')return wrap(`<circle cx="32" cy="32" r="29" fill="#3d6dff" opacity=".18"/><path d="M26 15h12M32 6v9" stroke="#e0b52e" stroke-width="3"/><rect x="21" y="17" width="22" height="32" rx="9" fill="#3d6dff"/><rect x="25" y="49" width="14" height="5" rx="2" fill="#e0b52e"/>${em('flame',32,33,.9,'#cfe0ff')}`,name);
+  const [s,B,H,n]=SW[name]||['kat','#dfe8ee','#333',1];
+  const angs=n===1?[45]:n===2?[45,-45]:[45,-45,0];
+  return wrap(`<circle cx="32" cy="32" r="29" fill="${B}" opacity=".22"/><circle cx="32" cy="32" r="29" fill="none" stroke="${H}" stroke-opacity=".35" stroke-width="2"/>${angs.map(a=>`<g transform="rotate(${a} 32 32)" stroke="#06283d" stroke-opacity=".6" stroke-width="1.3" stroke-linejoin="round">${BL[s](B,H)}</g>`).join('')}`,name);
+}
+
+const GUN={
+pistol:(B,H)=>`<rect x="8" y="20" width="44" height="9" rx="2" fill="${B}"/><rect x="48" y="17" width="4" height="4" fill="${B}"/><path d="M12 29h13l-4 22H9z" fill="${H}"/><path d="M25 29q2 9-5 9" fill="none" stroke="${B}" stroke-width="2.5"/>`,
+rifle:(B,H)=>`<rect x="6" y="25" width="54" height="6" rx="2" fill="${B}"/><path d="M4 28h24l-6 16H4z" fill="${H}"/><rect x="32" y="21" width="12" height="4" rx="1" fill="${B}"/><path d="M28 31q2 6-3 7" fill="none" stroke="${B}" stroke-width="2"/>`,
+sling:(B,H)=>`<path d="M32 60V36M32 36L19 9M32 36l13-27" stroke="${H}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M19 11q13 14 26 0" stroke="${B}" stroke-width="2.5" fill="none"/>`,
+cannon:(B,H)=>`<path d="M12 36l40-16 5 11-40 16z" fill="${B}"/><circle cx="22" cy="46" r="11" fill="${H}"/><circle cx="22" cy="46" r="4" fill="#0005"/>`,
+bow:(B,H)=>`<path d="M22 5q28 27 0 54" stroke="${B}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 5v54" stroke="${H}" stroke-width="1.5"/><path d="M8 32h46M48 27l6 5-6 5" stroke="${H}" stroke-width="2.5" fill="none"/>`,
+guitar:(B,H)=>`<rect x="32" y="4" width="5" height="34" rx="2" fill="${H}" transform="rotate(35 34 21)"/><circle cx="23" cy="45" r="13" fill="${B}"/><circle cx="31" cy="34" r="9" fill="${B}"/><circle cx="25" cy="42" r="3.5" fill="#0006"/>`
+};
+const GN={Slingshot:['sling','#8a5a2b','#b07a3a'],Musket:['rifle','#5b6770','#8a5a2b'],Flintlock:['pistol','#5b6770','#8a5a2b'],'Refined Slingshot':['sling','#e0b52e','#6b3f1a'],'Refined Flintlock':['pistol','#a7b3bb','#6b3f1a'],Cannon:['cannon','#3a3a3a','#8a5a2b'],'Bizarre Rifle':['rifle','#7d4ad6','#3a2a50'],Kabucha:['sling','#3ad16a','#2f6b3a'],'Serpent Bow':['bow','#2fa36b','#e0b52e'],'Soul Guitar':['guitar','#5b2a8a','#c9b6ff']};
+function gunIcon(name){
+  const [s,B,H]=GN[name]||['pistol','#5b6770','#8a5a2b'];
+  return wrap(`<circle cx="32" cy="32" r="29" fill="${B}" opacity=".18"/><g stroke="#06283d" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round">${GUN[s](B,H)}</g>`,name);
+}
+
+const ML={Combat:['#c9a27a','star'],'Dark Step (Black Leg)':['#2b2440','moon'],Electro:['#f5c51f','bolt'],'Water Kung Fu (Fishman Karate)':['#2f93f0','drop'],'Dragon Breath (Dragon Claw)':['#ff6a1a','flame'],Superhuman:['#ffb22e','star'],'Death Step':['#4a2a6a','flame'],'Sharkman Karate':['#1f6fc4','fin'],'Electric Claw':['#35b4dc','bolt'],'Dragon Talon':['#d92b25','dragon'],Godhuman:['#e8c45a','sun'],'Sanguine Art':['#a10f2b','drop']};
+function meleeIcon(name){
+  const [c,e]=ML[name]||['#c9a27a','star'];
+  return wrap(`<circle cx="32" cy="32" r="29" fill="${c}" opacity=".22"/><circle cx="30" cy="30" r="20" fill="${c}" opacity=".45"/>${em('fist',29,31,1.75,'#ffd9b8')}<circle cx="50" cy="50" r="11" fill="${dark(c)?'#fff':'#06283d'}" stroke="${c}" stroke-width="2.5"/>${em(e,50,50,.72,c)}`,name);
+}
+
+// generic emblem badge: [emblem, colour]
+const EMB={
+ materials:{'Leather':['hide','#a0612a'],'Scrap Metal':['gear','#7c8a94'],'Magma Ore':['rock','#e8401c'],'Angel Wings':['wing','#8fa6b8'],'Fish Tail':['fish','#2f93f0'],'Radioactive Material':['hazard','#9bd12a'],'Mystic Droplet':['drop','#35b4dc'],'Vampire Fang':['fang','#b0102a'],'Ectoplasm':['ghost','#5fd6a8'],'Dark Fragment':['shard','#3b2a5e'],'Fist of Darkness':['fist','#3b2a5e'],'Dragon Scale':['gem','#d92b25'],'Conjured Cocoa':['bar','#6b3f1a'],'Bones':['bone','#d8cfb8'],'Demonic Wisp':['flame','#8a2be2'],'Leviathan Heart':['heart','#1f6fc4'],"God's Chalice":['chalice','#e0b52e'],'Sweet Chalice':['chalice','#ff7ea8'],'Mirror Fractal':['mirror','#7fd6ff'],'Hallow Essence':['orb','#ff8a2a'],'Fragments':['shard','#8a5bff'],'Beli':['coin','#e0b52e']},
+ bosses:{'Reach the Second Sea':['ship','#2f7fd8'],'Reach the Third Sea':['ship','#8e3fd6'],'Darkbeard':['skull','#3b2a5e'],'Awakened Ice Admiral':['snow','#5cc8f5'],'Tide Keeper':['wave','#1f6fc4'],'Cursed Captain':['ghost','#5fd6a8'],'Order (Law raid)':['ring','#e63a2e'],'Elite Hunter targets':['skull','#c23030'],'rip_indra True Form':['crown','#e0b52e'],'Dough King':['crown','#e6c184'],'Soul Reaper':['skull','#ff8a2a'],'Leviathan':['fin','#1f6fc4']},
+ races:{'Human':['human','#e0a070'],'Shark (Fishman)':['fin','#1f6fc4'],'Angel (Skypiea)':['wing','#e0b52e'],'Rabbit (Mink)':['ears','#c9a27a'],'Ghoul':['skull','#5fd6a8'],'Cyborg':['gear','#7c8a94'],'Draco':['dragon','#d92b25']}
+};
+function badge(e,c,label){return wrap(`<circle cx="32" cy="32" r="29" fill="${c}" opacity=".2"/><circle cx="32" cy="32" r="29" fill="none" stroke="${c}" stroke-width="2.5"/>${em(e,32,32,2,c)}`,label)}
+
+function icon(it,cat){
+  if(cat==='fruits')return fruitIcon(it.n);
+  if(cat==='swords')return swordIcon(it.n);
+  if(cat==='guns')return gunIcon(it.n);
+  if(cat==='melee')return meleeIcon(it.n);
+  if(cat==='discord')return badge('chat','#5865f2',it.n);
+  const m=EMB[cat]&&EMB[cat][it.n];
+  if(m)return badge(m[0],m[1],it.n);
+  if(cat==='races')return badge('star','#ff2e74',it.n);
+  return badge('star','#4cc9f0',it.n);
+}
+const TILEIC={fruits:()=>fruitIcon('Dragon'),swords:()=>swordIcon('Cursed Dual Katana (CDK)'),melee:()=>meleeIcon('Godhuman'),guns:()=>gunIcon('Flintlock'),races:()=>badge('wing','#ff2e74','Races'),materials:()=>badge('gem','#d92b25','Materials'),bosses:()=>badge('skull','#3b2a5e','Bosses'),discord:()=>badge('chat','#5865f2','Discord'),'more-facts':()=>badge('star','#e0b52e','More Facts')};
+
 /* ---------- HELPERS ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -506,7 +636,7 @@ function card(it,cat,showCat){
   const rows=isLink?
     `<dt>About</dt><dd>${esc(it.how)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>`:
     `<dt>How to get</dt><dd>${esc(it.how)}</dd><dt>Where</dt><dd>${esc(it.where)}</dd><dt>Requirements</dt><dd>${esc(it.req)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>${it.type?`<dt>Type</dt><dd>${esc(it.type)}</dd>`:''}${it.note?`<dt>Note</dt><dd>${esc(it.note)}</dd>`:''}`;
-  return `<article class="card" style="--c:${c}">${showCat?`<div class="cat">${esc(CATN[cat]||cat)}</div>`:''}<h3>${esc(it.n)}<span class="tag">${esc(it.r)}</span></h3><dl>${rows}</dl>${isLink?`<a class="btn" style="background:#5865f2;margin-top:10px" href="${esc(it.where)}">Open on Discord</a>`:''}</article>`;
+  return `<article class="card" style="--c:${c}">${showCat?`<div class="cat">${esc(CATN[cat]||cat)}</div>`:''}<div class="hd">${icon(it,cat)}<h3>${esc(it.n)}<span class="tag">${esc(it.r)}</span></h3></div><dl>${rows}</dl>${isLink?`<a class="btn" style="background:#5865f2;margin-top:10px" href="${esc(it.where)}">Open on Discord</a>`:''}</article>`;
 }
 
 function renderCat(cat,filter){
@@ -528,12 +658,12 @@ document.querySelectorAll('.tools').forEach(t=>{
 ['fruits','swords','melee','guns','materials','bosses','discord'].forEach(c=>renderCat(c));
 
 /* home */
-$('#tiles').innerHTML=TILES.map(([h,t,s,n])=>`<a class="tile" href="#${h}"><span class="n">${n}</span><b>${t}</b><span>${s}</span></a>`).join('');
+$('#tiles').innerHTML=TILES.map(([h,t,s,n])=>`<a class="tile" href="#${h}">${TILEIC[h]()}<span class="n">${n}</span><b>${t}</b><span>${s}</span></a>`).join('');
 $('#seas').innerHTML=SEAS.map(s=>`<div class="sea"><b>${s.n}</b><div class="bar"><i style="left:${s.a/2800*100}%;width:${(s.b-s.a)/2800*100}%;background:${s.c}">Lv ${s.a.toLocaleString()}–${s.b.toLocaleString()}</i></div></div>`).join('');
 
 /* races */
 $('#steps').innerHTML=STEPS.map(s=>`<div class="step"><div class="v">${s.v}</div><b>${s.t}</b><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('#racetable').innerHTML=RACES.map(r=>`<tr><td><b>${esc(r.race)}</b></td><td>${esc(r.get)}</td><td>${esc(r.v3)}</td><td>${esc(r.v4)}</td></tr>`).join('');
+$('#racetable').innerHTML=RACES.map(r=>`<tr><td><span class="rc">${icon({n:r.race},'races')}<b>${esc(r.race)}</b></span></td><td>${esc(r.get)}</td><td>${esc(r.v3)}</td><td>${esc(r.v4)}</td></tr>`).join('');
 const raceItems=RACES.map(r=>({n:r.race,r:'Any',how:r.get,where:'See the V1–V4 steps above',req:'V3: '+r.v3,cost:'V4 trial: '+r.v4}));
 $('#c-races').innerHTML=raceItems.map(i=>card(i,'races')).join('');
 
