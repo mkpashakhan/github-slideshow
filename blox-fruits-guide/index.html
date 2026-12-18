@@ -205,7 +205,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="view" id="v-swords"><div class="wrap">
   <h2>Swords</h2>
-  <p class="lead">Swords are bought from dealers, dropped by bosses, or earned through puzzles. Higher tier swords usually need you to be in the right sea and level.</p>
+  <p class="lead">Every sword with its picture, rarity, a short description and how to get it. Filter by rarity below. Swords are bought from dealers, dropped by bosses, or earned through puzzles. Rarities follow community guides, and a few of them disagree.</p>
   <div class="tools" data-for="swords"></div><div class="cards" id="c-swords"></div>
 </div></section>
 
@@ -445,6 +445,41 @@ discord:[
 };
 
 const VALUES=[['West Dragon','2.88B'],['East Dragon','2.40B'],['Kitsune','480M'],['Magnet','340M'],['Venom','100M'],['Control','90M'],['Tiger','80M'],['Yeti','70M'],['Gas','60M'],['Dough','30M'],['T-Rex','20M'],['Lightning','20M'],['Buddha','10M'],['Portal','10M'],['Spirit','10M'],['Gravity','10M'],['Mammoth','10M'],['Pain','10M'],['Shadow','6.5M'],['Blizzard','5M'],['Phoenix','2.75M'],['Sound','2.5M'],['Creation','2M'],['Love','1.5M'],['Spider','1.5M'],['Magma','1.15M'],['Quake','1M'],['Diamond','1M'],['Light','800K'],['Ghost','800K'],['Eagle','800K'],['Rubber','700K'],['Ice','550K'],['Sand','420K'],['Dark','400K'],['Flame','250K'],['Spike','180K'],['Smoke','100K'],['Bomb','80K'],['Spring','60K'],['Blade','50K'],['Spin','7.5K'],['Rocket','5K']];
+const SWD={
+'Katana':['Common','A simple starter katana with fast, light slashes. Good for your first levels.'],
+'Cutlass':['Common','A curved pirate sword with a bit more reach than the Katana. Another easy starter pick.'],
+'Dual Katana':['Common','Two katanas at once for quicker combos. A good early upgrade in the First Sea.'],
+'Iron Mace':['Common','A heavy spiked mace that hits hard but swings slowly.'],
+'Triple Katana':['Uncommon','Three-sword style with wide slashing moves. Solid until you reach the Second Sea.'],
+'Pipe':['Uncommon','A metal pipe used as a club, with strong knockback moves.'],
+'Dual-Headed Blade':['Uncommon','A staff with a blade on each end that spins to hit enemies all around you.'],
+'Soul Cane':['Rare','A purple cane with ghostly magic attacks and good area damage in the First Sea.'],
+'Bisento':['Rare','A long glaive with big sweeping attacks and long reach.'],
+'Saber':['Legendary','An elegant sword with a fast dash slash. One of the best First Sea swords, and it can be upgraded to Saber V2.'],
+'Pole (1st Form)':['Legendary','A golden staff charged with the Thunder God\'s lightning. Long range and stunning hits.'],
+'Shark Saw':['Uncommon','A jagged saw blade that shreds enemies. Can be upgraded to Shark Saw V2.'],
+'Trident':['Rare','A three-pronged spear with long thrusting attacks.'],
+"Warden's Sword":['Rare','A heavy prison guard blade with strong single hits.'],
+'Shisui / Wando / Saddi':['Legendary','Three legendary katanas from the Legendary Sword Dealer. Each is strong alone, and owning all three unlocks the True Triple Katana.'],
+'True Triple Katana':['Mythical','All three legendary katanas combined into one moveset. One of the strongest swords of the Second Sea.'],
+'Rengoku':['Legendary','A fiery katana with flame slashes and a great dash move.'],
+'Midnight Blade':['Legendary','A dark, cursed blade with shadowy slashes, traded for Ectoplasm.'],
+'Dragon Trident':['Rare','A red trident with water and dragon-like attacks.'],
+'Longsword':['Rare','A long, straight blade with big reach and spinning attacks.'],
+'Jitte':['Rare','A short blunt truncheon with quick strikes.'],
+'Dark Blade (Yoru)':['Mythical','The famous black blade. Strong dark slashes, and the gamepass also boosts your sword damage.'],
+'Yama':['Legendary','A crimson cursed katana. One of the two swords needed for the Cursed Dual Katana.'],
+'Tushita':['Legendary','A holy golden katana with bright, fast slashes. The other half of the Cursed Dual Katana.'],
+'Cursed Dual Katana (CDK)':['Mythical','Yama and Tushita fused together. One of the best swords in the game for both PvP and grinding.'],
+'Hallow Scythe':['Mythical','A huge Halloween scythe with spinning, area-wide fire attacks.'],
+'Dark Dagger':['Legendary','A fast, dark dagger with quick, high-damage combos.'],
+'Canvander':['Legendary','A blue blade with long-range wind slashes.'],
+'Buddy Sword':['Legendary','A pink, candy-themed sword with big, colourful area attacks.'],
+'Spikey Trident':['Legendary','A pink spiked trident from the Sea of Treats with long thrusts.'],
+'Fox Lamp':['Mythical','A blue fox-fire lantern from the Kitsune event that throws spirit flames.']
+};
+D.swords.forEach(x=>{const v=SWD[x.n];if(v){x.ra=v[0];x.d=v[1];}});
+const RORD=['Common','Uncommon','Rare','Legendary','Mythical'];
 const RACES=[
  {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
  {race:'Shark (Fishman)',get:'Random at the start, or reroll.',v3:'Kill a Sea Beast.',v4:'Survive the sea and beat the trial Sea Beast.'},
@@ -605,10 +640,46 @@ function gunIcon(name){
   return wrap(`${TILE(glow)}<g transform="translate(32 32) scale(.86) translate(-32 -32)">${art((b=B,h=H,g=G)=>GUN[s](b,h,g),glow)}</g>`,name);
 }
 
-const ML={Combat:['#c9a27a','star'],'Dark Step (Black Leg)':['#2b2440','moon'],Electro:['#f5c51f','bolt'],'Water Kung Fu (Fishman Karate)':['#2f93f0','drop'],'Dragon Breath (Dragon Claw)':['#ff6a1a','flame'],Superhuman:['#ffb22e','star'],'Death Step':['#4a2a6a','flame'],'Sharkman Karate':['#1f6fc4','fin'],'Electric Claw':['#35b4dc','bolt'],'Dragon Talon':['#d92b25','dragon'],Godhuman:['#e8c45a','sun'],'Sanguine Art':['#a10f2b','drop']};
+// melee pictures: glossy tile + effect + detailed fist
+const FX={
+burst:(a,b)=>`<path d="M32 4l5 12 13-5-6 12 13 6-13 5 6 12-13-5-5 12-5-12-13 5 6-12-13-5 13-6-6-12 13 5z" fill="${a}" stroke="${OL}" stroke-width="1.2"/><path d="M32 12l3 8 8-3-4 8 8 4-8 3 4 8-8-3-3 8-3-8-8 3 4-8-8-3 8-4-4-8 8 3z" fill="${b}"/>`,
+flames:(a,b)=>[[13,34,1.5,-20],[51,34,1.5,20],[32,13,1.4,0]].map(([x,y,s,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="${FLM}" fill="${a}" stroke="${OL}" stroke-width=".9"/><g transform="translate(0 2) scale(.55)"><path d="${FLM}" fill="${b}"/></g></g>`).join(''),
+bolts:a=>[[12,28,1.45,-15],[52,32,1.3,15]].map(([x,y,s,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M3-10L-6 2h5l-3 8 9-12H0l3-8z" fill="${a}" stroke="${OL}" stroke-width=".9" stroke-linejoin="round"/></g>`).join(''),
+water:(a,b)=>`<path d="M9 46Q5 18 33 9" stroke="${OL}" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M9 46Q5 18 33 9" stroke="${a}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M55 20Q60 47 33 57" stroke="${OL}" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M55 20Q60 47 33 57" stroke="${a}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 40Q8 20 30 12M54 26Q57 46 36 54" stroke="${b}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+claws:a=>`<path d="M39 5l13 19M45 3l11 16M33 8l13 19" stroke="${OL}" stroke-width="5.5" stroke-linecap="round"/><path d="M39 5l13 19M45 3l11 16M33 8l13 19" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`,
+fin:a=>`<path d="M40 22C45 18 49 10 50 3c3 6 6 13 9 19z" fill="${a}" stroke="${OL}" stroke-width="1.3"/><path d="M47 18c2-4 3-8 3-12 1 4 2 8 4 12z" fill="#fff" opacity=".45"/>`,
+dragon:a=>`<g transform="translate(50 13) scale(1.15)"><path d="${E.dragon.match(/d="([^"]+)"/)[1]}" fill="${a}" stroke="${OL}" stroke-width="1.1"/></g>`,
+drops:a=>[[12,16,1],[53,14,.8],[10,50,.7],[55,48,.6]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-9c5 7 7 9 7 12a7 7 0 01-14 0c0-3 2-5 7-12z" fill="${a}" stroke="${OL}" stroke-width="1.2"/></g>`).join(''),
+rays:a=>`<g stroke="${a}" stroke-width="4" stroke-linecap="round">${[0,30,60,90,120,150,180,210,240,270,300,330].map(r=>`<path d="M32 32L32 4" transform="rotate(${r} 32 32)"/>`).join('')}</g>`
+};
+const FLM='M0-9c5 5 7 9 3 13-1-3-3-3-3-1 0 3-6 3-6-2 0-4 6-5 6-10z';
+const FRONT=['fin','dragon'];
+const FIST=(band,skin='#ffd2a8')=>`<g stroke="${OL}" stroke-width="1.6" stroke-linejoin="round">
+<rect x="22" y="47" width="20" height="10" rx="3" fill="${band}"/>
+<rect x="18" y="27" width="28" height="23" rx="8" fill="${skin}"/>
+<rect x="18" y="20" width="7.5" height="14" rx="3.7" fill="${skin}"/><rect x="25" y="18.5" width="7.5" height="15" rx="3.7" fill="${skin}"/><rect x="32" y="18.5" width="7.5" height="15" rx="3.7" fill="${skin}"/><rect x="39" y="20" width="7" height="14" rx="3.5" fill="${skin}"/>
+<path d="M17 38q0-6 7-6h10q4.5 0 4.5 4t-4.5 4H24q-7 0-7-2z" fill="${skin}"/></g>
+<path d="M20 22.5h3M27 21h3M34 21h3M41 22.5h2.5" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M23 49h18" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>`;
+const ML={
+ 'Combat':{g:'#ffcf3f',b:'#c9a27a',fx:[['burst','#ffd23f','#fff3b0']]},
+ 'Dark Step (Black Leg)':{g:'#7d4ad6',b:'#2b2440',fx:[['flames','#3b2a5e','#b38bff']]},
+ 'Electro':{g:'#ffd23f',b:'#3a5bdb',fx:[['bolts','#ffd23f']]},
+ 'Water Kung Fu (Fishman Karate)':{g:'#2f93f0',b:'#1f6fc4',fx:[['water','#2f93f0','#bfe9ff']]},
+ 'Dragon Breath (Dragon Claw)':{g:'#ff6a1a',b:'#c23030',fx:[['flames','#ff6a1a','#ffd23f'],['claws','#fff3d6']]},
+ 'Superhuman':{g:'#ffb22e',b:'#e0b52e',fx:[['burst','#ffb22e','#fff3b0'],['bolts','#fff06a']]},
+ 'Death Step':{g:'#6a2aa8',b:'#1a1a2a',fx:[['flames','#1a1a2a','#8a5bff']]},
+ 'Sharkman Karate':{g:'#1f6fc4',b:'#1f6fc4',fx:[['water','#1f6fc4','#bfe9ff'],['fin','#2f7fd8']]},
+ 'Electric Claw':{g:'#35b4dc',b:'#1f6fc4',fx:[['bolts','#7fe3ff'],['claws','#e8fbff']]},
+ 'Dragon Talon':{g:'#d92b25',b:'#5a1a1a',fx:[['flames','#d92b25','#ffb22e'],['dragon','#e0302b']]},
+ 'Godhuman':{g:'#ffe27a',b:'#e0b52e',fx:[['rays','#fff0b3'],['burst','#ffe27a','#ffffff']]},
+ 'Sanguine Art':{g:'#c2102e',b:'#3a0a12',fx:[['drops','#c2102e'],['claws','#ff6a7a']]}
+};
 function meleeIcon(name){
-  const [c,e]=ML[name]||['#c9a27a','star'];
-  return wrap(`<circle cx="32" cy="32" r="29" fill="${c}" opacity=".22"/><circle cx="30" cy="30" r="20" fill="${c}" opacity=".45"/>${em('fist',29,31,1.75,'#ffd9b8')}<circle cx="50" cy="50" r="11" fill="${dark(c)?'#fff':'#06283d'}" stroke="${c}" stroke-width="2.5"/>${em(e,50,50,.72,c)}`,name);
+  const m=ML[name]||ML.Combat;
+  const back=m.fx.filter(f=>!FRONT.includes(f[0])).map(([k,a,b])=>FX[k](a,b)).join('');
+  const front=m.fx.filter(f=>FRONT.includes(f[0])).map(([k,a,b])=>FX[k](a,b)).join('');
+  return wrap(`${TILE(m.g)}<g transform="translate(32 32) scale(.9) translate(-32 -32)">${back}${FIST(m.b)}${front}</g>`,name);
 }
 
 // generic emblem badge: [emblem, colour]
@@ -638,23 +709,23 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function card(it,cat,showCat){
-  const c=RC[it.r]||'#888';
+  const c=RC[it.ra||it.r]||'#888';
   const isLink=cat==='discord';
   const rows=isLink?
     `<dt>About</dt><dd>${esc(it.how)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>`:
-    `<dt>How to get</dt><dd>${esc(it.how)}</dd><dt>Where</dt><dd>${esc(it.where)}</dd><dt>Requirements</dt><dd>${esc(it.req)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>${it.type?`<dt>Type</dt><dd>${esc(it.type)}</dd>`:''}${it.note?`<dt>Note</dt><dd>${esc(it.note)}</dd>`:''}`;
-  return `<article class="card" style="--c:${c}">${showCat?`<div class="cat">${esc(CATN[cat]||cat)}</div>`:''}<div class="hd">${icon(it,cat)}<h3>${esc(it.n)}<span class="tag">${esc(it.r)}</span></h3></div><dl>${rows}</dl>${isLink?`<a class="btn" style="background:#5865f2;margin-top:10px" href="${esc(it.where)}">Open on Discord</a>`:''}</article>`;
+    `${it.d?`<dt>About</dt><dd>${esc(it.d)}</dd>`:''}${it.ra?`<dt>Rarity</dt><dd>${esc(it.ra)}</dd><dt>Sea</dt><dd>${esc(it.r)}</dd>`:''}<dt>How to get</dt><dd>${esc(it.how)}</dd><dt>Where</dt><dd>${esc(it.where)}</dd><dt>Requirements</dt><dd>${esc(it.req)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>${it.type?`<dt>Type</dt><dd>${esc(it.type)}</dd>`:''}${it.note?`<dt>Note</dt><dd>${esc(it.note)}</dd>`:''}`;
+  return `<article class="card" style="--c:${c}">${showCat?`<div class="cat">${esc(CATN[cat]||cat)}</div>`:''}<div class="hd">${icon(it,cat)}<h3>${esc(it.n)}<span class="tag">${esc(it.ra||it.r)}</span></h3></div><dl>${rows}</dl>${isLink?`<a class="btn" style="background:#5865f2;margin-top:10px" href="${esc(it.where)}">Open on Discord</a>`:''}</article>`;
 }
 
 function renderCat(cat,filter){
-  const list=D[cat].filter(i=>!filter||filter==='All'||i.r===filter);
+  const list=D[cat].filter(i=>!filter||filter==='All'||(i.ra||i.r)===filter);
   $('#c-'+cat).innerHTML=list.length?list.map(i=>card(i,cat)).join(''):'<p class="empty">Nothing here.</p>';
 }
 
 /* filters */
 document.querySelectorAll('.tools[data-for]').forEach(t=>{
   const cat=t.dataset.for;
-  const opts=['All',...new Set(D[cat].map(i=>i.r))];
+  const opts=['All',...[...new Set(D[cat].map(i=>i.ra||i.r))].sort((a,b)=>RORD.indexOf(a)-RORD.indexOf(b))];
   t.innerHTML=opts.map(o=>`<button class="chip${o==='All'?' on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
   t.addEventListener('click',e=>{
     const b=e.target.closest('.chip');if(!b)return;
@@ -712,7 +783,7 @@ function doSearch(){
   const words=s.split(/\s+/);
   const scored=ALL.map(x=>{
     const name=x.it.n.toLowerCase();
-    const hay=[x.it.n,x.it.how,x.it.where,x.it.req,x.it.cost,x.it.r,x.it.note||'',CATN[x.cat]||x.cat].join(' ').toLowerCase();
+    const hay=[x.it.n,x.it.how,x.it.where,x.it.req,x.it.cost,x.it.r,x.it.note||'',x.it.d||'',x.it.ra||'',CATN[x.cat]||x.cat].join(' ').toLowerCase();
     if(!words.every(w=>hay.includes(w)))return null;
     let sc=0;if(name===s)sc+=100;if(name.startsWith(s))sc+=50;if(name.includes(s))sc+=25;
     return {x,sc};
