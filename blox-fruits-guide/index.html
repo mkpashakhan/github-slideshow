@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blox Fruits Guide</title>
 <link rel="icon" href="logo.webp">
-<meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, a fruit trade value table, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards, each with its own drawn icon.">
+<meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, a fruit trade value table, a trade value calculator, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards, each with its own drawn icon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -119,6 +119,45 @@ th{background:var(--sea);color:#fff;font-weight:800}
 .vbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff2e74);border-radius:7px}
 @media(max-width:600px){.vb{display:none}.vt td:nth-child(3){display:none}}
 
+/* calculator */
+#v-calculator.show{padding:0}
+.calc{background:radial-gradient(circle at 15% 35%,#0f5a8a66,transparent 45%),radial-gradient(circle at 85% 60%,#6a2aa866,transparent 45%),linear-gradient(#0a1626,#160f2e);color:#e6f0ff;padding:34px 0 50px;min-height:calc(100vh - 130px)}
+.calc .lead{color:#a9bdd6}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;margin-top:34px}
+.side{--g:#3fd0ff;border:2px solid var(--g);border-radius:20px;padding:36px 18px 18px;position:relative;background:#0e2236cc;box-shadow:0 0 26px #3fd0ff55,inset 0 0 30px #3fd0ff22}
+.side.them{--g:#c06bff;background:#24143ccc;box-shadow:0 0 26px #c06bff55,inset 0 0 30px #c06bff22}
+.lab{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:"Lilita One";font-size:30px;line-height:1.2;color:var(--g);background:#0b1526;border:2px solid var(--g);border-radius:12px;padding:2px 24px}
+.tot{text-align:center;font-weight:800;font-size:18px;margin-bottom:14px}.tot b{color:var(--g)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{min-height:150px;border:2px solid var(--g);border-radius:14px;background:#ffffff08;color:var(--g);font:400 54px/1 Nunito,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:10px;width:100%}
+button.slot:hover{background:#ffffff16}
+.slot img{width:84px;height:84px;border-radius:12px}
+.slot .sn{font-size:15px;font-weight:800;color:#fff;margin-top:6px;text-align:center}
+.slot .sv{font-size:14px;color:var(--g);font-weight:800}
+.slot .rm{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;cursor:pointer}
+.meter{margin-top:14px;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:14px;color:#a9bdd6}
+.meter b{color:#fff;text-align:right}.mb{grid-column:1/-1;height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.mb i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.vsc{width:110px;height:110px;border-radius:50%;border:4px solid #c9d3e0;display:grid;place-items:center;font-family:"Lilita One";font-size:44px;color:#dfe7f0;background:#1a2233;box-shadow:0 0 30px #ffffff22}
+.verdict{margin:28px auto 0;max-width:600px;text-align:center;border-radius:16px;padding:14px 18px;border:2px solid #ffffff33;background:#ffffff0d;font-weight:800}
+.verdict .big{font-family:"Lilita One";font-weight:400;font-size:36px;line-height:1.1;display:block}
+.verdict.win{border-color:#3ad16a}.verdict.win .big{color:#3ad16a}
+.verdict.fair{border-color:#ffd23f}.verdict.fair .big{color:#ffd23f}
+.verdict.loss{border-color:#ff4d6d}.verdict.loss .big{color:#ff4d6d}
+.cbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cbtn{min-height:44px;padding:0 20px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff12;color:#fff;font-weight:800;cursor:pointer}
+.cbtn:hover{background:#ffffff22}
+@media(max-width:760px){.arena{grid-template-columns:1fr;gap:34px}.vs{justify-self:center}.vsc{width:70px;height:70px;font-size:28px}.slot{min-height:120px}.slot img{width:64px;height:64px}}
+.pick{position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:16px}.pick[hidden]{display:none}
+.pbox{background:#101b2e;color:#fff;border-radius:18px;width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;padding:18px;border:2px solid #3fd0ff}
+.pbox.them{border-color:#c06bff}
+.phd{display:flex;justify-content:space-between;align-items:center}.phd h3{margin:0}
+.px{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:24px;cursor:pointer}
+#pq{margin:12px 0;min-height:44px;border-radius:22px;border:2px solid #ffffff33;background:#ffffff12;color:#fff;padding:0 16px;font-size:16px}
+.pgrid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pf{background:#ffffff0d;border:2px solid transparent;border-radius:14px;padding:8px;color:#fff;cursor:pointer;text-align:center;font-weight:800;font-size:13px}
+.pf:hover,.pf:focus-visible{border-color:#3fd0ff;background:#ffffff1a}
+.pf img{width:64px;height:64px;border-radius:10px;display:block;margin:0 auto 4px}.pf small{display:block;color:#ffd23f;font-size:13px}
+
 /* facts */
 .tips{columns:2 320px;column-gap:16px}
 .tip{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
@@ -160,6 +199,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <a href="#materials">Materials</a>
       <a href="#bosses">Bosses &amp; Seas</a>
       <a href="#values">Value Table</a>
+      <a href="#calculator">Value Calculator</a>
       <a href="#discord">Discord Servers</a>
       <a href="#more-facts">More Facts</a>
     </nav>
@@ -253,6 +293,20 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table>
 </div>
 </div></section>
+
+<section class="view" id="v-calculator"><div class="calc"><div class="wrap">
+  <h2>Fruits Value Calculator</h2>
+  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee.</p>
+  <div class="arena">
+    <div class="side you"><div class="lab">You</div><div class="tot">Total value: <b id="tot-you">0</b></div><div class="slots" id="slots-you"></div><div class="meter"><span>Value</span><b id="val-you">0</b><div class="mb"><i id="bar-you"></i></div><span>Fruits</span><b id="cnt-you">0 / 4</b></div></div>
+    <div class="vs" aria-hidden="true"><div class="vsc">VS</div></div>
+    <div class="side them"><div class="lab">Them</div><div class="tot">Total value: <b id="tot-them">0</b></div><div class="slots" id="slots-them"></div><div class="meter"><span>Value</span><b id="val-them">0</b><div class="mb"><i id="bar-them"></i></div><span>Fruits</span><b id="cnt-them">0 / 4</b></div></div>
+  </div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <div class="cbtns"><button class="cbtn" id="c-reset">Reset trade</button><button class="cbtn" id="c-swap">Swap sides</button><button class="cbtn" id="c-share">Copy trade</button></div>
+</div></div>
+<div class="pick" id="pick" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="phd"><h3 id="ptitle">Pick a fruit</h3><button class="px" id="p-close" aria-label="Close">×</button></div><input id="pq" type="search" placeholder="Search fruits…" aria-label="Search fruits" autocomplete="off"><div class="pgrid" id="pgrid"></div></div></div>
+</section>
 
 <section class="view" id="v-discord"><div class="wrap">
   <h2>Blox Fruits Discord Servers</h2>
@@ -538,6 +592,7 @@ const TILES=[
  ['materials','Materials','Where every material drops',D.materials.length],
  ['bosses','Bosses & Seas','Unlock seas and find bosses',D.bosses.length],
  ['values','Value Table','Trade value of every fruit',VALUES.length],
+ ['calculator','Value Calculator','Check if a fruit trade is fair','W/L'],
  ['discord','Discord','Blox Fruits Discord servers',D.discord.length],
  ['more-facts','More Facts','Tips, tricks and fun facts',TIPS.length]
 ];
@@ -715,7 +770,7 @@ function icon(it,cat){
   if(cat==='races')return badge('star','#ff2e74',it.n);
   return badge('star','#4cc9f0',it.n);
 }
-const TILEIC={fruits:()=>fruitIcon('Dragon'),swords:()=>swordIcon('Cursed Dual Katana (CDK)'),melee:()=>meleeIcon('Godhuman'),guns:()=>gunIcon('Flintlock'),races:()=>badge('wing','#ff2e74','Races'),materials:()=>badge('gem','#d92b25','Materials'),bosses:()=>badge('skull','#3b2a5e','Bosses'),discord:()=>badge('chat','#5865f2','Discord'),values:()=>badge('coin','#e0b52e','Value Table'),'more-facts':()=>badge('star','#e0b52e','More Facts')};
+const TILEIC={fruits:()=>fruitIcon('Dragon'),swords:()=>swordIcon('Cursed Dual Katana (CDK)'),melee:()=>meleeIcon('Godhuman'),guns:()=>gunIcon('Flintlock'),races:()=>badge('wing','#ff2e74','Races'),materials:()=>badge('gem','#d92b25','Materials'),bosses:()=>badge('skull','#3b2a5e','Bosses'),discord:()=>badge('chat','#5865f2','Discord'),values:()=>badge('coin','#e0b52e','Value Table'),calculator:()=>badge('ring','#8e3fd6','Value Calculator'),'more-facts':()=>badge('star','#e0b52e','More Facts')};
 
 /* ---------- HELPERS ---------- */
 const $=s=>document.querySelector(s);
@@ -775,6 +830,69 @@ $('#vq').addEventListener('input',drawValues);
 $('#vtools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vsort=b.dataset.s;$('#vtools').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawValues();});
 drawValues();
 
+/* value calculator */
+const VMAP=Object.fromEntries(VALUES.map(([n,v])=>[n,num(v)]));
+const fimg=n=>'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
+const vfmt=n=>n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':String(n);
+let CALC={you:[null,null,null,null],them:[null,null,null,null]};
+try{const sv=JSON.parse(localStorage.getItem('bfg-calc')||'null');if(sv&&Array.isArray(sv.you)&&Array.isArray(sv.them))CALC=sv;}catch(e){}
+const sum=a=>a.reduce((t,n)=>t+(n&&VMAP[n]||0),0);
+function verdictText(){
+  const a=sum(CALC.you),b=sum(CALC.them);
+  if(!a&&!b)return {cls:'',big:'Add fruits',small:'Tap a + box on each side to add the fruits in the trade.'};
+  const d=b-a,pct=d/Math.max(a,b);
+  const diff='Trade difference: '+(d>0?'+':d<0?'−':'')+vfmt(Math.abs(d))+' ('+Math.round(Math.abs(pct)*100)+'%)';
+  if(Math.abs(pct)<=0.1)return {cls:'fair',big:'Fair trade',small:diff+'. Both sides are within 10% of each other.'};
+  return d>0?{cls:'win',big:'W — you win',small:diff+'. You get more value than you give.'}:{cls:'loss',big:'L — you lose',small:diff+'. You give more value than you get.'};
+}
+function drawCalc(){
+  const a=sum(CALC.you),b=sum(CALC.them),mx=Math.max(a,b,1);
+  for(const side of ['you','them']){
+    const t=side==='you'?a:b;
+    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)}</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
+    $('#tot-'+side).textContent=vfmt(t);$('#val-'+side).textContent=vfmt(t);
+    $('#bar-'+side).style.width=(t/mx*100)+'%';
+    $('#cnt-'+side).textContent=CALC[side].filter(Boolean).length+' / 4';
+  }
+  const v=verdictText();const el=$('#verdict');el.className='verdict '+v.cls;
+  el.innerHTML=`<span class="big">${esc(v.big)}</span>${esc(v.small)}`;
+  try{localStorage.setItem('bfg-calc',JSON.stringify(CALC));}catch(e){}
+}
+let pSide='you',pI=0,pFrom=null;
+function openPick(side,i,from){
+  pSide=side;pI=i;pFrom=from;
+  $('.pbox').className='pbox '+side;
+  $('#ptitle').textContent=side==='you'?'Pick a fruit you give':'Pick a fruit you get';
+  $('#pq').value='';drawPick();$('#pick').hidden=false;$('#pq').focus();
+}
+function closePick(){$('#pick').hidden=true;if(pFrom&&document.contains(pFrom))pFrom.focus();}
+function drawPick(){
+  const f=$('#pq').value.trim().toLowerCase();
+  const list=VALUES.filter(([n])=>n.toLowerCase().includes(f));
+  $('#pgrid').innerHTML=list.length?list.map(([n,v])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${esc(v)}</small></button>`).join(''):'<p class="empty">No fruit with that name.</p>';
+}
+$('#v-calculator').addEventListener('click',e=>{
+  const rm=e.target.closest('.rm');
+  if(rm){CALC[rm.dataset.side][+rm.dataset.i]=null;drawCalc();return;}
+  const sl=e.target.closest('button.slot');
+  if(sl)openPick(sl.dataset.side,+sl.dataset.i,sl);
+});
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pf');if(!b)return;CALC[pSide][pI]=b.dataset.n;closePick();drawCalc();const nx=document.querySelector(`#slots-${pSide} button.slot`);if(nx)nx.focus();});
+$('#pq').addEventListener('input',drawPick);
+$('#p-close').addEventListener('click',closePick);
+$('#pick').addEventListener('click',e=>{if(e.target.id==='pick')closePick();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pick').hidden)closePick();});
+$('#c-reset').addEventListener('click',()=>{CALC={you:[null,null,null,null],them:[null,null,null,null]};drawCalc();});
+$('#c-swap').addEventListener('click',()=>{CALC={you:CALC.them,them:CALC.you};drawCalc();});
+$('#c-share').addEventListener('click',async e=>{
+  const btn=e.currentTarget,list=s=>CALC[s].filter(Boolean).join(', ')||'nothing';
+  const txt=`Blox Fruits trade — You give: ${list('you')} (${vfmt(sum(CALC.you))}) | You get: ${list('them')} (${vfmt(sum(CALC.them))}) — ${verdictText().big}`;
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied!';}catch(err){btn.textContent='Copy not allowed here';}
+  setTimeout(()=>{btn.textContent='Copy trade';},1800);
+});
+window.claude?.hot?.snapshot?.(()=>CALC);
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(d&&Array.isArray(d.you)&&Array.isArray(d.them))CALC=d;drawCalc();});else drawCalc();
+
 /* tips */
 $('#tips').innerHTML=TIPS.map(t=>`<div class="tip"><h3>${esc(t.h)}</h3><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
@@ -811,7 +929,7 @@ q.addEventListener('input',doSearch);
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';doSearch();}});
 
 /* ---------- ROUTING ---------- */
-const VIEWS=['home','fruits','swords','melee','guns','races','materials','bosses','values','discord','more-facts'];
+const VIEWS=['home','fruits','swords','melee','guns','races','materials','bosses','values','calculator','discord','more-facts'];
 function route(){
   const h=location.hash.slice(1);
   const v=VIEWS.includes(h)?h:'home';
