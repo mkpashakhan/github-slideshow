@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blox Fruits Guide</title>
+<meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4fbff,#03131c);--card:light-dark(#ffffff,#0a2533);--ink:light-dark(#06283d,#e6f4fb);--mut:light-dark(#4a6577,#9dbccb);
+--line:light-dark(#cfe3ee,#173d50);--sea:#0a5577;--deep:#05324a;--pink:#ff2e74;--sky:#4cc9f0;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 2px 12px #0005}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One";font-size:24px;flex:none}
+.logo svg{width:38px;height:38px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:44px;border-radius:22px;border:2px solid #ffffff40;background:#ffffff1a;color:#fff;padding:0 16px 0 42px;font-size:16px}
+.search input::placeholder{color:#cfe8f5}
+.search svg{position:absolute;left:14px;top:12px;width:20px;height:20px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;padding:9px 14px;border-radius:20px;font-weight:800;font-size:15px;background:#ffffff14;min-height:40px;display:flex;align-items:center}
+nav a:hover{background:#ffffff2a}
+nav a.on{background:var(--pink);color:#fff}
+
+/* hero */
+.hero{background:linear-gradient(#0b6f99,var(--sea) 55%,var(--deep));color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+.hero p{font-size:18px;max-width:34em;color:#e2f4fc}
+.hero svg.art{width:100%;height:auto;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.btn.alt{background:#ffffff22}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.hero .note{color:#bfe3f3}
+
+section.view{display:none;padding:34px 0 56px}
+section.view.show{display:block}
+#v-home{padding-top:0}
+.lead{color:var(--mut);max-width:60em;margin:0 0 20px;font-size:17px}
+
+/* tiles on home */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{font-family:"Lilita One";font-size:24px;font-weight:400;display:block;color:var(--sea)}
+:root[data-theme=dark] .tile b{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile b{color:var(--sky)}}
+.tile span{color:var(--mut);font-size:15px}
+.tile .n{float:right;font-family:"Lilita One";font-size:28px;color:var(--pink)}
+
+/* sea bars */
+.seas{display:grid;gap:10px;margin:14px 0 30px}
+.sea{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.bar{height:38px;border-radius:10px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:10px;display:flex;align-items:center;padding:0 10px;color:#fff;font-style:normal;font-weight:800;font-size:14px;white-space:nowrap}
+
+/* filters + cards */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:800;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:6px solid var(--c,#888)}
+.card h3{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tag{font-family:Nunito;font-size:12px;font-weight:800;padding:3px 9px;border-radius:12px;background:var(--c,#888);color:#fff;flex:none;margin-top:3px}
+.card dl{margin:8px 0 0;display:grid;gap:6px}
+.card dt{font-size:13px;font-weight:800;color:var(--mut)}
+.card dd{margin:0 0 4px;font-size:15px}
+.card .cat{font-size:13px;font-weight:800;color:var(--pink)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+
+/* races */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.step .v{font-family:"Lilita One";font-size:34px;color:var(--pink);line-height:1}
+.step ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{background:var(--sea);color:#fff;font-weight:800}
+
+/* discord */
+.dc{display:flex;flex-direction:column;gap:10px}
+.dc .btn{background:#5865f2;align-self:flex-start}
+.warn{background:light-dark(#fff1f5,#2a0d18);border:2px solid var(--pink);border-radius:16px;padding:16px 18px;margin:0 0 20px}
+.warn ul{margin:6px 0 0;padding-left:20px}
+
+/* facts */
+.tips{columns:2 320px;column-gap:16px}
+.tip{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.tip ol,.tip ul{margin:6px 0 0;padding-left:20px}
+.tip li{margin:3px 0}
+
+/* search results */
+#results{display:none;padding:28px 0 56px}
+#results.show{display:block}
+
+footer{background:var(--deep);color:#cfe8f5;padding:28px 0;font-size:14px}
+footer a{color:#fff}
+
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:520px;margin:0 auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sea{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#home" aria-label="Blox Fruits Guide home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#8e3fd6"/><path d="M10 20q5-6 10 0t10 0M10 27q5-6 10 0t10 0" stroke="#e6b8ff" stroke-width="2.5" fill="none"/><path d="M20 7q2-5 7-5-1 5-7 5z" fill="#3ad16a"/></svg>
+        Blox Fruits Guide
+      </a>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M15 15l6 6" stroke="#fff" stroke-width="2.5"/></svg>
+        <input id="q" type="search" placeholder="Search anything: Godhuman, Yama, Dragon Scale, V4…" aria-label="Search the guide" autocomplete="off">
+      </label>
+    </div>
+    <nav class="scroll" id="nav">
+      <a href="#home">Home</a>
+      <a href="#fruits">Fruits</a>
+      <a href="#swords">Swords</a>
+      <a href="#melee">Melee</a>
+      <a href="#guns">Guns</a>
+      <a href="#races">Races &amp; V2/V3/V4</a>
+      <a href="#materials">Materials</a>
+      <a href="#bosses">Bosses &amp; Seas</a>
+      <a href="#discord">Discord Servers</a>
+      <a href="#more-facts">More Facts</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- SEARCH RESULTS -->
+<div id="results"><div class="wrap"><h2 id="rtitle">Search results</h2><p class="lead" id="rlead"></p><div class="cards" id="rcards"></div></div></div>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Blox Fruits Guide</h1>
+        <p>Everything in Blox Fruits in one place: every fruit, sword, fighting style, gun and race — where to get it, what you need, and how much it costs. Plus Discord servers to join and the tricks that save you hours of grinding.</p>
+        <div class="cta">
+          <a class="btn" href="#fruits">Browse fruits</a>
+          <a class="btn alt" href="#races">Race V4 guide</a>
+          <a class="btn alt" href="#more-facts">Tips &amp; tricks</a>
+        </div>
+        <p class="note">Fan-made guide, not affiliated with Gamer Robot Inc. Info covers the game up to Update 30 (First Sea rework); prices and spawn spots can change with updates, so double-check in game.</p>
+      </div>
+      <svg class="art" viewBox="0 0 600 420" role="img" aria-label="An island with a palm tree, a swirled devil fruit and a sword in the sea">
+        <defs>
+          <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c06bff"/><stop offset="1" stop-color="#5a1d9c"/></linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3d6"/><stop offset="1" stop-color="#05324a"/></linearGradient>
+        </defs>
+        <circle cx="470" cy="90" r="110" fill="url(#sun)"/>
+        <circle cx="470" cy="90" r="42" fill="#ffe36e"/>
+        <path d="M60 70q20-14 40 0 18-10 34 4H48q2-6 12-4z" fill="#ffffffb0"/>
+        <path d="M300 50q18-12 36 0 16-8 30 4h-78q2-6 12-4z" fill="#ffffff90"/>
+        <rect x="0" y="250" width="600" height="170" fill="url(#water)"/>
+        <!-- island -->
+        <ellipse cx="170" cy="262" rx="150" ry="34" fill="#f2c879"/>
+        <ellipse cx="170" cy="256" rx="120" ry="22" fill="#ffd98f"/>
+        <path d="M150 256q-6-80 16-150" stroke="#8a5a2b" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <g fill="#2fb35a"><path d="M166 104q-50-10-80 24 40-10 80-20z"/><path d="M166 104q40-30 90-10-50 0-90 14z"/><path d="M166 104q-10-40 30-60-20 30-26 62z"/><path d="M166 104q-40-20-60-60 40 20 62 58z"/><path d="M166 104q30 10 50 50-30-30-52-46z"/></g>
+        <circle cx="160" cy="112" r="8" fill="#6b3f1a"/><circle cx="174" cy="114" r="8" fill="#6b3f1a"/>
+        <!-- chest -->
+        <rect x="214" y="226" width="44" height="30" rx="4" fill="#a0612a"/><rect x="214" y="222" width="44" height="12" rx="6" fill="#c27a36"/><rect x="232" y="230" width="8" height="10" fill="#ffd23f"/>
+        <!-- ship -->
+        <g transform="translate(440 214)"><path d="M-60 30h120l-20 26h-80z" fill="#6b3f1a"/><path d="M0 30V-60" stroke="#4a2a10" stroke-width="5"/><path d="M4-56q44 20 0 74z" fill="#fff"/><path d="M-4-50q-36 18 0 64z" fill="#f2f2f2"/><path d="M0-60l26 8-26 8z" fill="#ff2e74"/></g>
+        <!-- devil fruit -->
+        <g transform="translate(330 300)">
+          <ellipse cx="0" cy="62" rx="70" ry="10" fill="#00000030"/>
+          <circle cx="0" cy="0" r="64" fill="url(#fruit)"/>
+          <g stroke="#e9c4ff" stroke-width="6" fill="none" stroke-linecap="round">
+            <path d="M-46-18q12-16 24 0t24 0 24 0"/><path d="M-52 10q12-16 24 0t24 0 24 0 24 0"/><path d="M-38 36q12-16 24 0t24 0 24 0"/>
+          </g>
+          <path d="M0-62q-4-18 6-28" stroke="#4a2a10" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M6-86q28-14 46 4-26 14-46-4z" fill="#3ad16a"/>
+          <circle cx="-26" cy="-30" r="10" fill="#ffffff55"/>
+        </g>
+        <!-- sword -->
+        <g transform="translate(500 330) rotate(-35)">
+          <rect x="-6" y="-130" width="12" height="130" rx="3" fill="#e8f1f5"/><path d="M-6-130l6-20 6 20z" fill="#e8f1f5"/>
+          <rect x="-24" y="0" width="48" height="10" rx="4" fill="#ffd23f"/><rect x="-6" y="10" width="12" height="40" rx="4" fill="#3b1d5e"/>
+        </g>
+        <g stroke="#ffffff70" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 300q20-8 40 0t40 0"/><path d="M380 380q20-8 40 0t40 0"/><path d="M60 390q20-8 40 0t40 0"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:34px">
+    <h2>Pick what you want to get</h2>
+    <div class="grid" id="tiles"></div>
+    <h2 style="margin-top:36px">The three seas at a glance</h2>
+    <p class="lead">Blox Fruits is split into three seas. You unlock each new sea by reaching its level and beating its gate boss.</p>
+    <div class="seas" id="seas"></div>
+  </div>
+</section>
+
+<!-- CATEGORY VIEWS -->
+<section class="view" id="v-fruits"><div class="wrap">
+  <h2>Fruits</h2>
+  <p class="lead">Fruits give you powers. Buy them from the Blox Fruit Dealer (stock changes every 4 hours), roll the Blox Fruit Gacha (Cousin), or find them spawning under trees every hour. Store spare fruits in your inventory instead of eating them. Prices below are the normal dealer prices in Beli.</p>
+  <div class="tools" data-for="fruits"></div><div class="cards" id="c-fruits"></div>
+</div></section>
+
+<section class="view" id="v-swords"><div class="wrap">
+  <h2>Swords</h2>
+  <p class="lead">Swords are bought from dealers, dropped by bosses, or earned through puzzles. Higher tier swords usually need you to be in the right sea and level.</p>
+  <div class="tools" data-for="swords"></div><div class="cards" id="c-swords"></div>
+</div></section>
+
+<section class="view" id="v-melee"><div class="wrap">
+  <h2>Melee (Fighting Styles)</h2>
+  <p class="lead">Fighting styles are learned from teachers. The big goal for most players is <b>Godhuman</b>, which needs 400 mastery on five other styles — so learn them in order and farm mastery as you go.</p>
+  <div class="tools" data-for="melee"></div><div class="cards" id="c-melee"></div>
+</div></section>
+
+<section class="view" id="v-guns"><div class="wrap">
+  <h2>Guns</h2>
+  <p class="lead">Guns are long-range weapons. Cheap starter guns come from the Gun Dealer; the strong ones come from bosses, materials and puzzles.</p>
+  <div class="tools" data-for="guns"></div><div class="cards" id="c-guns"></div>
+</div></section>
+
+<section class="view" id="v-races"><div class="wrap">
+  <h2>Races &amp; V2 / V3 / V4</h2>
+  <p class="lead">Every player has a race. Upgrading it gives big buffs. Here is the full path from V1 to V4.</p>
+  <div class="steps" id="steps"></div>
+  <h3>V3 quests by race (from Arowe)</h3>
+  <table class="stack"><thead><tr><th>Race</th><th>How to get the race</th><th>V3 quest</th><th>V4 trial</th></tr></thead><tbody id="racetable"></tbody></table>
+  <h3 style="margin-top:30px">Every race item</h3>
+  <div class="cards" id="c-races"></div>
+</div></section>
+
+<section class="view" id="v-materials"><div class="wrap">
+  <h2>Materials</h2>
+  <p class="lead">Materials are dropped by enemies and bosses and are used for crafting, fighting styles, upgrades and puzzles. Use the search bar to find any material fast.</p>
+  <div class="tools" data-for="materials"></div><div class="cards" id="c-materials"></div>
+</div></section>
+
+<section class="view" id="v-bosses"><div class="wrap">
+  <h2>Bosses &amp; Sea Travel</h2>
+  <p class="lead">How to unlock each sea and the bosses that drop the items you want.</p>
+  <div class="cards" id="c-bosses"></div>
+</div></section>
+
+<section class="view" id="v-discord"><div class="wrap">
+  <h2>Blox Fruits Discord Servers</h2>
+  <p class="lead">Join a Discord to trade, find crew mates, get raid help and see the fruit stock live. These are listed on Discord's own server directory; open each one to read its rules before joining.</p>
+  <div class="warn"><b>Stay safe on Discord</b>
+    <ul>
+      <li>Only the server linked from the official Blox Fruits Roblox page is the real official one. "Official" in a name does not make it official.</li>
+      <li>Never give your Roblox password, cookie or 2-step code to anyone. Staff will never ask.</li>
+      <li>Ignore "free Robux", "free perm fruit" and "click to claim" links — they steal accounts.</li>
+      <li>Trade only inside the game's trade window, never "trust trades".</li>
+    </ul>
+  </div>
+  <div class="cards" id="c-discord"></div>
+  <p class="note" style="margin-top:20px">Want more? <a href="https://discord.com/servers?query=blox%20fruits">Browse all Blox Fruits servers on Discord</a>. Server names and invites can change at any time.</p>
+</div></section>
+
+<section class="view" id="v-more-facts"><div class="wrap">
+  <h2>More Facts — tips &amp; tricks</h2>
+  <p class="lead">Things worth doing, shortcuts that save hours, and fun facts about the game.</p>
+  <div class="tips" id="tips"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>Blox Fruits Guide</b> — a fan-made guide. Blox Fruits is made by Gamer Robot Inc. on Roblox. This site is not affiliated with them or Roblox.
+  Game details change with updates; if something looks off, check in game or on the <a href="https://blox-fruits.fandom.com/wiki/Blox_Fruits_Wiki">Blox Fruits Wiki</a>.
+</div></footer>
+
+<script>
+{
+/* ---------- DATA ---------- */
+// fields: n name, r rarity/tier, how, where, req, cost, sea
+const RC={Common:'#7d8b94',Uncommon:'#2f7fd8',Rare:'#8e3fd6',Legendary:'#e8338f',Mythical:'#e63a2e',Gamepass:'#16a085',Event:'#f39c12','First Sea':'#2f9e6a','Second Sea':'#2f7fd8','Third Sea':'#8e3fd6',Any:'#7d8b94',Official:'#5865f2',Community:'#3a8ec9',Trading:'#e08a1e',Stock:'#16a085'};
+
+const fruit=(n,r,cost,type,note)=>({n,r,cost:cost+' Beli',how:'Buy from the Blox Fruit Dealer when it is in stock, roll it from the Blox Fruit Gacha, find it spawned under a tree, trade for it, or buy the permanent version with Robux.',where:'Blox Fruit Dealer (every sea), Blox Fruit Gacha (Cousin), random tree spawns',req:'None — any level can eat it',type,note});
+
+const D={
+fruits:[
+ fruit('Rocket','Common','5,000','Natural','Cheap starter fruit with a good dash.'),
+ fruit('Spin','Common','7,500','Natural','Good mobility for new players.'),
+ fruit('Blade','Common','30,000','Natural','Formerly called Chop. Immune to some sword hits.'),
+ fruit('Spring','Common','60,000','Natural','Great for movement.'),
+ fruit('Bomb','Common','80,000','Natural','Strong early-game area damage.'),
+ fruit('Smoke','Common','100,000','Elemental','Elemental: lets you dodge normal hits.'),
+ fruit('Spike','Common','180,000','Natural','Solid early grinding fruit.'),
+ fruit('Flame','Uncommon','250,000','Elemental','Popular grinding fruit; awakenable in raids.'),
+ fruit('Ice','Uncommon','350,000','Elemental','Stuns enemies; great for early grinding.'),
+ fruit('Sand','Uncommon','420,000','Elemental','Awakenable; strong area damage.'),
+ fruit('Dark','Uncommon','500,000','Elemental','Pulls enemies in; awakenable.'),
+ fruit('Diamond','Uncommon','600,000','Natural','Tanky fruit with good defence.'),
+ fruit('Light','Rare','650,000','Elemental','Fastest flight for travelling between islands.'),
+ fruit('Rubber','Rare','750,000','Natural','Good combos; resists electric attacks.'),
+ fruit('Ghost','Rare','940,000','Natural','Unique moves and a ghost form.'),
+ fruit('Magma','Rare','960,000','Elemental','One of the best grinding fruits; strong when awakened.'),
+ fruit('Quake','Legendary','1,000,000','Natural','Huge area attacks; great for raids.'),
+ fruit('Buddha','Legendary','1,200,000','Beast','The best grinding fruit: giant form with big hitboxes.'),
+ fruit('Love','Legendary','1,300,000','Natural','Support style fruit.'),
+ fruit('Spider','Legendary','1,500,000','Natural','Strong combos with traps.'),
+ fruit('Sound','Legendary','1,700,000','Natural','Good PvP and raid fruit.'),
+ fruit('Phoenix','Legendary','1,800,000','Beast','Can heal; needed for some races and builds.'),
+ fruit('Portal','Legendary','1,900,000','Natural','Teleport to islands — best for travelling.'),
+ fruit('Rumble','Legendary','2,100,000','Elemental','Also called Lightning; strong PvP fruit.'),
+ fruit('Pain','Legendary','2,300,000','Natural','Formerly Paw.'),
+ fruit('Blizzard','Legendary','2,400,000','Elemental','Fast attacks with freeze.'),
+ fruit('Gravity','Mythical','2,500,000','Natural','Massive meteor attacks.'),
+ fruit('Mammoth','Mythical','2,700,000','Beast','Tanky beast form.'),
+ fruit('T-Rex','Mythical','2,700,000','Beast','Strong beast form with roar stun.'),
+ fruit('Dough','Mythical','2,800,000','Elemental','Top PvP fruit once awakened.'),
+ fruit('Shadow','Mythical','2,900,000','Natural','Big area attacks.'),
+ fruit('Venom','Mythical','3,000,000','Elemental','Poison damage over time.'),
+ fruit('Control','Mythical','3,200,000','Natural','Room-based control moves.'),
+ fruit('Spirit','Mythical','3,400,000','Natural','Strong damage and buffs.'),
+ fruit('Tiger','Mythical','5,000,000','Beast','Formerly Leopard. Very fast PvP fruit.'),
+ fruit('Yeti','Mythical','5,000,000','Beast','Ice beast with strong stuns.'),
+ fruit('Kitsune','Mythical','8,000,000','Beast','Fox form; also drops from the Kitsune Shrine event.'),
+ fruit('Dragon','Mythical','15,000,000','Beast','The most expensive fruit with a full dragon form.')
+],
+swords:[
+ {n:'Katana',r:'First Sea',how:'Buy from the Sword Dealer.',where:'Starter Island Sword Dealer',req:'None',cost:'1,000 Beli'},
+ {n:'Cutlass',r:'First Sea',how:'Buy from the Sword Dealer.',where:'Starter Island Sword Dealer',req:'None',cost:'1,000 Beli'},
+ {n:'Dual Katana',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'12,000 Beli'},
+ {n:'Iron Mace',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'25,000 Beli'},
+ {n:'Triple Katana',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'60,000 Beli'},
+ {n:'Pipe',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'100,000 Beli'},
+ {n:'Dual-Headed Blade',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'400,000 Beli'},
+ {n:'Soul Cane',r:'First Sea',how:'Buy from the Living Skeleton.',where:'Marine Fortress / Middle Town area (First Sea)',req:'None',cost:'750,000 Beli'},
+ {n:'Bisento',r:'First Sea',how:'Buy from the Sword Dealer.',where:'First Sea Sword Dealer (Middle Town)',req:'None',cost:'1,200,000 Beli'},
+ {n:'Saber',r:'First Sea',how:'Solve the Saber puzzle: press the 5 hidden buttons in the Jungle, grab the torch, light the desert door, take the cup to the sick man, then defeat the Saber Expert.',where:'Jungle (First Sea)',req:'Level 200+',cost:'Free (puzzle)'},
+ {n:'Pole (1st Form)',r:'First Sea',how:'Drop from the Thunder God boss.',where:'Upper Skylands (First Sea)',req:'Able to beat a Level 575 boss',cost:'Boss drop'},
+ {n:'Shark Saw',r:'First Sea',how:'Drop from The Saw boss.',where:'Middle Town (First Sea)',req:'The Saw spawns after the Shanda/Middle Town boss rotation',cost:'Boss drop'},
+ {n:'Trident',r:'First Sea',how:'Drop from the Fishman Lord boss.',where:'Underwater City (First Sea)',req:'Able to beat a Level 425 boss',cost:'Boss drop'},
+ {n:'Warden\'s Sword',r:'First Sea',how:'Drop from the Chief Warden.',where:'Prison (First Sea)',req:'Able to beat a Level 230 boss',cost:'Boss drop'},
+ {n:'Shisui / Wando / Saddi',r:'Second Sea',how:'Buy from the Legendary Sword Dealer. He sells one of the three at a time and moves between islands, so server-hop to find him.',where:'Random spot in the Second Sea (Kingdom of Rose, Green Zone, Graveyard…)',req:'Second Sea access',cost:'2,000,000 Beli each'},
+ {n:'True Triple Katana',r:'Second Sea',how:'Own Shisui, Wando and Saddi, then talk to the Mysterious Man.',where:'Café (Second Sea)',req:'All three Legendary swords',cost:'2,000,000 Beli'},
+ {n:'Rengoku',r:'Second Sea',how:'Get the Hidden Key from the Awakened Ice Admiral, then open the hidden room in the Ice Castle.',where:'Ice Castle (Second Sea)',req:'Hidden Key',cost:'Free'},
+ {n:'Midnight Blade',r:'Second Sea',how:'Trade Ectoplasm with the Ectoplasm Trader.',where:'Cursed Ship (Second Sea)',req:'100 Ectoplasm',cost:'100 Ectoplasm'},
+ {n:'Dragon Trident',r:'Second Sea',how:'Drop from the Tide Keeper boss.',where:'Forgotten Island (Second Sea)',req:'Able to beat Tide Keeper',cost:'Boss drop'},
+ {n:'Longsword',r:'Second Sea',how:'Drop from the Diamond boss.',where:'Area 1 / Kingdom of Rose (Second Sea)',req:'Able to beat Diamond',cost:'Boss drop'},
+ {n:'Jitte',r:'Second Sea',how:'Drop from the Smoke Admiral boss.',where:'Hot and Cold (Second Sea)',req:'Able to beat Smoke Admiral',cost:'Boss drop'},
+ {n:'Dark Blade (Yoru)',r:'Gamepass',how:'Buy the Dark Blade gamepass in the shop.',where:'Shop menu',req:'Robux',cost:'1,200 Robux'},
+ {n:'Yama',r:'Third Sea',how:'Defeat 30 Elite Hunter targets (Diablo, Deandre, Urban), then pull Yama out at the waterfall.',where:'Hydra Island waterfall (Third Sea)',req:'30 Elite Hunter kills',cost:'Free'},
+ {n:'Tushita',r:'Third Sea',how:'After rip_indra has spawned in the server, use the Holy Torch to light the torches in order around the Floating Turtle, then beat Longma and claim Tushita at the Turtle Mansion area.',where:'Floating Turtle (Third Sea)',req:'rip_indra spawned in server, Holy Torch',cost:'Free (puzzle)'},
+ {n:'Cursed Dual Katana (CDK)',r:'Third Sea',how:'Get Yama and Tushita to 350 mastery, then do the CDK puzzle: the Yama and Tushita scroll trials in the hidden temple behind the Hydra Island waterfall, then beat the final boss (only Yama/Tushita can damage it). 100% drop.',where:'Hydra Island hidden temple (Third Sea)',req:'Level 2,200+, Yama & Tushita at 350 mastery',cost:'Free (puzzle)'},
+ {n:'Hallow Scythe',r:'Third Sea',how:'Summon the Soul Reaper using Hallow Essence (from the Bone Dice / Death King), then defeat it.',where:'Haunted Castle (Third Sea)',req:'Hallow Essence',cost:'Boss drop'},
+ {n:'Dark Dagger',r:'Third Sea',how:'Drop from rip_indra (True Form).',where:'Castle on the Sea (Third Sea)',req:'God\'s Chalice + Haki colours to summon',cost:'Boss drop'},
+ {n:'Canvander',r:'Third Sea',how:'Drop from the Beautiful Pirate boss.',where:'Domain area (Third Sea)',req:'Able to beat Beautiful Pirate',cost:'Boss drop'},
+ {n:'Buddy Sword',r:'Third Sea',how:'Drop from the Cake Queen boss.',where:'Ice Cream Land (Third Sea)',req:'Able to beat Cake Queen',cost:'Boss drop'},
+ {n:'Spikey Trident',r:'Third Sea',how:'Drop from the Cake Prince / Dough King.',where:'Cake Land (Third Sea)',req:'Kill 500 Cake Land enemies to spawn the boss',cost:'Boss drop'},
+ {n:'Fox Lamp',r:'Event',how:'Earned during the Kitsune Shrine event using Azure Embers.',where:'Kitsune Island (Third Sea, full-moon nights)',req:'Azure Embers',cost:'Event'}
+],
+melee:[
+ {n:'Combat',r:'Any',how:'Every player starts with it.',where:'—',req:'None',cost:'Free'},
+ {n:'Dark Step (Black Leg)',r:'First Sea',how:'Learn from the Dark Step Teacher.',where:'First Sea',req:'None',cost:'150,000 Beli'},
+ {n:'Electro',r:'First Sea',how:'Learn from the Mad Scientist.',where:'Skylands (First Sea)',req:'None',cost:'550,000 Beli'},
+ {n:'Water Kung Fu (Fishman Karate)',r:'First Sea',how:'Learn from the Water Kung Fu Teacher.',where:'Underwater City (First Sea)',req:'None',cost:'750,000 Beli'},
+ {n:'Dragon Breath (Dragon Claw)',r:'Second Sea',how:'Learn from Sabi.',where:'Hot and Cold (Second Sea)',req:'Second Sea',cost:'1,500 Fragments'},
+ {n:'Superhuman',r:'Second Sea',how:'Learn from the Martial Arts Master.',where:'Snow Mountain (Second Sea)',req:'300 mastery on Dark Step, Electro, Water Kung Fu and Dragon Breath',cost:'3,000,000 Beli'},
+ {n:'Death Step',r:'Second Sea',how:'Get the Library Key from the Awakened Ice Admiral, open the library in the Ice Castle and talk to Phoeyu, the Reformed.',where:'Ice Castle (Second Sea)',req:'400 mastery on Dark Step, Library Key',cost:'2,500,000 Beli + 5,000 Fragments'},
+ {n:'Sharkman Karate',r:'Second Sea',how:'Talk to Daigrock, the Sharkman, then bring the Water Key dropped by Tide Keeper.',where:'Forgotten Island (Second Sea)',req:'400 mastery on Water Kung Fu, Water Key',cost:'2,500,000 Beli + 5,000 Fragments'},
+ {n:'Electric Claw',r:'Third Sea',how:'Talk to the Previous Hero and finish his challenge (a race across the Third Sea).',where:'Third Sea',req:'Level 1,500, 400 mastery on Electro',cost:'3,000,000 Beli + 5,000 Fragments'},
+ {n:'Dragon Talon',r:'Third Sea',how:'Talk to Uzoth and give him a Fire Essence.',where:'Dragon Dojo, Hydra Island (Third Sea)',req:'400 mastery on Dragon Breath, Fire Essence',cost:'3,000,000 Beli + 5,000 Fragments'},
+ {n:'Godhuman',r:'Third Sea',how:'Talk to the Ancient Monk with all requirements.',where:'Big tree on the Floating Turtle (Third Sea)',req:'400 mastery on Superhuman, Death Step, Sharkman Karate, Electric Claw and Dragon Talon. Materials: 20 Fish Tails, 20 Magma Ore, 10 Dragon Scales, 10 Mystic Droplets',cost:'5,000,000 Beli + 5,000 Fragments'},
+ {n:'Sanguine Art',r:'Third Sea',how:'Talk to Shafi with all materials. Not needed for Godhuman.',where:'Tiki Outpost (Third Sea)',req:'1 Leviathan Heart, 20 Demonic Wisps, 20 Vampire Fangs, 2 Dark Fragments',cost:'5,000,000 Beli + 5,000 Fragments'}
+],
+guns:[
+ {n:'Slingshot',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'5,000 Beli'},
+ {n:'Musket',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'8,000 Beli'},
+ {n:'Flintlock',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'10,500 Beli'},
+ {n:'Refined Slingshot',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'30,000 Beli'},
+ {n:'Refined Flintlock',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'65,000 Beli'},
+ {n:'Cannon',r:'First Sea',how:'Buy from the Gun Dealer.',where:'First Sea Gun Dealer',req:'None',cost:'100,000 Beli'},
+ {n:'Bizarre Rifle',r:'Second Sea',how:'Trade Ectoplasm with the Ectoplasm Trader.',where:'Cursed Ship (Second Sea)',req:'250 Ectoplasm',cost:'250 Ectoplasm'},
+ {n:'Kabucha',r:'Second Sea',how:'Buy from the Advanced Weapon Dealer when in stock.',where:'Second Sea',req:'Second Sea',cost:'1,500 Fragments'},
+ {n:'Serpent Bow',r:'Third Sea',how:'Drop from the Island Empress boss.',where:'Hydra Island (Third Sea)',req:'Able to beat Island Empress',cost:'Boss drop'},
+ {n:'Soul Guitar',r:'Third Sea',how:'Do the Soul Guitar puzzle at the Haunted Castle on a full moon (graves, trophies and the Lab puzzle), then bring the materials to the Placard.',where:'Haunted Castle (Third Sea)',req:'250 Ectoplasm, 500 Bones, 1 Dark Fragment',cost:'5,000 Fragments + materials'}
+],
+materials:[
+ {n:'Leather',r:'Any',how:'Dropped by pirate enemies.',where:'Pirate Village (1st), Pirate Millionaires (2nd), Pirate Port (3rd)',req:'—',cost:'Drop'},
+ {n:'Scrap Metal',r:'Any',how:'Dropped by brutes and pirate enemies.',where:'Pirate Village (1st), Swan Pirates (2nd), Pirate Port (3rd)',req:'—',cost:'Drop'},
+ {n:'Magma Ore',r:'Any',how:'Dropped by military and lava enemies. Needed for Godhuman (20).',where:'Magma Village (1st), Hot and Cold Lava Pirates (2nd)',req:'—',cost:'Drop'},
+ {n:'Angel Wings',r:'First Sea',how:'Dropped by Royal Soldiers and Royal Squad.',where:'Upper Skylands (First Sea)',req:'—',cost:'Drop'},
+ {n:'Fish Tail',r:'Any',how:'Dropped by fishmen enemies. Needed for Godhuman (20).',where:'Underwater City (1st), Fishman Raiders/Captains (3rd)',req:'—',cost:'Drop'},
+ {n:'Radioactive Material',r:'Second Sea',how:'Dropped by Factory Staff.',where:'Hot and Cold (Second Sea)',req:'—',cost:'Drop'},
+ {n:'Mystic Droplet',r:'Second Sea',how:'Dropped by Water Fighters and Sea Soldiers. Needed for Godhuman (10).',where:'Forgotten Island (Second Sea)',req:'—',cost:'Drop'},
+ {n:'Vampire Fang',r:'Second Sea',how:'Dropped by Vampires. Needed for Sanguine Art (20).',where:'Graveyard Island (Second Sea)',req:'—',cost:'Drop'},
+ {n:'Ectoplasm',r:'Second Sea',how:'Dropped by Cursed Ship enemies and the Cursed Captain. Trade for Midnight Blade, Bizarre Rifle and the Ghoul race.',where:'Cursed Ship (Second Sea)',req:'—',cost:'Drop'},
+ {n:'Dark Fragment',r:'Second Sea',how:'Dropped by Darkbeard (summon him with a Fist of Darkness).',where:'Dark Arena (Second Sea)',req:'Fist of Darkness',cost:'Boss drop'},
+ {n:'Fist of Darkness',r:'Second Sea',how:'Rare drop from chests. Used to summon Darkbeard.',where:'Chests across the Second Sea',req:'—',cost:'Chest drop'},
+ {n:'Dragon Scale',r:'Third Sea',how:'Dropped by Dragon Crew Warriors and Archers. Needed for Godhuman (10).',where:'Hydra Island (Third Sea)',req:'—',cost:'Drop'},
+ {n:'Conjured Cocoa',r:'Third Sea',how:'Dropped by Cocoa Warriors and Chocolate Bar Battlers. Used to craft the Sweet Chalice.',where:'Chocolate Island, Sea of Treats (Third Sea)',req:'—',cost:'Drop'},
+ {n:'Bones',r:'Third Sea',how:'Dropped by Haunted Castle enemies. Trade with the Death King for Bone Dice rolls.',where:'Haunted Castle (Third Sea)',req:'—',cost:'Drop'},
+ {n:'Demonic Wisp',r:'Third Sea',how:'Dropped by Demonic Souls. Needed for Sanguine Art (20).',where:'Haunted Castle (Third Sea)',req:'—',cost:'Drop'},
+ {n:'Leviathan Heart',r:'Third Sea',how:'Defeat the Leviathan sea event (get its location from the Spy at Tiki Outpost, then sail out with a crew).',where:'Frozen Dimension / deep sea (Third Sea)',req:'A full boat crew is strongly recommended',cost:'Sea event'},
+ {n:'God\'s Chalice',r:'Third Sea',how:'Rare drop from Elite Hunter targets and some chests. Used to summon rip_indra True Form.',where:'Third Sea',req:'—',cost:'Rare drop'},
+ {n:'Sweet Chalice',r:'Third Sea',how:'Give a God\'s Chalice and 10 Conjured Cocoa to the Sweet Crafter. Used to summon the Dough King.',where:'Sea of Treats (Third Sea)',req:'God\'s Chalice + 10 Conjured Cocoa',cost:'Crafted'},
+ {n:'Mirror Fractal',r:'Third Sea',how:'Dropped by the Dough King (deal at least 10% of his health). Needed for the Race V4 Mirage step.',where:'Cake Land (Third Sea)',req:'Sweet Chalice to summon',cost:'Boss drop'},
+ {n:'Hallow Essence',r:'Third Sea',how:'Rolled from the Death King\'s Bone Dice. Used to summon the Soul Reaper.',where:'Haunted Castle (Third Sea)',req:'Bones',cost:'Bone roll'},
+ {n:'Fragments',r:'Any',how:'Earned from raids, Darkbeard, Order, Cursed Captain, sea events and Elite bosses. Used for awakenings, fighting styles and race rerolls.',where:'Raids (Hot and Cold lab / Great Tree), bosses',req:'—',cost:'Currency'},
+ {n:'Beli',r:'Any',how:'Earned from quests, chests, selling and bounty. Spend on fruits, swords and fighting styles.',where:'Everywhere',req:'—',cost:'Currency'}
+],
+bosses:[
+ {n:'Reach the Second Sea',r:'First Sea',how:'At level 700, get the key from the Military Detective, defeat the Ice Admiral at the Frozen Village, then talk to the travel NPC to sail to the Second Sea.',where:'Prison / Frozen Village (First Sea)',req:'Level 700',cost:'Free'},
+ {n:'Reach the Third Sea',r:'Second Sea',how:'At level 1,500, finish Bartilo\'s quest, defeat Don Swan, then beat rip_indra to sail to the Third Sea.',where:'Kingdom of Rose (Second Sea)',req:'Level 1,500',cost:'Free'},
+ {n:'Darkbeard',r:'Second Sea',how:'Use a Fist of Darkness at the Dark Arena altar.',where:'Dark Arena (Second Sea)',req:'Fist of Darkness',cost:'Drops Dark Fragment, Dark Coat chance'},
+ {n:'Awakened Ice Admiral',r:'Second Sea',how:'Spawns in the Ice Castle.',where:'Ice Castle (Second Sea)',req:'—',cost:'Drops Hidden Key, Library Key'},
+ {n:'Tide Keeper',r:'Second Sea',how:'Spawns at Forgotten Island.',where:'Forgotten Island (Second Sea)',req:'—',cost:'Drops Dragon Trident, Water Key'},
+ {n:'Cursed Captain',r:'Second Sea',how:'Spawns inside the Cursed Ship.',where:'Cursed Ship (Second Sea)',req:'—',cost:'Drops Ectoplasm, Fragments'},
+ {n:'Order (Law raid)',r:'Second Sea',how:'Buy a Law/Order microchip and start the raid.',where:'Hot and Cold lab (Second Sea)',req:'Microchip',cost:'Drops Fragments, Core Brain step'},
+ {n:'Elite Hunter targets',r:'Third Sea',how:'Take a quest from the Elite Hunter; Diablo, Deandre or Urban spawns somewhere in the Third Sea.',where:'Castle on the Sea (Third Sea)',req:'Level 1,750+',cost:'Counts toward Yama; God\'s Chalice chance'},
+ {n:'rip_indra True Form',r:'Third Sea',how:'Activate the three Haki colour buttons at the Castle on the Sea and place a God\'s Chalice.',where:'Castle on the Sea (Third Sea)',req:'God\'s Chalice, Haki colours',cost:'Unlocks Temple of Time, Valkyrie Helm, Dark Dagger'},
+ {n:'Dough King',r:'Third Sea',how:'Use a Sweet Chalice, then kill 500 Cake Land enemies.',where:'Cake Land (Third Sea)',req:'Sweet Chalice',cost:'Drops Mirror Fractal'},
+ {n:'Soul Reaper',r:'Third Sea',how:'Use Hallow Essence at the Haunted Castle.',where:'Haunted Castle (Third Sea)',req:'Hallow Essence',cost:'Drops Hallow Scythe'},
+ {n:'Leviathan',r:'Third Sea',how:'Pay the Spy at Tiki Outpost, then sail out at night with a full crew.',where:'Deep sea (Third Sea)',req:'Strong crew & boat',cost:'Drops Leviathan Heart'}
+],
+discord:[
+ {n:'Blox Fruits (official community)',r:'Official',how:'Listed in Discord\'s directory as the official community for Blox Fruits: announcements, update news and codes.',where:'https://discord.com/servers/blox-fruits-586704051148816385',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits Community Server',r:'Community',how:'General chat, crew recruiting and help for all levels.',where:'https://discord.com/servers/blox-fruits-community-server-1091597967351369750',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits │ Community │ Roblox',r:'Community',how:'Community chat for Blox Fruits and Roblox players.',where:'https://discord.com/servers/blox-fruitscommunityroblox-1376606215831814245',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits Trading & Stocks',r:'Trading',how:'Trade fruits and see the dealer stock.',where:'https://discord.com/servers/blox-fruits-trading-stocks-1520141775296004278',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits 24/7 Stock & Trading',r:'Stock',how:'Live fruit stock pings, events and trading.',where:'https://discord.com/servers/blox-fruits-24-7-stock-and-trading-1476432260268953791',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits Trading Stock Notifier',r:'Stock',how:'Stock notifications plus help and trading channels.',where:'https://discord.com/servers/blox-fruits-trading-stock-notifier-1386402924120248593',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits #1 Trading Server',r:'Trading',how:'A large trading-focused server.',where:'https://discord.com/servers/blox-fruits-1-trading-server-1369384212267929701',req:'Discord account',cost:'Free'},
+ {n:'Blox Fruits Stock Notifier Trading',r:'Stock',how:'Stock alerts and a trading market.',where:'https://discord.com/servers/blox-fruits-stock-notifier-trading-1516159366368067756',req:'Discord account',cost:'Free'},
+ {n:'Bloxfruit Official (fan server)',r:'Trading',how:'A fan-run trading server. Despite the name, it is not run by the game developer.',where:'https://discord.com/servers/bloxfruit-official-1370075169179304047',req:'Discord account',cost:'Free'}
+]
+};
+
+const RACES=[
+ {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
+ {race:'Shark (Fishman)',get:'Random at the start, or reroll.',v3:'Kill a Sea Beast.',v4:'Survive the sea and beat the trial Sea Beast.'},
+ {race:'Angel (Skypiea)',get:'Random at the start, or reroll.',v3:'Kill another Angel player.',v4:'Parkour obby to the top without falling.'},
+ {race:'Rabbit (Mink)',get:'Random at the start, or reroll.',v3:'Collect 30 chests.',v4:'Speed course: reach the end before time runs out.'},
+ {race:'Ghoul',get:'Talk to the Experimic on the Cursed Ship with 100 Ectoplasm and a Hellfire Torch.',v3:'Kill 5 players.',v4:'Defeat the enemies in the trial room.'},
+ {race:'Cyborg',get:'Complete the Cyborg puzzle (Fist of Darkness → Order raid → Core Brain → Experimic).',v3:'Give a Blox Fruit to Arowe.',v4:'Survive the trial room until the timer ends.'},
+ {race:'Draco',get:'Finish the Dragon Dojo quest line on Hydra Island and enter the lit bonfire.',v3:'Uses its own upgrade path, not Arowe.',v4:'Uses its own path, not the Temple of Time.'}
+];
+
+const STEPS=[
+ {v:'V1',t:'Your starting race',l:['Rolled when you first join','Reroll Human, Shark, Angel or Rabbit with Fragments or Robux','Ghoul, Cyborg and Draco need quests']},
+ {v:'V2',t:'Alchemist (Second Sea)',l:['Level 850+ and the Colosseum quest done','Talk to the Alchemist at the Kingdom of Rose','Find the Blue, Red and Yellow flowers','Pay 500,000 Beli']},
+ {v:'V3',t:'Arowe (Second Sea)',l:['Have V2','Talk to Arowe and finish your race\'s quest (table below)','Pay 2,000,000 Beli']},
+ {v:'V4',t:'Temple of Time (Third Sea)',l:['Beat rip_indra True Form to reach the Temple of Time','Get a Mirror Fractal from the Dough King','On Mirage Island, during a full moon, look at the moon and use your race ability; touch the blue gear','At the Temple, pull the lever and do your race\'s trial with players of other races','Train at the Ancient One to unlock more V4 tiers']}
+];
+
+const TIPS=[
+ {h:'Level up faster',l:['Always take the quest of the highest-level enemy you can beat — quest XP is most of your XP.','Redeem active codes in the settings menu for 2x EXP boosts and use them while grinding, not while travelling.','Grind with Buddha, Magma, Quake or Light — big hitboxes clear groups fast.','Bring the mobs together in a corner, then hit them all with one area attack.','Join a server with friends and share quest mobs.']},
+ {h:'Get Beli fast',l:['Collect chests: they respawn and give a lot of Beli, especially in the Third Sea.','Sell fruits you will never use to the dealer, or trade them for better ones.','Do sea events (Sea Beasts, Terrorshark, ship raids) for Beli and Fragments together.','Never spend Beli on cheap swords after the First Sea — save for fighting styles.']},
+ {h:'Get Fragments fast',l:['Run raids with a full team and a fruit you can awaken.','Kill Darkbeard, Order and the Cursed Captain whenever they spawn.','In the Third Sea, Elite bosses and sea events give big Fragment rewards.','Save 5,000 Fragments for each high-tier fighting style.']},
+ {h:'Must-get abilities early',l:['Buso Haki (Enhancement) from the Ability Teacher — needed to hit elemental users.','Geppo (Sky Jump) and Soru (Flash Step) for moving around.','Observation Haki (Ken) from the Skylands — dodge attacks.','Haki colours from the Barista Cousin (Second Sea) and Master of Auras — needed for rip_indra.']},
+ {h:'Best stat builds',l:['Fruit main: Melee + Defense + Blox Fruit.','Sword main: Melee + Defense + Sword.','Gun main: Melee + Defense + Gun.','Melee is always useful because it adds energy. Use a Stat Refund (Fragments) if you mess up.']},
+ {h:'Smart grinding order for Godhuman',l:['First Sea: learn Dark Step, Electro and Water Kung Fu and use them while levelling.','Second Sea: get Dragon Breath, then Superhuman at 300 mastery each.','Get Death Step and Sharkman Karate in the Second Sea.','Third Sea: Electric Claw and Dragon Talon, then farm the materials and talk to the Ancient Monk.']},
+ {h:'Server-hop tricks',l:['The Legendary Sword Dealer, bosses and Mirage Island change per server — hop servers to find them.','Check the moon: full moon nights are needed for Mirage Island, the Kitsune Shrine and Soul Guitar.','Small servers make boss fights and Elite Hunter quests easier.']},
+ {h:'Trading tips',l:['Check a value list before trading and don\'t trust "worth" claims.','Permanent fruits and gamepasses can\'t be traded the normal way.','Use the in-game trade window only — never "give first" deals.']},
+ {h:'Good things to do',l:['Help new players in your server with bosses — many communities reward helpers.','Join a crew to get crew bonuses and teammates for raids and V4 trials.','Report scammers and exploiters with the in-game report tool.','Take breaks: the fastest grind is the one you don\'t burn out on.']},
+ {h:'Fun facts',l:['Blox Fruits is made by Gamer Robot Inc. and was originally called Blox Piece.','It is one of the most-visited games on Roblox, with tens of billions of visits.','The world is split into three seas, and Update 30 fully reworked the First Sea.','The level cap has gone up many times; it is now around 2,800, with secret ways to push past it.','Dragon is the most expensive fruit in the dealer at 15,000,000 Beli.']}
+];
+
+const SEAS=[
+ {n:'First Sea',a:1,b:700,c:'#2f9e6a'},
+ {n:'Second Sea',a:700,b:1500,c:'#2f7fd8'},
+ {n:'Third Sea',a:1500,b:2800,c:'#8e3fd6'}
+];
+
+const TILES=[
+ ['fruits','Fruits','Every fruit, its price and how to get it',D.fruits.length],
+ ['swords','Swords','From Katana to Cursed Dual Katana',D.swords.length],
+ ['melee','Melee','All fighting styles up to Godhuman',D.melee.length],
+ ['guns','Guns','Every gun and where it drops',D.guns.length],
+ ['races','Races','V2, V3 and V4 step by step',RACES.length],
+ ['materials','Materials','Where every material drops',D.materials.length],
+ ['bosses','Bosses & Seas','Unlock seas and find bosses',D.bosses.length],
+ ['discord','Discord','Blox Fruits Discord servers',D.discord.length],
+ ['more-facts','More Facts','Tips, tricks and fun facts',TIPS.length]
+];
+
+const CATN={fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race'};
+
+/* ---------- HELPERS ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function card(it,cat,showCat){
+  const c=RC[it.r]||'#888';
+  const isLink=cat==='discord';
+  const rows=isLink?
+    `<dt>About</dt><dd>${esc(it.how)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>`:
+    `<dt>How to get</dt><dd>${esc(it.how)}</dd><dt>Where</dt><dd>${esc(it.where)}</dd><dt>Requirements</dt><dd>${esc(it.req)}</dd><dt>Cost</dt><dd>${esc(it.cost)}</dd>${it.type?`<dt>Type</dt><dd>${esc(it.type)}</dd>`:''}${it.note?`<dt>Note</dt><dd>${esc(it.note)}</dd>`:''}`;
+  return `<article class="card" style="--c:${c}">${showCat?`<div class="cat">${esc(CATN[cat]||cat)}</div>`:''}<h3>${esc(it.n)}<span class="tag">${esc(it.r)}</span></h3><dl>${rows}</dl>${isLink?`<a class="btn" style="background:#5865f2;margin-top:10px" href="${esc(it.where)}">Open on Discord</a>`:''}</article>`;
+}
+
+function renderCat(cat,filter){
+  const list=D[cat].filter(i=>!filter||filter==='All'||i.r===filter);
+  $('#c-'+cat).innerHTML=list.length?list.map(i=>card(i,cat)).join(''):'<p class="empty">Nothing here.</p>';
+}
+
+/* filters */
+document.querySelectorAll('.tools').forEach(t=>{
+  const cat=t.dataset.for;
+  const opts=['All',...new Set(D[cat].map(i=>i.r))];
+  t.innerHTML=opts.map(o=>`<button class="chip${o==='All'?' on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  t.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    t.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    renderCat(cat,b.dataset.v);
+  });
+});
+['fruits','swords','melee','guns','materials','bosses','discord'].forEach(c=>renderCat(c));
+
+/* home */
+$('#tiles').innerHTML=TILES.map(([h,t,s,n])=>`<a class="tile" href="#${h}"><span class="n">${n}</span><b>${t}</b><span>${s}</span></a>`).join('');
+$('#seas').innerHTML=SEAS.map(s=>`<div class="sea"><b>${s.n}</b><div class="bar"><i style="left:${s.a/2800*100}%;width:${(s.b-s.a)/2800*100}%;background:${s.c}">Lv ${s.a.toLocaleString()}–${s.b.toLocaleString()}</i></div></div>`).join('');
+
+/* races */
+$('#steps').innerHTML=STEPS.map(s=>`<div class="step"><div class="v">${s.v}</div><b>${s.t}</b><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('#racetable').innerHTML=RACES.map(r=>`<tr><td><b>${esc(r.race)}</b></td><td>${esc(r.get)}</td><td>${esc(r.v3)}</td><td>${esc(r.v4)}</td></tr>`).join('');
+const raceItems=RACES.map(r=>({n:r.race,r:'Any',how:r.get,where:'See the V1–V4 steps above',req:'V3: '+r.v3,cost:'V4 trial: '+r.v4}));
+$('#c-races').innerHTML=raceItems.map(i=>card(i,'races')).join('');
+
+/* tips */
+$('#tips').innerHTML=TIPS.map(t=>`<div class="tip"><h3>${esc(t.h)}</h3><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- SEARCH ---------- */
+const ALL=[];
+for(const cat of Object.keys(D))for(const it of D[cat])ALL.push({cat,it});
+for(const it of raceItems)ALL.push({cat:'races',it});
+const STEPITEMS=STEPS.map(s=>({n:'Race '+s.v+' — '+s.t,r:'Any',how:s.l.join('. ')+'.',where:s.t,req:'See steps',cost:'—'}));
+for(const it of STEPITEMS)ALL.push({cat:'races',it});
+const TIPITEMS=TIPS.map(t=>({n:t.h,r:'Any',how:t.l.join(' '),where:'More Facts',req:'—',cost:'—'}));
+for(const it of TIPITEMS)ALL.push({cat:'More Facts',it});
+
+const q=$('#q');
+function doSearch(){
+  const s=q.value.trim().toLowerCase();
+  const res=$('#results');
+  if(!s){res.classList.remove('show');route();return;}
+  const words=s.split(/\s+/);
+  const scored=ALL.map(x=>{
+    const name=x.it.n.toLowerCase();
+    const hay=[x.it.n,x.it.how,x.it.where,x.it.req,x.it.cost,x.it.r,x.it.note||'',CATN[x.cat]||x.cat].join(' ').toLowerCase();
+    if(!words.every(w=>hay.includes(w)))return null;
+    let sc=0;if(name===s)sc+=100;if(name.startsWith(s))sc+=50;if(name.includes(s))sc+=25;
+    return {x,sc};
+  }).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+  document.querySelectorAll('section.view').forEach(v=>v.classList.remove('show'));
+  res.classList.add('show');
+  $('#rtitle').textContent='Results for "'+q.value.trim()+'"';
+  $('#rlead').textContent=scored.length?scored.length+' match'+(scored.length>1?'es':'')+' — items whose name matches come first.':'';
+  $('#rcards').innerHTML=scored.length?scored.map(({x})=>card(x.it,x.cat,true)).join(''):'<p class="empty">No matches. Try a shorter word like "katana", "scale" or "v4".</p>';
+}
+q.addEventListener('input',doSearch);
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';doSearch();}});
+
+/* ---------- ROUTING ---------- */
+const VIEWS=['home','fruits','swords','melee','guns','races','materials','bosses','discord','more-facts'];
+function route(){
+  const h=location.hash.slice(1);
+  const v=VIEWS.includes(h)?h:'home';
+  if(q.value.trim()){q.value='';$('#results').classList.remove('show');}
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'});});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+
+/* export: hand over every item */
+addEventListener('claude:export',e=>e.detail.setRows('#rcards',ALL.map(({cat,it})=>({Category:CATN[cat]||cat,Name:it.n,Tier:it.r,'How to get':it.how,Where:it.where,Requirements:it.req,Cost:it.cost}))));
+}
+</script>
+</body>
+</html>
