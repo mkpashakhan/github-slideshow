@@ -217,7 +217,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="view" id="v-guns"><div class="wrap">
   <h2>Guns</h2>
-  <p class="lead">Guns are long-range weapons. Cheap starter guns come from the Gun Dealer; the strong ones come from bosses, materials and puzzles.</p>
+  <p class="lead">Every gun with its picture, rarity, a short description and how to get it. Filter by rarity below. Cheap starter guns come from the Gun Dealer; the strong ones come from bosses, materials and puzzles. Rarities follow community guides, and a few of them disagree.</p>
   <div class="tools" data-for="guns"></div><div class="cards" id="c-guns"></div>
 </div></section>
 
@@ -478,7 +478,20 @@ const SWD={
 'Spikey Trident':['Legendary','A pink spiked trident from the Sea of Treats with long thrusts.'],
 'Fox Lamp':['Mythical','A blue fox-fire lantern from the Kitsune event that throws spirit flames.']
 };
+const GND={
+'Slingshot':['Common','A basic wooden slingshot that fires small stones. Cheap, weak and good only for your first levels.'],
+'Musket':['Common','An old long-barrelled rifle with slow, steady shots and decent range.'],
+'Flintlock':['Common','A classic pirate pistol with quick single shots. A popular early gun.'],
+'Refined Slingshot':['Uncommon','An upgraded golden slingshot that shoots faster and hits harder than the basic one.'],
+'Refined Flintlock':['Uncommon','A polished silver flintlock with more damage and a faster reload.'],
+'Cannon':['Rare','A heavy cannon with big explosive shots and area damage, but slow to fire.'],
+'Bizarre Rifle':['Rare','A cursed purple rifle traded for Ectoplasm, with long-range ghostly shots.'],
+'Kabucha':['Legendary','A green slingshot with a stunning shot. Great for setting up combos.'],
+'Serpent Bow':['Legendary','A green bow from the Island Empress that fires fast, poisonous snake arrows.'],
+'Soul Guitar':['Mythical','A purple guitar that blasts music-powered soul attacks. One of the best guns, from a full-moon puzzle.']
+};
 D.swords.forEach(x=>{const v=SWD[x.n];if(v){x.ra=v[0];x.d=v[1];}});
+D.guns.forEach(x=>{const v=GND[x.n];if(v){x.ra=v[0];x.d=v[1];}});
 const RORD=['Common','Uncommon','Rare','Legendary','Mythical'];
 const RACES=[
  {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
