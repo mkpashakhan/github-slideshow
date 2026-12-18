@@ -78,6 +78,8 @@ section.view.show{display:block}
 .card h3{margin:0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex:1}
 .hd{display:flex;gap:12px;align-items:center;margin:0 0 6px}
 .ic{width:68px;height:68px;flex:none;display:block}
+.fimg{border-radius:14px;object-fit:cover;box-shadow:0 2px 6px #0003}
+.card .fimg{width:84px;height:84px}
 .tile .ic{width:52px;height:52px;float:left;margin:0 12px 6px 0}
 .rc{display:flex;align-items:center;gap:8px}.rc .ic{width:36px;height:36px}
 .tag{font-family:Nunito;font-size:12px;font-weight:800;padding:3px 9px;border-radius:12px;background:var(--c,#888);color:#fff;flex:none;margin-top:3px}
@@ -520,6 +522,7 @@ const wrap=(inner,label)=>`<svg class="ic" viewBox="0 0 64 64" role="img" aria-l
 
 const FR={Rocket:['#e8572e','rocket'],Spin:['#39b8e0','spiral'],Blade:['#8c99a3','spike'],Spring:['#5fbf4a','spiral'],Bomb:['#3a3a3a','dot'],Smoke:['#a9a9a9','cloud'],Spike:['#8a6a4a','spike'],Flame:['#ff6a1a','flame'],Ice:['#5cc8f5','snow'],Sand:['#d9b064','wave'],Dark:['#3b2a5e','moon'],Diamond:['#45cfd6','gem'],Light:['#f5cf1f','sun'],Rubber:['#ff7ea8','spiral'],Ghost:['#9d9de8','ghost'],Magma:['#e8401c','flame'],Quake:['#b9c3c9','crack'],Buddha:['#ffab2e','sun'],Love:['#ff5fa2','heart'],Spider:['#5b4a6b','web'],Sound:['#35b4dc','note'],Phoenix:['#3f8fff','wing'],Portal:['#8a5bff','ring'],Lightning:['#4d6dff','bolt'],Eagle:['#8a5a2b','wing'],Creation:['#e8b923','star'],Gas:['#7cc42a','cloud'],Magnet:['#d92b25','magnet'],Pain:['#ff6f6f','paw'],Blizzard:['#8fd3f2','snow'],Gravity:['#5f35c4','ring'],Mammoth:['#a6744a','horn'],'T-Rex':['#4f9a3a','fang'],Dough:['#e6c184','dot'],Shadow:['#2b2440','ghost'],Venom:['#8a2be2','drop'],Control:['#2f93f0','ring'],Spirit:['#ffae3d','star'],Tiger:['#ff8a1a','paw'],Yeti:['#bfe3f5','snow'],Kitsune:['#3d6dff','flame'],Dragon:['#d92b25','dragon']};
 function fruitIcon(name){
+  if(FR[name])return `<img class="ic fimg" src="fruits/${esc(name.toLowerCase())}.webp" alt="${esc(name)} fruit" width="160" height="160" loading="lazy">`;
   const [c,e]=FR[name]||['#8e3fd6','star'];
   const b=dark(c)?'#ffffff':'#06283d';
   return wrap(`<ellipse cx="32" cy="59" rx="17" ry="3" fill="#0002"/><circle cx="31" cy="35" r="21" fill="${c}"/><circle cx="31" cy="35" r="21" fill="url(#gshade)"/>
