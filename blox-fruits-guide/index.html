@@ -114,10 +114,11 @@ th{background:var(--sea);color:#fff;font-weight:800}
 .vt td{vertical-align:middle}
 .vt .f{display:flex;align-items:center;gap:10px;font-weight:800}
 .vt .f img{width:44px;height:44px;border-radius:10px;flex:none}
+@media(max-width:600px){.vt th,.vt td{padding:8px 6px}.vt .f img{width:32px;height:32px}.vt .v{font-size:16px}}
 .vt .v{font-family:"Lilita One";font-size:20px;color:var(--pink);white-space:nowrap}
 .vbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;min-width:80px}
 .vbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff2e74);border-radius:7px}
-@media(max-width:600px){.vb{display:none}.vt td:nth-child(3){display:none}}
+@media(max-width:600px){.vb{display:none}.vt td:nth-child(5){display:none}}
 
 /* calculator */
 #v-calculator.show{padding:0}
@@ -156,7 +157,7 @@ button.slot:hover{background:#ffffff16}
 .pgrid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .pf{background:#ffffff0d;border:2px solid transparent;border-radius:14px;padding:8px;color:#fff;cursor:pointer;text-align:center;font-weight:800;font-size:13px}
 .pf:hover,.pf:focus-visible{border-color:#3fd0ff;background:#ffffff1a}
-.pf img{width:64px;height:64px;border-radius:10px;display:block;margin:0 auto 4px}.pf small{display:block;color:#ffd23f;font-size:13px}
+.pf img{width:64px;height:64px;border-radius:10px;display:block;margin:0 auto 4px}.pf small{display:block;color:#ffd23f;font-size:13px}.pf .pd{display:block;color:#a9bdd6;font-size:12px;font-weight:600;margin-top:2px}
 
 /* facts */
 .tips{columns:2 320px;column-gap:16px}
@@ -287,20 +288,20 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <figure class="vpic"><a href="values.webp" title="Open the full-size picture"><img src="values.webp" alt="Blox Fruits fruit value table picture, December 18, 2026" width="1024" height="1536"></a><figcaption class="note">The whole table fits on screen. Tap it to open it full size.</figcaption></figure>
 <div>
   <h2>Fruit value table</h2>
-  <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Values change with demand and updates and are not official, so check current offers before trading.</p>
+  <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Demand is a rough community rating of how easy each fruit is to trade, and Perm price is its Robux price in the game shop. Values change with demand and updates and are not official, so check current offers before trading.</p>
   <h3 style="margin-top:20px">Search and sort the values</h3>
   <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit…" aria-label="Find a fruit in the value table"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
-  <table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table>
+  <div class="scroll"><table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th>Demand</th><th>Perm price</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table></div>
 </div>
 </div></section>
 
 <section class="view" id="v-calculator"><div class="calc"><div class="wrap">
   <h2>Fruits Value Calculator</h2>
-  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee.</p>
+  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee. Perm price is the Robux price of the permanent fruit in the game shop. Demand is a community rating of how easy a fruit is to trade (0–10).</p>
   <div class="arena">
-    <div class="side you"><div class="lab">You</div><div class="tot">Total value: <b id="tot-you">0</b></div><div class="slots" id="slots-you"></div><div class="meter"><span>Value</span><b id="val-you">0</b><div class="mb"><i id="bar-you"></i></div><span>Fruits</span><b id="cnt-you">0 / 4</b></div></div>
+    <div class="side you"><div class="lab">You</div><div class="tot">Total value: <b id="tot-you">0</b></div><div class="slots" id="slots-you"></div><div class="meter"><span>Value</span><b id="val-you">0</b><div class="mb"><i id="bar-you"></i></div><span>Perm price</span><b id="pr-you">0 R$</b><div class="mb"><i id="pbar-you"></i></div><span>Demand</span><b id="dm-you">0 / 10</b><div class="mb"><i id="dbar-you"></i></div><span>Fruits</span><b id="cnt-you">0 / 4</b></div></div>
     <div class="vs" aria-hidden="true"><div class="vsc">VS</div></div>
-    <div class="side them"><div class="lab">Them</div><div class="tot">Total value: <b id="tot-them">0</b></div><div class="slots" id="slots-them"></div><div class="meter"><span>Value</span><b id="val-them">0</b><div class="mb"><i id="bar-them"></i></div><span>Fruits</span><b id="cnt-them">0 / 4</b></div></div>
+    <div class="side them"><div class="lab">Them</div><div class="tot">Total value: <b id="tot-them">0</b></div><div class="slots" id="slots-them"></div><div class="meter"><span>Value</span><b id="val-them">0</b><div class="mb"><i id="bar-them"></i></div><span>Perm price</span><b id="pr-them">0 R$</b><div class="mb"><i id="pbar-them"></i></div><span>Demand</span><b id="dm-them">0 / 10</b><div class="mb"><i id="dbar-them"></i></div><span>Fruits</span><b id="cnt-them">0 / 4</b></div></div>
   </div>
   <div class="verdict" id="verdict" aria-live="polite"></div>
   <div class="cbtns"><button class="cbtn" id="c-reset">Reset trade</button><button class="cbtn" id="c-swap">Swap sides</button><button class="cbtn" id="c-share">Copy trade</button></div>
@@ -547,6 +548,10 @@ const GND={
 D.swords.forEach(x=>{const v=SWD[x.n];if(v){x.ra=v[0];x.d=v[1];}});
 D.guns.forEach(x=>{const v=GND[x.n];if(v){x.ra=v[0];x.d=v[1];}});
 const RORD=['Common','Uncommon','Rare','Legendary','Mythical'];
+// permanent fruit Robux prices (game shop). Venom is not sold for Robux.
+const PERM={Rocket:50,Spin:75,Blade:100,Spring:180,Bomb:220,Smoke:250,Spike:380,Flame:550,Ice:750,Sand:850,Dark:950,Eagle:975,Diamond:1000,Light:1100,Rubber:1200,Ghost:1275,Magma:1300,Quake:1500,Buddha:1650,Love:1700,Creation:1750,Spider:1800,Sound:1900,Phoenix:2000,Portal:2000,Lightning:2100,Pain:2200,Blizzard:2250,Gravity:2300,Mammoth:2350,'T-Rex':2350,Dough:2400,Shadow:2425,Gas:2500,Spirit:2550,Tiger:3000,Yeti:3000,Magnet:3500,Kitsune:4000,Control:4000,Dragon:5000};
+// community demand ratings 0-10 (rough estimates; value sites disagree)
+const DEMAND={'West Dragon':9,'East Dragon':9,Kitsune:9,Magnet:7,Venom:7,Control:8,Tiger:7,Yeti:6,Gas:7,Dough:8,'T-Rex':6,Lightning:6,Buddha:7,Portal:7,Spirit:5,Gravity:4,Mammoth:4,Pain:4,Shadow:4,Blizzard:4,Phoenix:4,Sound:3,Creation:3,Love:2,Spider:3,Magma:4,Quake:3,Diamond:2,Light:3,Ghost:2,Eagle:2,Rubber:2,Ice:3,Sand:2,Dark:2,Flame:2,Spike:1,Smoke:1,Bomb:1,Spring:1,Blade:1,Spin:1,Rocket:1};
 const RACES=[
  {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
  {race:'Shark (Fishman)',get:'Random at the start, or reroll.',v3:'Kill a Sea Beast.',v4:'Survive the sea and beat the trial Sea Beast.'},
@@ -824,7 +829,7 @@ function drawValues(){
   if(vsort==='lo')rows.sort((a,b)=>num(a[1])-num(b[1]));
   if(vsort==='az')rows.sort((a,b)=>a[0].localeCompare(b[0]));
   $('#vbody').innerHTML=rows.length?rows.map(([n,v])=>{const base=n.replace(/^(West|East) /,'');const w=Math.max(4,(Math.log10(num(v))-vmin)/(vmax-vmin)*100);
-    return `<tr><td><span class="f"><img src="fruits/${esc(base.toLowerCase())}.webp" alt="" width="44" height="44" loading="lazy">${esc(n)}</span></td><td class="v">${esc(v)}</td><td><div class="vbar"><i style="width:${w}%"></i></div></td></tr>`}).join(''):'<tr><td colspan="3" class="empty">No fruit with that name.</td></tr>';
+    return `<tr><td><span class="f"><img src="fruits/${esc(base.toLowerCase())}.webp" alt="" width="44" height="44" loading="lazy">${esc(n)}</span></td><td class="v">${esc(v)}</td><td>${DEMAND[n]??'—'} / 10</td><td>${PERM[base]?PERM[base].toLocaleString()+' R$':'Not sold'}</td><td><div class="vbar"><i style="width:${w}%"></i></div></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No fruit with that name.</td></tr>';
 }
 $('#vq').addEventListener('input',drawValues);
 $('#vtools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vsort=b.dataset.s;$('#vtools').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawValues();});
@@ -832,27 +837,38 @@ drawValues();
 
 /* value calculator */
 const VMAP=Object.fromEntries(VALUES.map(([n,v])=>[n,num(v)]));
+const base=n=>n.replace(/^(West|East) /,'');
+const prc=n=>PERM[base(n)]||0;
+const dem=n=>DEMAND[n]||0;
 const fimg=n=>'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
 const vfmt=n=>n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':String(n);
 let CALC={you:[null,null,null,null],them:[null,null,null,null]};
 try{const sv=JSON.parse(localStorage.getItem('bfg-calc')||'null');if(sv&&Array.isArray(sv.you)&&Array.isArray(sv.them))CALC=sv;}catch(e){}
 const sum=a=>a.reduce((t,n)=>t+(n&&VMAP[n]||0),0);
+const avgDem=side=>{const it=CALC[side].filter(Boolean);return it.length?it.reduce((t,n)=>t+dem(n),0)/it.length:0;};
 function verdictText(){
   const a=sum(CALC.you),b=sum(CALC.them);
   if(!a&&!b)return {cls:'',big:'Add fruits',small:'Tap a + box on each side to add the fruits in the trade.'};
   const d=b-a,pct=d/Math.max(a,b);
   const diff='Trade difference: '+(d>0?'+':d<0?'−':'')+vfmt(Math.abs(d))+' ('+Math.round(Math.abs(pct)*100)+'%)';
-  if(Math.abs(pct)<=0.1)return {cls:'fair',big:'Fair trade',small:diff+'. Both sides are within 10% of each other.'};
-  return d>0?{cls:'win',big:'W — you win',small:diff+'. You get more value than you give.'}:{cls:'loss',big:'L — you lose',small:diff+'. You give more value than you get.'};
+  const dd=avgDem('them')-avgDem('you');
+  const dnote=(a&&b&&dd<=-2)?' Careful: their fruits have lower demand, so they may be harder to trade later.':(a&&b&&dd>=2)?' Bonus: their fruits have higher demand, so they are easier to trade later.':'';
+  if(Math.abs(pct)<=0.1)return {cls:'fair',big:'Fair trade',small:diff+'. Both sides are within 10% of each other.'+dnote};
+  return d>0?{cls:'win',big:'W — you win',small:diff+'. You get more value than you give.'+dnote}:{cls:'loss',big:'L — you lose',small:diff+'. You give more value than you get.'+dnote};
 }
 function drawCalc(){
   const a=sum(CALC.you),b=sum(CALC.them),mx=Math.max(a,b,1);
   for(const side of ['you','them']){
     const t=side==='you'?a:b;
-    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)}</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
+    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)} · Demand ${dem(n)}/10</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
     $('#tot-'+side).textContent=vfmt(t);$('#val-'+side).textContent=vfmt(t);
     $('#bar-'+side).style.width=(t/mx*100)+'%';
-    $('#cnt-'+side).textContent=CALC[side].filter(Boolean).length+' / 4';
+    const items=CALC[side].filter(Boolean);
+    $('#cnt-'+side).textContent=items.length+' / 4';
+    const pr=items.reduce((t,n)=>t+prc(n),0),pmx=Math.max(1,...['you','them'].map(x=>CALC[x].filter(Boolean).reduce((t,n)=>t+prc(n),0)));
+    $('#pr-'+side).textContent=pr.toLocaleString()+' R$';$('#pbar-'+side).style.width=(pr/pmx*100)+'%';
+    const dm=avgDem(side);
+    $('#dm-'+side).textContent=(items.length?dm.toFixed(1).replace(/\.0$/,''):'0')+' / 10';$('#dbar-'+side).style.width=(dm*10)+'%';
   }
   const v=verdictText();const el=$('#verdict');el.className='verdict '+v.cls;
   el.innerHTML=`<span class="big">${esc(v.big)}</span>${esc(v.small)}`;
@@ -869,7 +885,7 @@ function closePick(){$('#pick').hidden=true;if(pFrom&&document.contains(pFrom))p
 function drawPick(){
   const f=$('#pq').value.trim().toLowerCase();
   const list=VALUES.filter(([n])=>n.toLowerCase().includes(f));
-  $('#pgrid').innerHTML=list.length?list.map(([n,v])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${esc(v)}</small></button>`).join(''):'<p class="empty">No fruit with that name.</p>';
+  $('#pgrid').innerHTML=list.length?list.map(([n,v])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${esc(v)}</small><span class="pd">Demand ${dem(n)}/10 · ${prc(n)?prc(n).toLocaleString()+' R$':'Not sold'}</span></button>`).join(''):'<p class="empty">No fruit with that name.</p>';
 }
 $('#v-calculator').addEventListener('click',e=>{
   const rm=e.target.closest('.rm');
