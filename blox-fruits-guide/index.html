@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blox Fruits Guide</title>
+<link rel="icon" href="logo.webp">
 <meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards, each with its own drawn icon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -26,7 +27,7 @@ button,input,select{font:inherit}
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 2px 12px #0005}
 .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One";font-size:24px;flex:none}
-.logo svg{width:38px;height:38px}
+.logo img{height:58px;width:auto;border-radius:10px;display:block}
 .search{flex:1 1 260px;position:relative}
 .search input{width:100%;height:44px;border-radius:22px;border:2px solid #ffffff40;background:#ffffff1a;color:#fff;padding:0 16px 0 42px;font-size:16px}
 .search input::placeholder{color:#cfe8f5}
@@ -40,7 +41,7 @@ nav a.on{background:var(--pink);color:#fff}
 .hero{background:linear-gradient(#0b6f99,var(--sea) 55%,var(--deep));color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
 .hero p{font-size:18px;max-width:34em;color:#e2f4fc}
-.hero svg.art{width:100%;height:auto;display:block}
+.hero .art{width:auto;max-width:100%;height:auto;max-height:560px;display:block;justify-self:center;border-radius:14px;box-shadow:0 18px 40px #0007}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer}
 .btn.alt{background:#ffffff22}
@@ -126,10 +127,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#home" aria-label="Blox Fruits Guide home">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#8e3fd6"/><path d="M10 20q5-6 10 0t10 0M10 27q5-6 10 0t10 0" stroke="#e6b8ff" stroke-width="2.5" fill="none"/><path d="M20 7q2-5 7-5-1 5-7 5z" fill="#3ad16a"/></svg>
-        Blox Fruits Guide
-      </a>
+      <a class="logo" href="#home" aria-label="Blox Fruits Guide home"><img src="logo.webp" alt="Blox Fruits Guide" width="400" height="250"></a>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M15 15l6 6" stroke="#fff" stroke-width="2.5"/></svg>
         <input id="q" type="search" placeholder="Search anything: Godhuman, Yama, Dragon Scale, V4…" aria-label="Search the guide" autocomplete="off">
@@ -166,47 +164,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
           <a class="btn alt" href="#races">Race V4 guide</a>
           <a class="btn alt" href="#more-facts">Tips &amp; tricks</a>
         </div>
-        <p class="note">Fan-made guide, not affiliated with Gamer Robot Inc. Info covers the game up to Update 30 (First Sea rework); prices and spawn spots can change with updates, so double-check in game.</p>
+        <p class="note">Fan-made guide, not affiliated with Gamer Robot Inc. Info covers the game up to Update 30 (First Sea rework, Magnet fruit); prices and spawn spots can change with updates, so double-check in game.</p>
       </div>
-      <svg class="art" viewBox="0 0 600 420" role="img" aria-label="An island with a palm tree, a swirled devil fruit and a sword in the sea">
-        <defs>
-          <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
-          <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c06bff"/><stop offset="1" stop-color="#5a1d9c"/></linearGradient>
-          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3d6"/><stop offset="1" stop-color="#05324a"/></linearGradient>
-        </defs>
-        <circle cx="470" cy="90" r="110" fill="url(#sun)"/>
-        <circle cx="470" cy="90" r="42" fill="#ffe36e"/>
-        <path d="M60 70q20-14 40 0 18-10 34 4H48q2-6 12-4z" fill="#ffffffb0"/>
-        <path d="M300 50q18-12 36 0 16-8 30 4h-78q2-6 12-4z" fill="#ffffff90"/>
-        <rect x="0" y="250" width="600" height="170" fill="url(#water)"/>
-        <!-- island -->
-        <ellipse cx="170" cy="262" rx="150" ry="34" fill="#f2c879"/>
-        <ellipse cx="170" cy="256" rx="120" ry="22" fill="#ffd98f"/>
-        <path d="M150 256q-6-80 16-150" stroke="#8a5a2b" stroke-width="12" fill="none" stroke-linecap="round"/>
-        <g fill="#2fb35a"><path d="M166 104q-50-10-80 24 40-10 80-20z"/><path d="M166 104q40-30 90-10-50 0-90 14z"/><path d="M166 104q-10-40 30-60-20 30-26 62z"/><path d="M166 104q-40-20-60-60 40 20 62 58z"/><path d="M166 104q30 10 50 50-30-30-52-46z"/></g>
-        <circle cx="160" cy="112" r="8" fill="#6b3f1a"/><circle cx="174" cy="114" r="8" fill="#6b3f1a"/>
-        <!-- chest -->
-        <rect x="214" y="226" width="44" height="30" rx="4" fill="#a0612a"/><rect x="214" y="222" width="44" height="12" rx="6" fill="#c27a36"/><rect x="232" y="230" width="8" height="10" fill="#ffd23f"/>
-        <!-- ship -->
-        <g transform="translate(440 214)"><path d="M-60 30h120l-20 26h-80z" fill="#6b3f1a"/><path d="M0 30V-60" stroke="#4a2a10" stroke-width="5"/><path d="M4-56q44 20 0 74z" fill="#fff"/><path d="M-4-50q-36 18 0 64z" fill="#f2f2f2"/><path d="M0-60l26 8-26 8z" fill="#ff2e74"/></g>
-        <!-- devil fruit -->
-        <g transform="translate(330 300)">
-          <ellipse cx="0" cy="62" rx="70" ry="10" fill="#00000030"/>
-          <circle cx="0" cy="0" r="64" fill="url(#fruit)"/>
-          <g stroke="#e9c4ff" stroke-width="6" fill="none" stroke-linecap="round">
-            <path d="M-46-18q12-16 24 0t24 0 24 0"/><path d="M-52 10q12-16 24 0t24 0 24 0 24 0"/><path d="M-38 36q12-16 24 0t24 0 24 0"/>
-          </g>
-          <path d="M0-62q-4-18 6-28" stroke="#4a2a10" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M6-86q28-14 46 4-26 14-46-4z" fill="#3ad16a"/>
-          <circle cx="-26" cy="-30" r="10" fill="#ffffff55"/>
-        </g>
-        <!-- sword -->
-        <g transform="translate(500 330) rotate(-35)">
-          <rect x="-6" y="-130" width="12" height="130" rx="3" fill="#e8f1f5"/><path d="M-6-130l6-20 6 20z" fill="#e8f1f5"/>
-          <rect x="-24" y="0" width="48" height="10" rx="4" fill="#ffd23f"/><rect x="-6" y="10" width="12" height="40" rx="4" fill="#3b1d5e"/>
-        </g>
-        <g stroke="#ffffff70" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 300q20-8 40 0t40 0"/><path d="M380 380q20-8 40 0t40 0"/><path d="M60 390q20-8 40 0t40 0"/></g>
-      </svg>
+      <img class="art" src="cover.webp" alt="Blox Fruits Guide book cover" width="900" height="1125">
     </div>
   </div>
   <div class="wrap" style="padding-top:34px">
@@ -313,6 +273,7 @@ fruits:[
  fruit('Ice','Uncommon','350,000','Elemental','Stuns enemies; great for early grinding.'),
  fruit('Sand','Uncommon','420,000','Elemental','Awakenable; strong area damage.'),
  fruit('Dark','Uncommon','500,000','Elemental','Pulls enemies in; awakenable.'),
+ fruit('Eagle','Uncommon','550,000','Beast','Formerly Falcon. Fast flight and good mobility.'),
  fruit('Diamond','Uncommon','600,000','Natural','Tanky fruit with good defence.'),
  fruit('Light','Rare','650,000','Elemental','Fastest flight for travelling between islands.'),
  fruit('Rubber','Rare','750,000','Natural','Good combos; resists electric attacks.'),
@@ -321,11 +282,12 @@ fruits:[
  fruit('Quake','Legendary','1,000,000','Natural','Huge area attacks; great for raids.'),
  fruit('Buddha','Legendary','1,200,000','Beast','The best grinding fruit: giant form with big hitboxes.'),
  fruit('Love','Legendary','1,300,000','Natural','Support style fruit.'),
+ fruit('Creation','Legendary','1,400,000','Natural','Formerly Barrier. Builds walls and shields.'),
  fruit('Spider','Legendary','1,500,000','Natural','Strong combos with traps.'),
  fruit('Sound','Legendary','1,700,000','Natural','Good PvP and raid fruit.'),
  fruit('Phoenix','Legendary','1,800,000','Beast','Can heal; needed for some races and builds.'),
  fruit('Portal','Legendary','1,900,000','Natural','Teleport to islands — best for travelling.'),
- fruit('Rumble','Legendary','2,100,000','Elemental','Also called Lightning; strong PvP fruit.'),
+ fruit('Lightning','Legendary','2,100,000','Elemental','Formerly Rumble. Strong, fast PvP fruit.'),
  fruit('Pain','Legendary','2,300,000','Natural','Formerly Paw.'),
  fruit('Blizzard','Legendary','2,400,000','Elemental','Fast attacks with freeze.'),
  fruit('Gravity','Mythical','2,500,000','Natural','Massive meteor attacks.'),
@@ -334,12 +296,14 @@ fruits:[
  fruit('Dough','Mythical','2,800,000','Elemental','Top PvP fruit once awakened.'),
  fruit('Shadow','Mythical','2,900,000','Natural','Big area attacks.'),
  fruit('Venom','Mythical','3,000,000','Elemental','Poison damage over time.'),
- fruit('Control','Mythical','3,200,000','Natural','Room-based control moves.'),
+ fruit('Gas','Mythical','3,200,000','Elemental','Poison gas clouds; strong in PvP.'),
  fruit('Spirit','Mythical','3,400,000','Natural','Strong damage and buffs.'),
  fruit('Tiger','Mythical','5,000,000','Beast','Formerly Leopard. Very fast PvP fruit.'),
  fruit('Yeti','Mythical','5,000,000','Beast','Ice beast with strong stuns.'),
+ fruit('Magnet','Mythical','6,000,000','Natural','Newest fruit, added in Update 30.'),
  fruit('Kitsune','Mythical','8,000,000','Beast','Fox form; also drops from the Kitsune Shrine event.'),
- fruit('Dragon','Mythical','15,000,000','Beast','The most expensive fruit with a full dragon form.')
+ fruit('Control','Mythical','9,000,000','Natural','Room-based control moves; second most expensive fruit.'),
+ fruit('Dragon','Mythical','15,000,000','Beast','The most expensive fruit, with East and West Dragon forms.')
 ],
 swords:[
  {n:'Katana',r:'First Sea',how:'Buy from the Sword Dealer.',where:'Starter Island Sword Dealer',req:'None',cost:'1,000 Beli'},
@@ -478,7 +442,7 @@ const TIPS=[
  {h:'Server-hop tricks',l:['The Legendary Sword Dealer, bosses and Mirage Island change per server — hop servers to find them.','Check the moon: full moon nights are needed for Mirage Island, the Kitsune Shrine and Soul Guitar.','Small servers make boss fights and Elite Hunter quests easier.']},
  {h:'Trading tips',l:['Check a value list before trading and don\'t trust "worth" claims.','Permanent fruits and gamepasses can\'t be traded the normal way.','Use the in-game trade window only — never "give first" deals.']},
  {h:'Good things to do',l:['Help new players in your server with bosses — many communities reward helpers.','Join a crew to get crew bonuses and teammates for raids and V4 trials.','Report scammers and exploiters with the in-game report tool.','Take breaks: the fastest grind is the one you don\'t burn out on.']},
- {h:'Fun facts',l:['Blox Fruits is made by Gamer Robot Inc. and was originally called Blox Piece.','It is one of the most-visited games on Roblox, with tens of billions of visits.','The world is split into three seas, and Update 30 fully reworked the First Sea.','The level cap has gone up many times; it is now around 2,800, with secret ways to push past it.','Dragon is the most expensive fruit in the dealer at 15,000,000 Beli.']}
+ {h:'Fun facts',l:['Blox Fruits is made by Gamer Robot Inc. and was originally called Blox Piece.','It is one of the most-visited games on Roblox, with tens of billions of visits.','The world is split into three seas, and Update 30 fully reworked the First Sea.','The level cap has gone up many times; it is now around 2,800, with secret ways to push past it.','Dragon is the most expensive fruit in the dealer at 15,000,000 Beli, followed by Control (9M) and Kitsune (8M).']}
 ];
 
 const SEAS=[
@@ -488,7 +452,7 @@ const SEAS=[
 ];
 
 const TILES=[
- ['fruits','Fruits','Every fruit, its price and how to get it',D.fruits.length],
+ ['fruits','Fruits','All 42 current fruits, prices and how to get them',D.fruits.length],
  ['swords','Swords','From Katana to Cursed Dual Katana',D.swords.length],
  ['melee','Melee','All fighting styles up to Godhuman',D.melee.length],
  ['guns','Guns','Every gun and where it drops',D.guns.length],
@@ -547,13 +511,14 @@ fin:'<path d="M-9 7C-4 5 1-3 3-10c2 6 4 12 6 17z"/>',
 ears:'<path d="M-5 2c-3-4-3-11-1-11s3 7 3 11zM5 2c3-4 3-11 1-11s-3 7-3 11z"/><circle cy="5" r="5"/>',
 chat:'<path d="M-9-6a3 3 0 013-3h12a3 3 0 013 3v8a3 3 0 01-3 3H-2l-5 4V5h-1a2 2 0 01-1-2z"/><circle cx="-3" cy="-2" r="1.6" fill="#0006"/><circle cx="3" cy="-2" r="1.6" fill="#0006"/>',
 ship:'<path d="M-9 4h18l-3 5H-6zM0 4V-9l7 9zM-1 3h-6l6-8z"/>',
+magnet:'<path d="M-7-8v7a7 7 0 0014 0v-7" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M-9.3-8h4.6M4.7-8h4.6" stroke="#fff" stroke-width="3"/>',
 dragon:'<path d="M-9 4c2-6 6-9 11-9l3-4 1 4c3 1 3 3 3 5l-4 1-2 4H-1l-3 4z"/>'
 };
 const em=(k,x,y,s,col)=>`<g transform="translate(${x} ${y}) scale(${s})" style="color:${col}" fill="currentColor">${E[k]||E.star}</g>`;
 const dark=c=>{const n=parseInt(c.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<110};
 const wrap=(inner,label)=>`<svg class="ic" viewBox="0 0 64 64" role="img" aria-label="${esc(label)} icon">${inner}</svg>`;
 
-const FR={Rocket:['#e8572e','rocket'],Spin:['#39b8e0','spiral'],Blade:['#8c99a3','spike'],Spring:['#5fbf4a','spiral'],Bomb:['#3a3a3a','dot'],Smoke:['#a9a9a9','cloud'],Spike:['#8a6a4a','spike'],Flame:['#ff6a1a','flame'],Ice:['#5cc8f5','snow'],Sand:['#d9b064','wave'],Dark:['#3b2a5e','moon'],Diamond:['#45cfd6','gem'],Light:['#f5cf1f','sun'],Rubber:['#ff7ea8','spiral'],Ghost:['#9d9de8','ghost'],Magma:['#e8401c','flame'],Quake:['#b9c3c9','crack'],Buddha:['#ffab2e','sun'],Love:['#ff5fa2','heart'],Spider:['#5b4a6b','web'],Sound:['#35b4dc','note'],Phoenix:['#3f8fff','wing'],Portal:['#8a5bff','ring'],Rumble:['#4d6dff','bolt'],Pain:['#ff6f6f','paw'],Blizzard:['#8fd3f2','snow'],Gravity:['#5f35c4','ring'],Mammoth:['#a6744a','horn'],'T-Rex':['#4f9a3a','fang'],Dough:['#e6c184','dot'],Shadow:['#2b2440','ghost'],Venom:['#8a2be2','drop'],Control:['#2f93f0','ring'],Spirit:['#ffae3d','star'],Tiger:['#ff8a1a','paw'],Yeti:['#bfe3f5','snow'],Kitsune:['#3d6dff','flame'],Dragon:['#d92b25','dragon']};
+const FR={Rocket:['#e8572e','rocket'],Spin:['#39b8e0','spiral'],Blade:['#8c99a3','spike'],Spring:['#5fbf4a','spiral'],Bomb:['#3a3a3a','dot'],Smoke:['#a9a9a9','cloud'],Spike:['#8a6a4a','spike'],Flame:['#ff6a1a','flame'],Ice:['#5cc8f5','snow'],Sand:['#d9b064','wave'],Dark:['#3b2a5e','moon'],Diamond:['#45cfd6','gem'],Light:['#f5cf1f','sun'],Rubber:['#ff7ea8','spiral'],Ghost:['#9d9de8','ghost'],Magma:['#e8401c','flame'],Quake:['#b9c3c9','crack'],Buddha:['#ffab2e','sun'],Love:['#ff5fa2','heart'],Spider:['#5b4a6b','web'],Sound:['#35b4dc','note'],Phoenix:['#3f8fff','wing'],Portal:['#8a5bff','ring'],Lightning:['#4d6dff','bolt'],Eagle:['#8a5a2b','wing'],Creation:['#e8b923','star'],Gas:['#7cc42a','cloud'],Magnet:['#d92b25','magnet'],Pain:['#ff6f6f','paw'],Blizzard:['#8fd3f2','snow'],Gravity:['#5f35c4','ring'],Mammoth:['#a6744a','horn'],'T-Rex':['#4f9a3a','fang'],Dough:['#e6c184','dot'],Shadow:['#2b2440','ghost'],Venom:['#8a2be2','drop'],Control:['#2f93f0','ring'],Spirit:['#ffae3d','star'],Tiger:['#ff8a1a','paw'],Yeti:['#bfe3f5','snow'],Kitsune:['#3d6dff','flame'],Dragon:['#d92b25','dragon']};
 function fruitIcon(name){
   const [c,e]=FR[name]||['#8e3fd6','star'];
   const b=dark(c)?'#ffffff':'#06283d';
