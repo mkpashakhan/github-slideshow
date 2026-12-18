@@ -189,6 +189,7 @@ button.slot:hover{background:#ffffff16}
 .tip{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
 .tip ol,.tip ul{margin:6px 0 0;padding-left:20px}
 .tip li{margin:3px 0}
+.grt td:first-child{font-family:"Lilita One";color:var(--pink);white-space:nowrap}.grt td{font-size:15px}
 
 /* search results */
 #results{display:none;padding:28px 0 56px}
@@ -337,8 +338,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h2>Fruit value table</h2>
   <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Demand is a rough community rating of how easy each fruit is to trade, and Perm price is its Robux price in the game shop. Values change with demand and updates and are not official, so check current offers before trading.</p>
   <h3 style="margin-top:20px">Search and sort the values</h3>
-  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit, skin or item…" aria-label="Find a fruit, mutation, skin or item in the value tables"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
-  <button class="btn" id="to-vmx" style="margin:0 8px 12px 0">Jump to Mutations &amp; Skins</button><button class="btn alt" id="to-vit" style="margin:0 0 12px">Jump to Gamepasses &amp; Items</button>
+  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit, skin, item or accessory…" aria-label="Find a fruit, mutation, skin or item in the value tables"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
+  <button class="btn" id="to-vmx" style="margin:0 8px 12px 0">Jump to Mutations &amp; Skins</button><button class="btn alt" id="to-vit" style="margin:0 8px 12px 0">Jump to Gamepasses &amp; Items</button><button class="btn alt" id="to-vperm" style="margin:0 8px 12px 0">Jump to Perm Fruits</button><button class="btn alt" id="to-vacc" style="margin:0 0 12px">Jump to Accessories</button>
   <div class="scroll"><table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th>Demand</th><th>Perm price</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table></div>
   <h3 style="margin-top:28px" id="vmx">Mutations &amp; chromatic skins</h3>
   <p class="note">These are upcoming, so they have no confirmed trade value, demand or Robux price yet. If you typed a value for one in the <a href="#calculator">Value Calculator</a>, it shows here as "Your value". This table will be filled in when real values are known.</p>
@@ -346,6 +347,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h3 style="margin-top:28px" id="vit">Other tradable items (no fruits)</h3>
   <p class="note">Gamepasses, scrolls, tokens and limiteds you can trade. Guides disagree a lot on these values, so they are shown as rough guide estimates or ranges. Perm price is the Robux price in the game shop. Accessories, swords, guns and fighting styles can't be traded.</p>
   <div class="scroll"><table class="vt vt3"><thead><tr><th>Item</th><th>Type</th><th>Guide value</th><th>Your value</th><th>Perm price</th></tr></thead><tbody id="vbody3"></tbody></table></div>
+  <h3 style="margin-top:28px" id="vperm">Permanent fruits (Robux)</h3>
+  <p class="note">A permanent fruit is bought with Robux in the game shop and stays on your account forever, even after you eat another fruit. The physical (trade) value is shown next to it so you can compare. Venom is not sold as a permanent fruit.</p>
+  <div class="scroll"><table class="vt vt3"><thead><tr><th>Fruit</th><th>Perm price</th><th>Physical value</th><th>Demand</th></tr></thead><tbody id="vbody4"></tbody></table></div>
+  <h3 style="margin-top:28px" id="vacc">Accessories</h3>
+  <p class="note">Accessories can't be traded in Blox Fruits, so they have no trade value. If you typed a value for one in the <a href="#calculator">Value Calculator</a>, it shows here as "Your value". See the <a href="#accessories">Accessories</a> tab for how to get each one.</p>
+  <div class="scroll"><table class="vt vt3"><thead><tr><th>Accessory</th><th>Rarity</th><th>Trade value</th><th>Your value</th></tr></thead><tbody id="vbody5"></tbody></table></div>
 </div>
 </div></section>
 
@@ -381,7 +388,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="view" id="v-more-facts"><div class="wrap">
   <h2>More Facts — tips &amp; tricks</h2>
   <p class="lead">Things worth doing, shortcuts that save hours, and fun facts about the game.</p>
+  <button class="btn" id="to-grind" style="margin:0 0 16px">Jump to Stage 2: First Sea level grind</button>
   <div class="tips" id="tips"></div>
+  <h2 id="grind" style="margin-top:40px">Stage 2 — First Sea secret level grind (Lv 1 → 700)</h2>
+  <p class="lead">The fastest path through the First Sea: which island to go to at each level, which quest to take, which bosses to hunt, and the hidden tricks most new players miss.</p>
+  <p class="note">Levels are from the classic First Sea route. Update 30 reworked the First Sea, so if a quest giver shows a different level, follow what the game shows.</p>
+  <div class="scroll"><table class="vt grt"><thead><tr><th>Level</th><th>Where</th><th>Quest enemies</th><th>Boss</th><th>How to do it fast</th></tr></thead><tbody id="grind-body"></tbody></table></div>
+  <h3 style="margin-top:26px">Secret tricks for the grind</h3>
+  <div class="tips" id="grind-tips"></div>
 </div></section>
 </main>
 
@@ -642,6 +656,30 @@ const STEPS=[
  {v:'V4',t:'Temple of Time (Third Sea)',l:['Beat rip_indra True Form to reach the Temple of Time','Get a Mirror Fractal from the Dough King','On Mirage Island, during a full moon, look at the moon and use your race ability; touch the blue gear','At the Temple, pull the lever and do your race\'s trial with players of other races','Train at the Ancient One to unlock more V4 tiers']}
 ];
 
+const GRIND=[
+ ['1–10','Starter Island','Bandits (Pirate start) or Trainees (Marine start)','—','Take the first quest right away. Quests give most of your XP, so never fight without one.'],
+ ['10–30','Jungle','Monkeys, then Gorillas','Gorilla King (Lv 25)','Do the Gorilla King boss quest as soon as it unlocks: one kill is worth many normal quests.'],
+ ['30–60','Pirate Village','Pirates, then Brutes','Bobby (Lv 55)','Fight on the edge of the village so enemies come to you in a group.'],
+ ['60–90','Desert','Desert Bandits, then Desert Officers','—','Short stop: move on as soon as the next quest unlocks.'],
+ ['90–120','Frozen Village','Snow Bandits, then Snowmen','Yeti (Lv 110)','Snowmen give good XP for their level. Hunt the Yeti whenever he is up.'],
+ ['120–150','Marine Fortress','Chief Petty Officers','Vice Admiral (Lv 130)','The Vice Admiral boss quest is one of the best XP jumps in the early game.'],
+ ['150–190','Skylands','Sky Bandits, then Dark Masters','—','Use Geppo (Sky Jump) from the Ability Teacher to move between the floating islands fast.'],
+ ['190–250','Prison','Prisoners, then Dangerous Prisoners','Warden (220), Chief Warden (230), Swan (240)','Three bosses close together: farm the boss quests while you level on Dangerous Prisoners.'],
+ ['250–300','Colosseum','Toga Warriors, then Gladiators','—','Enemies stand close together: big area moves clear them fast.'],
+ ['300–375','Magma Village','Military Soldiers, then Military Spies','Magma Admiral (Lv 350)','Military Spies hide on rooftops; pull them down and fight on the ground.'],
+ ['375–450','Underwater City','Fishman Warriors, then Fishman Commandos','Fishman Lord (Lv 425)','Fishman Commandos give big XP. Kill the Fishman Lord each time he spawns.'],
+ ['450–625','Upper Skylands','God\'s Guards, Shandas, Royal Squad, Royal Soldiers','Wysper (Lv 500), Thunder God (Lv 575)','The longest part of the First Sea. Stay on Royal Squad, then Royal Soldiers, and do the Wysper and Thunder God boss quests on the way.'],
+ ['625–700','Fountain City','Galley Pirates, then Galley Captains','Cyborg (Lv 675)','Galley Captains are the best First Sea XP. Grind them until Lv 700.'],
+ ['700','Frozen Village → Second Sea','Military Detective key quest','Ice Admiral (Lv 700)','Get the key from the Military Detective, defeat the Ice Admiral at the Frozen Village, then talk to the travel NPC to sail to the Second Sea.']
+];
+const GRINDTIPS=[
+ {h:'Always use a quest',l:['Quest XP is most of your XP. Take a new quest the second you finish one.','When the next quest unlocks, switch right away, even mid-island.','You don\'t have to finish every island: skip ahead as soon as you can beat the next enemies.']},
+ {h:'Hunt every boss quest',l:['Boss quests give much more XP than normal ones: Gorilla King, Bobby, Yeti, Vice Admiral, Warden, Chief Warden, Swan, Magma Admiral, Fishman Lord, Wysper, Thunder God and Cyborg.','If a boss is dead, server hop to find one that is alive.','Bosses also drop swords and Beli on the way.']},
+ {h:'2x EXP codes',l:['Redeem active codes in the settings menu for 2x EXP.','Turn them on right before a long grind (like Upper Skylands), not while travelling.','The timer only counts while you are in the game.']},
+ {h:'Hidden upgrades on the way',l:['Buy Geppo (Sky Jump) early and Buso Haki (Enhancement) from an Ability Teacher as soon as you have the Beli.','At Lv 200 do the Jungle button puzzle to fight the Saber Expert and get the Saber, a great early sword.','Put stat points into Melee and Defense early, then into your main fighting stat (fruit or sword).']},
+ {h:'Grind smarter',l:['Use a fruit with big area attacks to hit many enemies at once.','Pull enemies into one group before attacking.','Join a quiet server so you are not fighting other players for the same enemies.']},
+ {h:'Before you leave the First Sea',l:['Grab chests on the islands you pass for free Beli.','Keep at least one good weapon at high mastery for the Second Sea.','Don\'t buy expensive fruits yet: Beli is easier to earn in the Second Sea.']}
+];
 const TIPS=[
  {h:'Level up faster',l:['Always take the quest of the highest-level enemy you can beat — quest XP is most of your XP.','Redeem active codes in the settings menu for 2x EXP boosts and use them while grinding, not while travelling.','Grind with Buddha, Magma, Quake or Light — big hitboxes clear groups fast.','Bring the mobs together in a corner, then hit them all with one area attack.','Join a server with friends and share quest mobs.']},
  {h:'Get Beli fast',l:['Collect chests: they respawn and give a lot of Beli, especially in the Third Sea.','Sell fruits you will never use to the dealer, or trade them for better ones.','Do sea events (Sea Beasts, Terrorshark, ship raids) for Beli and Fragments together.','Never spend Beli on cheap swords after the First Sea — save for fighting styles.']},
@@ -923,6 +961,14 @@ function drawValues(){
   if(vsort==='lo')ti.sort((a,b)=>((cv[a[0]]||a[4])||Infinity)-((cv[b[0]]||b[4])||Infinity));
   if(vsort==='az')ti.sort((a,b)=>a[0].localeCompare(b[0]));
   $('#vbody3').innerHTML=ti.length?ti.map(([n,k,fl,r,est,range])=>`<tr><td><span class="f"><img src="items/${esc(fl)}.webp" alt="" width="44" height="44" loading="lazy">${esc(n)}</span></td><td><span class="tk" style="background:${TCOL[k]};color:#fff">${esc(k)}</span></td><td>${est?'<span class="v">~'+esc(vf2(est))+'</span><br>':''}<small class="ns">${esc(range)}</small></td><td>${cv[n]?'<span class="v">'+esc(vf2(cv[n]))+'</span>':'<span class="ns">—</span>'}</td><td class="ns">${r?r.toLocaleString()+' R$':'Not sold'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No item with that name.</td></tr>';
+  let pf=Object.keys(PERM).filter(n=>n.toLowerCase().includes(f)).map(n=>[n,PERM[n],num((VALUES.find(([x])=>x.replace(/^(West|East) /,'')===n)||[0,'0'])[1])]);
+  if(vsort==='hi')pf.sort((a,b)=>b[1]-a[1]);if(vsort==='lo')pf.sort((a,b)=>a[1]-b[1]);if(vsort==='az')pf.sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#vbody4').innerHTML=pf.length?pf.map(([n,r,v])=>`<tr><td><span class="f"><img src="fruits/${esc(n.toLowerCase())}.webp" alt="" width="44" height="44" loading="lazy">Perm ${esc(n)}</span></td><td class="v">${r.toLocaleString()} R$</td><td>${v?esc(vf2(v)):'—'}</td><td>${DEMAND[n]??DEMAND['West '+n]??'—'} / 10</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No permanent fruit with that name.</td></tr>';
+  let ac=ACC.filter(a=>(a.n+' '+a.ra).toLowerCase().includes(f));
+  if(vsort==='hi')ac.sort((a,b)=>(cv[b.n]||0)-(cv[a.n]||0)||RORD.indexOf(b.ra)-RORD.indexOf(a.ra));
+  if(vsort==='lo')ac.sort((a,b)=>((cv[a.n]||Infinity)-(cv[b.n]||Infinity))||RORD.indexOf(a.ra)-RORD.indexOf(b.ra));
+  if(vsort==='az')ac.sort((a,b)=>a.n.localeCompare(b.n));
+  $('#vbody5').innerHTML=ac.length?ac.map(a=>`<tr><td><span class="f"><img src="accessories/${esc(a._img)}.webp" alt="" width="44" height="44" loading="lazy">${esc(a.n)}</span></td><td><span class="tk" style="background:${RC[a.ra]};color:#fff">${esc(a.ra)}</span></td><td class="ns">Not tradable</td><td>${cv[a.n]?'<span class="v">'+esc(vf2(cv[a.n]))+'</span>':'<span class="ns">—</span>'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No accessory with that name.</td></tr>';
 }
 $('#vq').addEventListener('input',drawValues);
 $('#vtools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vsort=b.dataset.s;$('#vtools').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawValues();});
@@ -1032,11 +1078,15 @@ $('#mx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
 $('#hmx-mut').innerHTML=MUTS.map(m=>mcard(m,'Mutation of')).join('');
 $('#hmx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
 $('#hmx-go').addEventListener('click',e=>{e.preventDefault();location.hash='fruits';setTimeout(()=>$('#mx').scrollIntoView(),50);});
+for(const [b,t] of [['#to-vperm','#vperm'],['#to-vacc','#vacc']])$(b).addEventListener('click',()=>$(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+$('#to-grind').addEventListener('click',()=>$('#grind').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-vit').addEventListener('click',()=>$('#vit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-vmx').addEventListener('click',()=>$('#vmx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-mx').addEventListener('click',()=>$('#mx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 
 /* tips */
+$('#grind-body').innerHTML=GRIND.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('#grind-tips').innerHTML=GRINDTIPS.map(t=>`<div class="tip"><h3>${esc(t.h)}</h3><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('#tips').innerHTML=TIPS.map(t=>`<div class="tip"><h3>${esc(t.h)}</h3><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /* ---------- SEARCH ---------- */
@@ -1052,6 +1102,8 @@ const skinItem=(n,b,f,k)=>({n,r:k,how:'An upcoming '+k.toLowerCase()+' for '+b+'
 for(const [n,b,f] of MUTS)ALL.push({cat:'skins',it:skinItem(n+' ('+b+')',b,f,'Mutation')});
 for(const [n,b,f] of SKINS)ALL.push({cat:'skins',it:skinItem(n,b,f,'Chromatic skin')});
 for(const [n,k,f,r,est,range,d] of TRADE)ALL.push({cat:'items',it:{n,r:k,d,how:k==='Gamepass'?'Buy it with Robux in the game shop, or get it from another player in a trade.':'Get it from another player in a trade.',where:'Trading (Value Table → Gamepasses & Items, Value Calculator)',req:'Trading unlocked',get cost(){let v=0;try{v=(JSON.parse(localStorage.getItem('bfg-calc-custom')||'{}')||{})[n]||0;}catch(e){}return (r?r.toLocaleString()+' R$ in the shop. ':'Not sold for Robux. ')+'Trade value: '+range+(v?'. Your value: '+vfmt(v):'')+'.';},kw:'tradable trade gamepass',_img:f}});
+for(const [lv,w,q,bo,t] of GRIND)ALL.push({cat:'More Facts',it:{n:'First Sea grind Lv '+lv+' — '+w,r:'First Sea',how:t,where:w+' (More Facts → First Sea level grind)',req:'Level '+lv,cost:'Quest: '+q+(bo!=='—'?'. Boss: '+bo:''),kw:'level leveling grind xp exp first sea secret'}});
+for(const t of GRINDTIPS)ALL.push({cat:'More Facts',it:{n:t.h+' (First Sea grind)',r:'First Sea',how:t.l.join(' '),where:'More Facts → First Sea level grind',req:'—',cost:'—',kw:'level leveling grind xp exp secret'}});
 const TIPITEMS=TIPS.map(t=>({n:t.h,r:'Any',how:t.l.join(' '),where:'More Facts',req:'—',cost:'—'}));
 for(const it of TIPITEMS)ALL.push({cat:'More Facts',it});
 
