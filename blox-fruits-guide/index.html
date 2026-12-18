@@ -159,6 +159,18 @@ button.slot:hover{background:#ffffff16}
 .pf:hover,.pf:focus-visible{border-color:#3fd0ff;background:#ffffff1a}
 .pf img{width:64px;height:64px;border-radius:10px;display:block;margin:0 auto 4px}.pf small{display:block;color:#ffd23f;font-size:13px}.pf .pd{display:block;color:#a9bdd6;font-size:12px;font-weight:600;margin-top:2px}
 
+/* mutations & skins */
+.mx{margin-top:40px;background:radial-gradient(circle at 20% 0,#1f4a7a66,transparent 50%),radial-gradient(circle at 90% 100%,#6a2aa866,transparent 50%),#0d1424;color:#e6f0ff;border-radius:22px;padding:26px 20px}
+.mx h2{color:#fff}.mx h3{margin:22px 0 12px;color:#c9b6ff}.mxl{color:#a9bdd6;max-width:60em;margin:0}
+.mxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mxg.big{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.mc{border:2px solid var(--m);border-radius:14px;background:linear-gradient(#ffffff0d,#0000);box-shadow:0 0 14px color-mix(in srgb,var(--m) 45%,transparent);padding:10px;text-align:center}
+.mc>img{width:100%;max-width:120px;aspect-ratio:1;border-radius:10px;display:block;margin:0 auto}
+.big .mc>img{max-width:170px}
+.mc b{display:block;margin-top:8px;font-size:15px;letter-spacing:.01em}
+.mc .mb2{display:flex;align-items:center;justify-content:center;gap:6px;color:#a9bdd6;font-size:13px;margin-top:4px}
+.mc .mb2 img{width:22px;height:22px;border-radius:6px}
+
 /* facts */
 .tips{columns:2 320px;column-gap:16px}
 .tip{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
@@ -241,7 +253,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="view" id="v-fruits"><div class="wrap">
   <h2>Fruits</h2>
   <p class="lead">Fruits give you powers. Buy them from the Blox Fruit Dealer (stock changes every 4 hours), roll the Blox Fruit Gacha (Cousin), or find them spawning under trees every hour. Store spare fruits in your inventory instead of eating them. Prices below are the normal dealer prices in Beli.</p>
+  <button class="btn" id="to-mx" style="margin:0 0 16px">Jump to Mutations &amp; Skins</button>
   <div class="tools" data-for="fruits"></div><div class="cards" id="c-fruits"></div>
+  <div class="mx" id="mx">
+    <h2>Mutations &amp; Chromatic Skins</h2>
+    <p class="mxl">Upcoming mutations and chromatic skins shown in the Blox Fruits showcase. A mutation is a new version of a fruit; a chromatic skin changes how a fruit looks. How to get them hasn't been confirmed yet, so details may change when they release.</p>
+    <h3>Mutations</h3><div class="mxg big" id="mx-mut"></div>
+    <h3>Chromatic skins</h3><div class="mxg" id="mx-skin"></div>
+  </div>
 </div></section>
 
 <section class="view" id="v-swords"><div class="wrap">
@@ -340,7 +359,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 /* ---------- DATA ---------- */
 // fields: n name, r rarity/tier, how, where, req, cost, sea
-const RC={Common:'#7d8b94',Uncommon:'#2f7fd8',Rare:'#8e3fd6',Legendary:'#e8338f',Mythical:'#e63a2e',Gamepass:'#16a085',Event:'#f39c12',Value:'#e0b52e','First Sea':'#2f9e6a','Second Sea':'#2f7fd8','Third Sea':'#8e3fd6',Any:'#7d8b94',Official:'#5865f2',Community:'#3a8ec9',Trading:'#e08a1e',Stock:'#16a085'};
+const RC={Common:'#7d8b94',Uncommon:'#2f7fd8',Rare:'#8e3fd6',Legendary:'#e8338f',Mythical:'#e63a2e',Gamepass:'#16a085',Event:'#f39c12',Mutation:'#e0b52e','Chromatic skin':'#9b6bff',Value:'#e0b52e','First Sea':'#2f9e6a','Second Sea':'#2f7fd8','Third Sea':'#8e3fd6',Any:'#7d8b94',Official:'#5865f2',Community:'#3a8ec9',Trading:'#e08a1e',Stock:'#16a085'};
 
 const fruit=(n,r,cost,type,note)=>({n,r,cost:cost+' Beli',how:'Buy from the Blox Fruit Dealer when it is in stock, roll it from the Blox Fruit Gacha, find it spawned under a tree, trade for it, or buy the permanent version with Robux.',where:'Blox Fruit Dealer (every sea), Blox Fruit Gacha (Cousin), random tree spawns',req:'None — any level can eat it',type,note});
 
@@ -552,6 +571,8 @@ const RORD=['Common','Uncommon','Rare','Legendary','Mythical'];
 const PERM={Rocket:50,Spin:75,Blade:100,Spring:180,Bomb:220,Smoke:250,Spike:380,Flame:550,Ice:750,Sand:850,Dark:950,Eagle:975,Diamond:1000,Light:1100,Rubber:1200,Ghost:1275,Magma:1300,Quake:1500,Buddha:1650,Love:1700,Creation:1750,Spider:1800,Sound:1900,Phoenix:2000,Portal:2000,Lightning:2100,Pain:2200,Blizzard:2250,Gravity:2300,Mammoth:2350,'T-Rex':2350,Dough:2400,Shadow:2425,Gas:2500,Spirit:2550,Tiger:3000,Yeti:3000,Magnet:3500,Kitsune:4000,Control:4000,Dragon:5000};
 // community demand ratings 0-10 (rough estimates; value sites disagree)
 const DEMAND={'West Dragon':9,'East Dragon':9,Kitsune:9,Magnet:7,Venom:7,Control:8,Tiger:7,Yeti:6,Gas:7,Dough:8,'T-Rex':6,Lightning:6,Buddha:7,Portal:7,Spirit:5,Gravity:4,Mammoth:4,Pain:4,Shadow:4,Blizzard:4,Phoenix:4,Sound:3,Creation:3,Love:2,Spider:3,Magma:4,Quake:3,Diamond:2,Light:3,Ghost:2,Eagle:2,Rubber:2,Ice:3,Sand:2,Dark:2,Flame:2,Spike:1,Smoke:1,Bomb:1,Spring:1,Blade:1,Spin:1,Rocket:1};
+const MUTS=[['Werewolf','Tiger','werewolf','#a3acb6'],['Empyrean','Kitsune','empyrean','#ffd23f'],['Fiend','Yeti','fiend','#5ab8ff'],['Hellfire','Gas','hellfire','#ff7a1a']];
+const SKINS=[['Eclipse Dragon','Dragon','eclipse-dragon','#d9b24a'],['Ember Dragon','Dragon','ember-dragon','#ff8a2a'],['Galaxy Empyrean','Kitsune (Empyrean)','galaxy-empyrean','#9b6bff'],['Runic Fiend','Yeti (Fiend)','runic-fiend','#3fa9ff'],['Arcsteel Magnet','Magnet','arcsteel-magnet','#9aa8b2'],['Starlight Gravity','Gravity','starlight-gravity','#ffd23f'],['Divine Portal','Portal','divine-portal','#ffd23f'],['Sadness Pain','Pain','sadness-pain','#3f7fff'],['Torment Pain','Pain','torment-pain','#b05bff'],['Frustration Pain','Pain','frustration-pain','#e63a2e'],['Celestial Pain','Pain','celestial-pain','#c9d3e0'],['Super Spirit Pain','Pain','super-spirit-pain','#35d0c0'],['Purple Lightning','Lightning','purple-lightning','#9b6bff'],['Yellow Lightning','Lightning','yellow-lightning','#ffd23f'],['Green Lightning','Lightning','green-lightning','#3ad16a'],['Red Lightning','Lightning','red-lightning','#e63a2e'],['Scarlet Ghost','Ghost','scarlet-ghost','#ff4d6d'],['Emerald Diamond','Diamond','emerald-diamond','#3ad16a'],['Rose Quartz','Diamond','rose-quartz','#ff8fb8'],['Topaz Diamond','Diamond','topaz-diamond','#ffb22e'],['Ruby Diamond','Diamond','ruby-diamond','#e63a2e'],['Lime Blade','Blade','lime-blade','#8fe03a']];
 const RACES=[
  {race:'Human',get:'Random at the start, or reroll.',v3:'Defeat 3 bosses: Diamond, Jeremy and Fajita.',v4:'Defeat the trial bosses fast (about a minute).'},
  {race:'Shark (Fishman)',get:'Random at the start, or reroll.',v3:'Kill a Sea Beast.',v4:'Survive the sea and beat the trial Sea Beast.'},
@@ -602,7 +623,7 @@ const TILES=[
  ['more-facts','More Facts','Tips, tricks and fun facts',TIPS.length]
 ];
 
-const CATN={fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race',values:'Trade value'};
+const CATN={fruits:'Fruit',swords:'Sword',melee:'Melee',guns:'Gun',materials:'Material',bosses:'Boss / Sea',discord:'Discord',races:'Race',values:'Trade value',skins:'Mutation / Skin'};
 
 /* ---------- ICONS (original drawings, one per item) ---------- */
 const E={
@@ -769,6 +790,7 @@ function icon(it,cat){
   if(cat==='guns')return gunIcon(it.n);
   if(cat==='melee')return meleeIcon(it.n);
   if(cat==='values')return fruitIcon(it._f);
+  if(cat==='skins')return `<img class="ic fimg" src="skins/${esc(it._img)}.webp" alt="${esc(it.n)}" width="160" height="160" loading="lazy">`;
   if(cat==='discord')return badge('chat','#5865f2',it.n);
   const m=EMB[cat]&&EMB[cat][it.n];
   if(m)return badge(m[0],m[1],it.n);
@@ -909,6 +931,12 @@ $('#c-share').addEventListener('click',async e=>{
 window.claude?.hot?.snapshot?.(()=>CALC);
 if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(d&&Array.isArray(d.you)&&Array.isArray(d.them))CALC=d;drawCalc();});else drawCalc();
 
+/* mutations & skins */
+const mcard=([n,b,f,c],kind)=>{const bf=b.replace(/ \(.*\)$/,'');return `<div class="mc" style="--m:${c}"><img src="skins/${f}.webp" alt="${esc(n)}" width="160" height="160" loading="lazy"><b>${esc(n)}</b><span class="mb2"><img src="fruits/${esc(bf.toLowerCase())}.webp" alt="" width="22" height="22" loading="lazy">${kind} ${esc(b)}</span></div>`};
+$('#mx-mut').innerHTML=MUTS.map(m=>mcard(m,'Mutation of')).join('');
+$('#mx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
+$('#to-mx').addEventListener('click',()=>$('#mx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
 /* tips */
 $('#tips').innerHTML=TIPS.map(t=>`<div class="tip"><h3>${esc(t.h)}</h3><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
@@ -919,6 +947,8 @@ for(const it of raceItems)ALL.push({cat:'races',it});
 const STEPITEMS=STEPS.map(s=>({n:'Race '+s.v+' — '+s.t,r:'Any',how:s.l.join('. ')+'.',where:s.t,req:'See steps',cost:'—'}));
 for(const it of STEPITEMS)ALL.push({cat:'races',it});
 for(const [n,v] of VALUES)ALL.push({cat:'values',it:{n:n+' value',r:'Value',how:'Approximate physical trade value: '+v+' (community estimate, Dec 18, 2026).',where:'Value Table tab',req:'—',cost:v,_f:n.replace(/^(West|East) /,'')}});
+for(const [n,b,f] of MUTS)ALL.push({cat:'skins',it:{n:n+' ('+b+')',r:'Mutation',how:'An upcoming mutation of '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:'Fruits tab → Mutations & Skins',req:'Base fruit: '+b,cost:'Not confirmed yet',_img:f}});
+for(const [n,b,f] of SKINS)ALL.push({cat:'skins',it:{n,r:'Chromatic skin',how:'An upcoming chromatic skin for '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:'Fruits tab → Mutations & Skins',req:'Base fruit: '+b,cost:'Not confirmed yet',_img:f}});
 const TIPITEMS=TIPS.map(t=>({n:t.h,r:'Any',how:t.l.join(' '),where:'More Facts',req:'—',cost:'—'}));
 for(const it of TIPITEMS)ALL.push({cat:'More Facts',it});
 
