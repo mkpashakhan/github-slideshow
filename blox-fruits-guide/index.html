@@ -157,6 +157,12 @@ button.slot:hover{background:#ffffff16}
 .pgrid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .pf{background:#ffffff0d;border:2px solid transparent;border-radius:14px;padding:8px;color:#fff;cursor:pointer;text-align:center;font-weight:800;font-size:13px}
 .pf:hover,.pf:focus-visible{border-color:#3fd0ff;background:#ffffff1a}
+.ptabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.ptab{min-height:40px;padding:0 16px;border-radius:20px;border:2px solid #ffffff33;background:#ffffff12;color:#fff;font-weight:800;font-size:14px;cursor:pointer}.ptab[aria-pressed=true]{background:#3fd0ff;border-color:#3fd0ff;color:#06121f}.pbox.them .ptab[aria-pressed=true]{background:#c06bff;border-color:#c06bff;color:#fff}
+.pnote{font-size:13px;color:#a9bdd6;margin:0 0 8px}
+.pf .kind{display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:1px 6px;margin-top:3px;color:#06121f}
+.slot .cv{margin-top:4px;width:100%;max-width:150px;min-height:34px;border-radius:10px;border:2px solid var(--g);background:#0006;color:#fff;font:800 14px Nunito,sans-serif;text-align:center;padding:0 6px}
+.slot .cv::placeholder{color:#ffffff88}
+.slot .kd{font-size:11px;font-weight:800;color:#ffd23f}
 .pf img{width:64px;height:64px;border-radius:10px;display:block;margin:0 auto 4px}.pf small{display:block;color:#ffd23f;font-size:13px}.pf .pd{display:block;color:#a9bdd6;font-size:12px;font-weight:600;margin-top:2px}
 
 /* mutations & skins */
@@ -316,7 +322,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="view" id="v-calculator"><div class="calc"><div class="wrap">
   <h2>Fruits Value Calculator</h2>
-  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee. Perm price is the Robux price of the permanent fruit in the game shop. Demand is a community rating of how easy a fruit is to trade (0–10).</p>
+  <p class="lead">Add up to 4 fruits on each side, like the in-game trade window, to see if a trade is fair. Values come from the Value Table (community estimates, December 18, 2026), so use it as a guide, not a guarantee. Perm price is the Robux price of the permanent fruit in the game shop. Demand is a community rating of how easy a fruit is to trade (0–10). You can also add mutations and chromatic skins: they have no confirmed value yet, so type in what you think they are worth.</p>
   <div class="arena">
     <div class="side you"><div class="lab">You</div><div class="tot">Total value: <b id="tot-you">0</b></div><div class="slots" id="slots-you"></div><div class="meter"><span>Value</span><b id="val-you">0</b><div class="mb"><i id="bar-you"></i></div><span>Perm price</span><b id="pr-you">0 R$</b><div class="mb"><i id="pbar-you"></i></div><span>Demand</span><b id="dm-you">0 / 10</b><div class="mb"><i id="dbar-you"></i></div><span>Fruits</span><b id="cnt-you">0 / 4</b></div></div>
     <div class="vs" aria-hidden="true"><div class="vsc">VS</div></div>
@@ -325,7 +331,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="verdict" id="verdict" aria-live="polite"></div>
   <div class="cbtns"><button class="cbtn" id="c-reset">Reset trade</button><button class="cbtn" id="c-swap">Swap sides</button><button class="cbtn" id="c-share">Copy trade</button></div>
 </div></div>
-<div class="pick" id="pick" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="phd"><h3 id="ptitle">Pick a fruit</h3><button class="px" id="p-close" aria-label="Close">×</button></div><input id="pq" type="search" placeholder="Search fruits…" aria-label="Search fruits" autocomplete="off"><div class="pgrid" id="pgrid"></div></div></div>
+<div class="pick" id="pick" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="phd"><h3 id="ptitle">Pick a fruit</h3><button class="px" id="p-close" aria-label="Close">×</button></div><div class="ptabs" role="group" aria-label="What to add"><button class="ptab" data-mode="fruits" aria-pressed="true">Fruits</button><button class="ptab" data-mode="skins" aria-pressed="false">Mutations &amp; Skins</button></div><input id="pq" type="search" placeholder="Search fruits…" aria-label="Search" autocomplete="off"><p class="pnote" id="pnote" hidden>Mutations and skins have no confirmed trade value yet. After you add one, type the value you think it is worth (like 50M or 1.2B) in its box.</p><div class="pgrid" id="pgrid"></div></div></div>
 </section>
 
 <section class="view" id="v-discord"><div class="wrap">
@@ -860,29 +866,40 @@ drawValues();
 /* value calculator */
 const VMAP=Object.fromEntries(VALUES.map(([n,v])=>[n,num(v)]));
 const base=n=>n.replace(/^(West|East) /,'');
-const prc=n=>PERM[base(n)]||0;
+const SKINMAP=Object.fromEntries([...MUTS.map(([n,b,f,c])=>[n+' ('+b+')',{f,b,c,k:'Mutation'}]),...SKINS.map(([n,b,f,c])=>[n,{f,b,c,k:'Chromatic skin'}])]);
+const isSkin=n=>!!SKINMAP[n];
+const prc=n=>isSkin(n)?0:PERM[base(n)]||0;
 const dem=n=>DEMAND[n]||0;
-const fimg=n=>'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
+const hasDem=n=>DEMAND[n]!=null;
+const fimg=n=>isSkin(n)?'skins/'+SKINMAP[n].f+'.webp':'fruits/'+n.replace(/^(West|East) /,'').toLowerCase()+'.webp';
+const pval=t=>{const m=String(t).trim().replace(/,/g,'').match(/^(\d+(?:\.\d+)?)\s*([kmb])?$/i);if(!m)return null;return Math.round(+m[1]*({k:1e3,m:1e6,b:1e9}[(m[2]||'').toLowerCase()]||1));};
+let CUSTOM={};
+try{const cv=JSON.parse(localStorage.getItem('bfg-calc-custom')||'null');if(cv&&typeof cv==='object')CUSTOM=cv;}catch(e){}
+const ival=n=>VMAP[n]!=null?VMAP[n]:(CUSTOM[n]||0);
 const vfmt=n=>n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':String(n);
 let CALC={you:[null,null,null,null],them:[null,null,null,null]};
 try{const sv=JSON.parse(localStorage.getItem('bfg-calc')||'null');if(sv&&Array.isArray(sv.you)&&Array.isArray(sv.them))CALC=sv;}catch(e){}
-const sum=a=>a.reduce((t,n)=>t+(n&&VMAP[n]||0),0);
-const avgDem=side=>{const it=CALC[side].filter(Boolean);return it.length?it.reduce((t,n)=>t+dem(n),0)/it.length:0;};
+const sum=a=>a.reduce((t,n)=>t+(n?ival(n):0),0);
+const avgDem=side=>{const it=CALC[side].filter(n=>n&&hasDem(n));return it.length?it.reduce((t,n)=>t+dem(n),0)/it.length:0;};
+
+const missing=()=>[...CALC.you,...CALC.them].filter(n=>n&&isSkin(n)&&!CUSTOM[n]);
 function verdictText(){
   const a=sum(CALC.you),b=sum(CALC.them);
-  if(!a&&!b)return {cls:'',big:'Add fruits',small:'Tap a + box on each side to add the fruits in the trade.'};
+  const ms=missing(),mnote=ms.length?' Type a value for '+ms.join(', ')+' to count '+(ms.length>1?'them':'it')+'.':'';
+  if(!a&&!b)return {cls:'',big:ms.length?'Add values':'Add fruits',small:ms.length?'Mutations and skins have no set value yet.'+mnote:'Tap a + box on each side to add the fruits in the trade.'};
   const d=b-a,pct=d/Math.max(a,b);
   const diff='Trade difference: '+(d>0?'+':d<0?'−':'')+vfmt(Math.abs(d))+' ('+Math.round(Math.abs(pct)*100)+'%)';
   const dd=avgDem('them')-avgDem('you');
-  const dnote=(a&&b&&dd<=-2)?' Careful: their fruits have lower demand, so they may be harder to trade later.':(a&&b&&dd>=2)?' Bonus: their fruits have higher demand, so they are easier to trade later.':'';
-  if(Math.abs(pct)<=0.1)return {cls:'fair',big:'Fair trade',small:diff+'. Both sides are within 10% of each other.'+dnote};
-  return d>0?{cls:'win',big:'W — you win',small:diff+'. You get more value than you give.'+dnote}:{cls:'loss',big:'L — you lose',small:diff+'. You give more value than you get.'+dnote};
+  const dn0=(avgDem('you')&&avgDem('them'));
+  const dnote=(dn0&&a&&b&&dd<=-2)?' Careful: their fruits have lower demand, so they may be harder to trade later.':(dn0&&a&&b&&dd>=2)?' Bonus: their fruits have higher demand, so they are easier to trade later.':'';
+  if(Math.abs(pct)<=0.1)return {cls:'fair',big:'Fair trade',small:diff+'. Both sides are within 10% of each other.'+dnote+mnote};
+  return d>0?{cls:'win',big:'W — you win',small:diff+'. You get more value than you give.'+dnote+mnote}:{cls:'loss',big:'L — you lose',small:diff+'. You give more value than you get.'+dnote+mnote};
 }
 function drawCalc(){
   const a=sum(CALC.you),b=sum(CALC.them),mx=Math.max(a,b,1);
   for(const side of ['you','them']){
     const t=side==='you'?a:b;
-    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)} · Demand ${dem(n)}/10</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
+    $('#slots-'+side).innerHTML=CALC[side].map((n,i)=>n?isSkin(n)?`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="kd">${SKINMAP[n].k}</span><input class="cv" data-n="${esc(n)}" inputmode="decimal" placeholder="Value e.g. 50M" aria-label="Value of ${esc(n)}" value="${CUSTOM[n]?vfmt(CUSTOM[n]):''}"><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<div class="slot"><img src="${fimg(n)}" alt="" width="84" height="84"><span class="sn">${esc(n)}</span><span class="sv">${vfmt(VMAP[n]||0)} · Demand ${dem(n)}/10</span><button class="rm" data-side="${side}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></div>`:`<button class="slot" data-side="${side}" data-i="${i}" aria-label="Add a fruit to ${side==='you'?'your':'their'} side">+</button>`).join('');
     $('#tot-'+side).textContent=vfmt(t);$('#val-'+side).textContent=vfmt(t);
     $('#bar-'+side).style.width=(t/mx*100)+'%';
     const items=CALC[side].filter(Boolean);
@@ -890,22 +907,28 @@ function drawCalc(){
     const pr=items.reduce((t,n)=>t+prc(n),0),pmx=Math.max(1,...['you','them'].map(x=>CALC[x].filter(Boolean).reduce((t,n)=>t+prc(n),0)));
     $('#pr-'+side).textContent=pr.toLocaleString()+' R$';$('#pbar-'+side).style.width=(pr/pmx*100)+'%';
     const dm=avgDem(side);
-    $('#dm-'+side).textContent=(items.length?dm.toFixed(1).replace(/\.0$/,''):'0')+' / 10';$('#dbar-'+side).style.width=(dm*10)+'%';
+    $('#dm-'+side).textContent=items.some(hasDem)?dm.toFixed(1).replace(/\.0$/,'')+' / 10':(items.length?'Not rated':'0 / 10');$('#dbar-'+side).style.width=(dm*10)+'%';
   }
   const v=verdictText();const el=$('#verdict');el.className='verdict '+v.cls;
   el.innerHTML=`<span class="big">${esc(v.big)}</span>${esc(v.small)}`;
-  try{localStorage.setItem('bfg-calc',JSON.stringify(CALC));}catch(e){}
+  try{localStorage.setItem('bfg-calc',JSON.stringify(CALC));localStorage.setItem('bfg-calc-custom',JSON.stringify(CUSTOM));}catch(e){}
 }
-let pSide='you',pI=0,pFrom=null;
+let pSide='you',pI=0,pFrom=null,pMode='fruits';
+function setMode(m){pMode=m;document.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('#pnote').hidden=m!=='skins';$('#pq').placeholder=m==='skins'?'Search mutations & skins…':'Search fruits…';drawPick();}
 function openPick(side,i,from){
   pSide=side;pI=i;pFrom=from;
   $('.pbox').className='pbox '+side;
-  $('#ptitle').textContent=side==='you'?'Pick a fruit you give':'Pick a fruit you get';
-  $('#pq').value='';drawPick();$('#pick').hidden=false;$('#pq').focus();
+  $('#ptitle').textContent=side==='you'?'Pick what you give':'Pick what you get';
+  $('#pq').value='';setMode(pMode);$('#pick').hidden=false;$('#pq').focus();
 }
 function closePick(){$('#pick').hidden=true;if(pFrom&&document.contains(pFrom))pFrom.focus();}
 function drawPick(){
   const f=$('#pq').value.trim().toLowerCase();
+  if(pMode==='skins'){
+    const sl=Object.entries(SKINMAP).filter(([n,o])=>(n+' '+o.b+' '+o.k).toLowerCase().includes(f));
+    $('#pgrid').innerHTML=sl.length?sl.map(([n,o])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${CUSTOM[n]?vfmt(CUSTOM[n]):'Value not set'}</small><span class="kind" style="background:${o.k==='Mutation'?'#e0b52e':'#b48cff'}">${o.k}</span><span class="pd">Base: ${esc(o.b)}</span></button>`).join(''):'<p class="empty">No mutation or skin with that name.</p>';
+    return;
+  }
   const list=VALUES.filter(([n])=>n.toLowerCase().includes(f));
   $('#pgrid').innerHTML=list.length?list.map(([n,v])=>`<button class="pf" data-n="${esc(n)}"><img src="${fimg(n)}" alt="" width="64" height="64" loading="lazy">${esc(n)}<small>${esc(v)}</small><span class="pd">Demand ${dem(n)}/10 · ${prc(n)?prc(n).toLocaleString()+' R$':'Not sold'}</span></button>`).join(''):'<p class="empty">No fruit with that name.</p>';
 }
@@ -915,15 +938,18 @@ $('#v-calculator').addEventListener('click',e=>{
   const sl=e.target.closest('button.slot');
   if(sl)openPick(sl.dataset.side,+sl.dataset.i,sl);
 });
-$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pf');if(!b)return;CALC[pSide][pI]=b.dataset.n;closePick();drawCalc();const nx=document.querySelector(`#slots-${pSide} button.slot`);if(nx)nx.focus();});
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pf');if(!b)return;const n=b.dataset.n;CALC[pSide][pI]=n;closePick();drawCalc();const cv=isSkin(n)&&!CUSTOM[n]&&document.querySelector(`#slots-${pSide} .slot:nth-child(${pI+1}) .cv`);const nx=cv||document.querySelector(`#slots-${pSide} button.slot`);if(nx)nx.focus();});
 $('#pq').addEventListener('input',drawPick);
+document.querySelectorAll('.ptab').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);$('#pq').focus();}));
+$('#v-calculator').addEventListener('change',e=>{const c=e.target.closest('.cv');if(!c)return;const n=c.dataset.n,v=pval(c.value);if(v)CUSTOM[n]=v;else delete CUSTOM[n];drawCalc();});
+$('#v-calculator').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.cv'))e.target.blur();});
 $('#p-close').addEventListener('click',closePick);
 $('#pick').addEventListener('click',e=>{if(e.target.id==='pick')closePick();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pick').hidden)closePick();});
 $('#c-reset').addEventListener('click',()=>{CALC={you:[null,null,null,null],them:[null,null,null,null]};drawCalc();});
 $('#c-swap').addEventListener('click',()=>{CALC={you:CALC.them,them:CALC.you};drawCalc();});
 $('#c-share').addEventListener('click',async e=>{
-  const btn=e.currentTarget,list=s=>CALC[s].filter(Boolean).join(', ')||'nothing';
+  const btn=e.currentTarget,list=s=>CALC[s].filter(Boolean).map(n=>isSkin(n)?n+(CUSTOM[n]?' ['+vfmt(CUSTOM[n])+']':' [no value]'):n).join(', ')||'nothing';
   const txt=`Blox Fruits trade — You give: ${list('you')} (${vfmt(sum(CALC.you))}) | You get: ${list('them')} (${vfmt(sum(CALC.them))}) — ${verdictText().big}`;
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied!';}catch(err){btn.textContent='Copy not allowed here';}
   setTimeout(()=>{btn.textContent='Copy trade';},1800);
