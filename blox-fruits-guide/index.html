@@ -107,7 +107,9 @@ th{background:var(--sea);color:#fff;font-weight:800}
 /* values */
 .vgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
 .vpic{margin:0;text-align:center;position:sticky;top:150px}
-@media(max-width:900px){.vgrid{grid-template-columns:1fr}.vpic{position:static}}
+div.scroll{overflow-x:auto;max-width:100%}
+@media(max-width:600px){.vt2 th:nth-child(n+5),.vt2 td:nth-child(n+5),.vt2 th:nth-child(3),.vt2 td:nth-child(3){display:none}.vt2 .tk{font-size:11px;padding:2px 5px}}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.vpic{position:static}}
 .vpic img{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 190px);border-radius:16px;box-shadow:0 10px 30px #0004}
 .vpic figcaption{margin-top:10px}
 #vq{min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-size:16px;flex:1 1 200px}
@@ -115,6 +117,8 @@ th{background:var(--sea);color:#fff;font-weight:800}
 .vt .f{display:flex;align-items:center;gap:10px;font-weight:800}
 .vt .f img{width:44px;height:44px;border-radius:10px;flex:none}
 @media(max-width:600px){.vt th,.vt td{padding:8px 6px}.vt .f img{width:32px;height:32px}.vt .v{font-size:16px}}
+.vt .tk{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#06121f;white-space:nowrap}
+.vt .ns{color:#8a9bb0;font-weight:700;white-space:nowrap}
 .vt .v{font-family:"Lilita One";font-size:20px;color:var(--pink);white-space:nowrap}
 .vbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;min-width:80px}
 .vbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff2e74);border-radius:7px}
@@ -315,8 +319,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h2>Fruit value table</h2>
   <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Demand is a rough community rating of how easy each fruit is to trade, and Perm price is its Robux price in the game shop. Values change with demand and updates and are not official, so check current offers before trading.</p>
   <h3 style="margin-top:20px">Search and sort the values</h3>
-  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit…" aria-label="Find a fruit in the value table"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
+  <div class="tools" id="vtools"><input id="vq" type="search" placeholder="Find a fruit, mutation or skin…" aria-label="Find a fruit, mutation or skin in the value tables"><button class="chip on" data-s="hi">Highest first</button><button class="chip" data-s="lo">Lowest first</button><button class="chip" data-s="az">A–Z</button></div>
+  <button class="btn" id="to-vmx" style="margin:0 0 12px">Jump to Mutations &amp; Skins</button>
   <div class="scroll"><table class="vt"><thead><tr><th>Fruit</th><th>Value</th><th>Demand</th><th>Perm price</th><th class="vb">Compared with others</th></tr></thead><tbody id="vbody"></tbody></table></div>
+  <h3 style="margin-top:28px" id="vmx">Mutations &amp; chromatic skins</h3>
+  <p class="note">These are upcoming, so they have no confirmed trade value, demand or Robux price yet. If you typed a value for one in the <a href="#calculator">Value Calculator</a>, it shows here as "Your value". This table will be filled in when real values are known.</p>
+  <div class="scroll"><table class="vt vt2"><thead><tr><th>Mutation / skin</th><th>Type</th><th>Base fruit</th><th>Value</th><th>Demand</th><th>Perm price</th></tr></thead><tbody id="vbody2"></tbody></table></div>
 </div>
 </div></section>
 
@@ -850,6 +858,7 @@ $('#c-races').innerHTML=raceItems.map(i=>card(i,'races')).join('');
 const num=v=>parseFloat(v)*({K:1e3,M:1e6,B:1e9}[v.slice(-1)]||1);
 const vmax=Math.log10(num(VALUES[0][1]));const vmin=Math.log10(num(VALUES[VALUES.length-1][1]));
 let vsort='hi';
+const vf2=n=>n>=1e9?+(n/1e9).toFixed(2)+'B':n>=1e6?+(n/1e6).toFixed(2)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':String(n);
 function drawValues(){
   const f=$('#vq').value.trim().toLowerCase();
   let rows=VALUES.filter(([n])=>n.toLowerCase().includes(f));
@@ -858,6 +867,13 @@ function drawValues(){
   if(vsort==='az')rows.sort((a,b)=>a[0].localeCompare(b[0]));
   $('#vbody').innerHTML=rows.length?rows.map(([n,v])=>{const base=n.replace(/^(West|East) /,'');const w=Math.max(4,(Math.log10(num(v))-vmin)/(vmax-vmin)*100);
     return `<tr><td><span class="f"><img src="fruits/${esc(base.toLowerCase())}.webp" alt="" width="44" height="44" loading="lazy">${esc(n)}</span></td><td class="v">${esc(v)}</td><td>${DEMAND[n]??'—'} / 10</td><td>${PERM[base]?PERM[base].toLocaleString()+' R$':'Not sold'}</td><td><div class="vbar"><i style="width:${w}%"></i></div></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No fruit with that name.</td></tr>';
+  let cv={};try{cv=JSON.parse(localStorage.getItem('bfg-calc-custom')||'{}')||{};}catch(e){}
+  let sk=[...MUTS.map(([n,b,fl,c])=>({n:n+' ('+b+')',b,fl,k:'Mutation'})),...SKINS.map(([n,b,fl,c])=>({n,b,fl,k:'Chromatic skin'}))].filter(o=>(o.n+' '+o.b+' '+o.k).toLowerCase().includes(f));
+  const cvv=o=>cv[o.n]||0;
+  if(vsort==='hi')sk.sort((a,b)=>cvv(b)-cvv(a));
+  if(vsort==='lo')sk.sort((a,b)=>(cvv(a)||Infinity)-(cvv(b)||Infinity));
+  if(vsort==='az')sk.sort((a,b)=>a.n.localeCompare(b.n));
+  $('#vbody2').innerHTML=sk.length?sk.map(o=>`<tr><td><span class="f"><img src="skins/${esc(o.fl)}.webp" alt="" width="44" height="44" loading="lazy">${esc(o.n)}</span></td><td><span class="tk" style="background:${o.k==='Mutation'?'#e0b52e':'#b48cff'}">${o.k}</span></td><td>${esc(o.b)}</td><td>${cv[o.n]?'<span class="v">'+esc(vf2(cv[o.n]))+'</span><br><small class="ns">Your value</small>':'<span class="ns">Not confirmed</span>'}</td><td class="ns">Not rated</td><td class="ns">Not sold</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No mutation or skin with that name.</td></tr>';
 }
 $('#vq').addEventListener('input',drawValues);
 $('#vtools').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vsort=b.dataset.s;$('#vtools').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawValues();});
@@ -961,6 +977,7 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(d&&Array.isArray(d.y
 const mcard=([n,b,f,c],kind)=>{const bf=b.replace(/ \(.*\)$/,'');return `<div class="mc" style="--m:${c}"><img src="skins/${f}.webp" alt="${esc(n)}" width="160" height="160" loading="lazy"><b>${esc(n)}</b><span class="mb2"><img src="fruits/${esc(bf.toLowerCase())}.webp" alt="" width="22" height="22" loading="lazy">${kind} ${esc(b)}</span></div>`};
 $('#mx-mut').innerHTML=MUTS.map(m=>mcard(m,'Mutation of')).join('');
 $('#mx-skin').innerHTML=SKINS.map(m=>mcard(m,'Skin for')).join('');
+$('#to-vmx').addEventListener('click',()=>$('#vmx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 $('#to-mx').addEventListener('click',()=>$('#mx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 
 /* tips */
@@ -1008,6 +1025,7 @@ function route(){
   if(q.value.trim()){q.value='';$('#results').classList.remove('show');}
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
   document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'});});
+  if(v==='values')drawValues();
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
