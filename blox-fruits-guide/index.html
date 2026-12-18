@@ -209,7 +209,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <a class="logo" href="#home" aria-label="Blox Fruits Guide home"><img src="logo.webp" alt="Blox Fruits Guide" width="400" height="250"></a>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M15 15l6 6" stroke="#fff" stroke-width="2.5"/></svg>
-        <input id="q" type="search" placeholder="Search anything: Godhuman, Yama, Dragon Scale, V4…" aria-label="Search the guide" autocomplete="off">
+        <input id="q" type="search" placeholder="Search anything: Godhuman, Yama, Werewolf, Dragon Scale, V4…" aria-label="Search the guide" autocomplete="off">
       </label>
     </div>
     <nav class="scroll" id="nav">
@@ -990,8 +990,11 @@ for(const it of raceItems)ALL.push({cat:'races',it});
 const STEPITEMS=STEPS.map(s=>({n:'Race '+s.v+' — '+s.t,r:'Any',how:s.l.join('. ')+'.',where:s.t,req:'See steps',cost:'—'}));
 for(const it of STEPITEMS)ALL.push({cat:'races',it});
 for(const [n,v] of VALUES)ALL.push({cat:'values',it:{n:n+' value',r:'Value',how:'Approximate physical trade value: '+v+' (community estimate, Dec 18, 2026).',where:'Value Table tab',req:'—',cost:v,_f:n.replace(/^(West|East) /,'')}});
-for(const [n,b,f] of MUTS)ALL.push({cat:'skins',it:{n:n+' ('+b+')',r:'Mutation',how:'An upcoming mutation of '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:'Fruits tab → Mutations & Skins',req:'Base fruit: '+b,cost:'Not confirmed yet',_img:f}});
-for(const [n,b,f] of SKINS)ALL.push({cat:'skins',it:{n,r:'Chromatic skin',how:'An upcoming chromatic skin for '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:'Fruits tab → Mutations & Skins',req:'Base fruit: '+b,cost:'Not confirmed yet',_img:f}});
+const skinCost=n=>{let v=0;try{v=(JSON.parse(localStorage.getItem('bfg-calc-custom')||'{}')||{})[n]||0;}catch(e){}return (v?'Your value: '+vfmt(v)+' (typed in the Value Calculator)':'Trade value: not confirmed yet')+'. Demand: not rated. Not sold for Robux.';};
+const skinWhere='Fruits tab → Mutations & Skins. Also listed in the Value Table, and you can add it in the Value Calculator.';
+const skinItem=(n,b,f,k)=>({n,r:k,how:'An upcoming '+k.toLowerCase()+' for '+b+', shown in the Mutations & Skins showcase. How to get it has not been confirmed yet.',where:skinWhere,req:'Base fruit: '+b,get cost(){return skinCost(n);},kw:'upcoming new '+b,_img:f});
+for(const [n,b,f] of MUTS)ALL.push({cat:'skins',it:skinItem(n+' ('+b+')',b,f,'Mutation')});
+for(const [n,b,f] of SKINS)ALL.push({cat:'skins',it:skinItem(n,b,f,'Chromatic skin')});
 const TIPITEMS=TIPS.map(t=>({n:t.h,r:'Any',how:t.l.join(' '),where:'More Facts',req:'—',cost:'—'}));
 for(const it of TIPITEMS)ALL.push({cat:'More Facts',it});
 
@@ -1003,7 +1006,7 @@ function doSearch(){
   const words=s.split(/\s+/);
   const scored=ALL.map(x=>{
     const name=x.it.n.toLowerCase();
-    const hay=[x.it.n,x.it.how,x.it.where,x.it.req,x.it.cost,x.it.r,x.it.note||'',x.it.d||'',x.it.ra||'',CATN[x.cat]||x.cat].join(' ').toLowerCase();
+    const hay=[x.it.n,x.it.how,x.it.where,x.it.req,x.it.cost,x.it.r,x.it.note||'',x.it.kw||'',x.it.d||'',x.it.ra||'',CATN[x.cat]||x.cat].join(' ').toLowerCase();
     if(!words.every(w=>hay.includes(w)))return null;
     let sc=0;if(name===s)sc+=100;if(name.startsWith(s))sc+=50;if(name.includes(s))sc+=25;
     return {x,sc};
