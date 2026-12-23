@@ -5,18 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blox Fruits Guide</title>
 <link rel="icon" href="logo.webp">
+<meta name="description" content="Blox Fruits Guide: every fruit, sword, gun, melee style, race, accessory and material in Blox Fruits, with how to get each one, a trade value table and calculator, Update 30 changes, First Sea Secrets, raids, sea events, potions, fishing rods and dungeons.">
+<meta name="theme-color" content="#05324a">
+<meta property="og:title" content="Blox Fruits Guide">
+<meta property="og:description" content="How to get every fruit, sword, gun, melee style, race, accessory and material in Blox Fruits, plus trade values and Update 30.">
+<meta property="og:image" content="cover.webp">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="Blox Fruits Guide is a fan-made guide website for the Roblox game Blox Fruits. Visitors browse tabs for fruits, swords, melee fighting styles, guns, races with V2, V3 and V4 upgrades, materials, a fruit trade value table, a trade value calculator, Discord servers and a More Facts page of tips and tricks, or search every item to see how to get it and its requirements. It looks like an illustrated ocean-and-island game wiki with colourful rarity cards, each with its own drawn icon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4fbff,#03131c);--card:light-dark(#ffffff,#0a2533);--ink:light-dark(#06283d,#e6f4fb);--mut:light-dark(#4a6577,#9dbccb);
---line:light-dark(#cfe3ee,#173d50);--sea:#0a5577;--deep:#05324a;--pink:#ff2e74;--sky:#4cc9f0;--sun:#ffd23f}
+--line:light-dark(#cfe3ee,#173d50);--sea:#0a5577;--deep:#05324a;--pink:light-dark(#d1105a,#ff5c90);--pinkbg:#d1105a;--sky:#4cc9f0;--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+button,a,input{touch-action:manipulation}
+.vt .v,.n{font-variant-numeric:tabular-nums}
 h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:22px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -35,7 +46,7 @@ header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-sh
 nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
 nav a{flex:none;text-decoration:none;padding:9px 14px;border-radius:20px;font-weight:800;font-size:15px;background:#ffffff14;min-height:40px;display:flex;align-items:center}
 nav a:hover{background:#ffffff2a}
-nav a.on{background:var(--pink);color:#fff}
+nav a.on{background:var(--pinkbg);color:#fff}
 
 /* hero */
 .hero{background:linear-gradient(#0b6f99,var(--sea) 55%,var(--deep));color:#fff;overflow:hidden}
@@ -43,7 +54,7 @@ nav a.on{background:var(--pink);color:#fff}
 .hero p{font-size:18px;max-width:34em;color:#e2f4fc}
 .hero .art{width:auto;max-width:100%;height:auto;max-height:560px;display:block;justify-self:center;border-radius:14px;box-shadow:0 18px 40px #0007}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--pinkbg);color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer}
 .btn.alt{background:#ffffff22}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
 .hero .note{color:#bfe3f3}
@@ -441,7 +452,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 
 <section class="view" id="v-values"><div class="wrap vgrid">
-  <figure class="vpic"><a href="values.webp" title="Open the full-size picture"><img src="values.webp" alt="Blox Fruits fruit value table picture, December 18, 2026" width="1024" height="1536"></a><figcaption class="note">The whole table fits on screen. Tap it to open it full size.</figcaption></figure>
+  <figure class="vpic"><a href="values.webp" title="Open the full-size picture"><img src="values.webp" alt="Blox Fruits fruit value table picture, December 18, 2026" width="1024" height="1536" loading="lazy" decoding="async"></a><figcaption class="note">The whole table fits on screen. Tap it to open it full size.</figcaption></figure>
 <div>
   <h2>Fruit value table</h2>
   <p class="lead">Approximate trade values of physical fruits, from community estimates (December 18, 2026). Demand is a rough community rating of how easy each fruit is to trade, and Perm price is its Robux price in the game shop. Values change with demand and updates and are not official, so check current offers before trading.</p>
@@ -702,7 +713,7 @@ const TIPS=[
 const MAXLV=3000,GRINDCAP=2800;
 const SEAS=[
  {n:'First Sea',a:1,b:700,c:'#2f9e6a'},
- {n:'Second Sea',a:700,b:1500,c:'#2f7fd8'},
+ {n:'Second Sea',a:700,b:1500,c:'#1f6fc4'},
  {n:'Third Sea',a:1500,b:2800,c:'#8e3fd6'}
 ,
  {n:'Secret Levels',a:2800,b:3000,c:'#e0b52e'}];
@@ -981,11 +992,12 @@ document.querySelectorAll('.tools[data-for]').forEach(t=>{
     renderCat(cat,b.dataset.v);
   });
 });
-['fruits','swords','melee','guns','accessories','puzzles','materials','bosses','discord',...Object.keys(SECT)].forEach(c=>renderCat(c));
+const LAZYCAT=new Set(['fruits','swords','melee','guns','accessories','puzzles','materials','bosses','discord',...Object.keys(SECT)]);const DONE=new Set();
+function ensureCat(c){if(LAZYCAT.has(c)&&!DONE.has(c)){DONE.add(c);renderCat(c);}}
 
 /* home */
 $('#tiles').innerHTML=TILES.map(([h,t,s,n])=>`<a class="tile" href="#${h}">${TILEIC[h]()}<span class="n">${n}</span><b>${t}</b><span>${s}</span></a>`).join('');
-$('#seas').innerHTML=SEAS.map(s=>`<div class="sea"><b>${s.n}</b><div class="bar"><i style="left:${s.a/MAXLV*100}%;width:${(s.b-s.a)/MAXLV*100}%;background:${s.c}">Lv ${s.a.toLocaleString()}–${s.b.toLocaleString()}</i></div></div>`).join('');
+$('#seas').innerHTML=SEAS.map(s=>`<div class="sea"><b>${s.n}</b><div class="bar"><i style="left:${s.a/MAXLV*100}%;width:${(s.b-s.a)/MAXLV*100}%;background:${s.c};color:${s.c==='#e0b52e'||s.c==='#2f9e6a'?'#06283d':'#fff'}">Lv ${s.a.toLocaleString()}–${s.b.toLocaleString()}</i></div></div>`).join('');
 
 /* races */
 $('#steps').innerHTML=STEPS.map(s=>`<div class="step"><div class="v">${s.v}</div><b>${s.t}</b><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
@@ -1199,6 +1211,7 @@ function route(){
   if(q.value.trim()){q.value='';$('#results').classList.remove('show');}
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
   document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'});});
+  ensureCat(v);
   if(v==='values')drawValues();
   window.scrollTo(0,0);
 }
